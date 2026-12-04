@@ -4,12 +4,13 @@ import {rupiah} from "@/lib/catalog";
 import {getCatalog} from "@/lib/catalog-data";
 import {getSiteSettings} from "@/lib/settings-data";
 import {OrderPanel} from "@/components/order-panel";
+import {getPublicTestimonials} from "@/lib/testimonials-data";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 export default async function Home() {
-  const [catalog,settings] = await Promise.all([getCatalog(),getSiteSettings()]);
+  const [catalog,settings,testimonials] = await Promise.all([getCatalog(),getSiteSettings(),getPublicTestimonials()]);
   return <main>
     <section className="hero">
       <div className="hero-grid"/>
@@ -63,7 +64,20 @@ export default async function Home() {
       <p className="rate-footnote">Harga dan diskon mengikuti data layanan yang aktif.</p>
     </section>
     <section className="section order-section"><div className="order-intro"><p className="eyebrow">03 / PEMESANAN</p><h2>MAU<br/><em>PESAN?</em></h2><p>Pilih game dan paket. Rincian pesanan akan dikirim ke WhatsApp.</p><div className="order-note">TANPA PEMBAYARAN OTOMATIS<br/>HARGA DITAMPILKAN<br/>KONFIRMASI OLEH ADMIN</div></div><OrderPanel items={catalog} whatsappNumber={settings.whatsappNumber}/></section>
-    <section className="manifesto"><span>CATATAN / 04</span><p>“Lihat layanan dan harganya dulu. <em>Kalau masih ada yang ingin ditanyakan, chat admin sebelum memesan.</em>”</p><small>TIM TOKOSINON</small></section>
-    <section className="section sponsors"><div><p className="eyebrow">05 / PARTNER</p><h2>SUPPORTED <em>BY.</em></h2></div><div className="sponsor-names"><span>NIMESTAR FAMILY CREATOR</span><span>TWO FOREVER CIRCLE</span></div></section>
+    <section className="section home-testimonials">
+      <div className="section-heading">
+        <div><p className="eyebrow">04 / PENGALAMAN PELANGGAN</p><h2>CERITA <em>MEREKA.</em></h2></div>
+        <Link className="text-link" href="/testimoni">LIHAT SEMUA ULASAN <ArrowUpRight size={15}/></Link>
+      </div>
+      {testimonials.items.length ? <div className="home-review-grid">
+        {testimonials.items.slice(0,3).map(item=><article className="home-review" key={item.id}>
+          <div className="home-review-top"><span className="home-review-stars" aria-label={item.rating+" dari 5 bintang"}>{"★".repeat(item.rating)}<i>{"★".repeat(5-item.rating)}</i></span><span>{item.game}</span></div>
+          <p>“{item.content}”</p>
+          <div className="home-review-meta"><b>{item.customer_name}</b><small>{item.service}</small></div>
+        </article>)}
+      </div> : <div className="home-review-empty"><p>Belum ada ulasan yang disetujui untuk ditampilkan.</p><Link href="/testimoni">BACA TENTANG TESTIMONI <ArrowUpRight size={15}/></Link></div>}
+    </section>
+    <section className="manifesto"><span>CATATAN / 05</span><p>“Lihat layanan dan harganya dulu. <em>Kalau masih ada yang ingin ditanyakan, chat admin sebelum memesan.</em>”</p><small>TIM TOKOSINON</small></section>
+    <section className="section sponsors"><div><p className="eyebrow">06 / PARTNER</p><h2>SUPPORTED <em>BY.</em></h2></div><div className="sponsor-names"><span>NIMESTAR FAMILY CREATOR</span><span>TWO FOREVER CIRCLE</span></div></section>
   </main>;
 }
