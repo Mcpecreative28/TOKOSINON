@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import {AudioToggle} from "@/components/audio-toggle";
 
 const links = [["Blood Strike", "/blood-strike"], ["Echocalypse", "/echocalypse"], ["Testimoni", "/testimoni"], ["FAQ", "/faq"], ["Kontak", "/kontak"]] as const;
 
@@ -56,6 +57,7 @@ export function SiteHeader({whatsappNumber="6288291390369"}:{whatsappNumber?:str
     </nav>
     <div className="header-actions">
       <ThemeSwitch theme={theme} onToggle={toggleTheme}/>
+      <AudioToggle/>
       <a className="header-order" href={"https://wa.me/"+whatsappNumber.replace(/\D/g,"")}><span>PESAN SEKARANG</span><b>↗</b></a>
       <button className="icon-button mobile-menu" type="button" onClick={()=>setOpen(!open)} aria-label={open?"Tutup menu":"Buka menu"} aria-expanded={open}>{open?<X size={19}/>:<Menu size={19}/>}</button>
     </div>
