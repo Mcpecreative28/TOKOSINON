@@ -34,12 +34,9 @@ export async function POST(request:Request) {
   if (typeof body.referrer==="string" && body.referrer.length<2048) {
     try { referrerHost=new URL(body.referrer).hostname.slice(0,253); } catch {}
   }
-  const dateParts=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
-  const datePart=(type:string)=>dateParts.find(part=>part.type===type)?.value??"00";
-  const visitorDay=datePart("year")+"-"+datePart("month")+"-"+datePart("day");
   await pool.query(
-    "INSERT INTO visitor_events(visitor_hash,path,referrer_host,visitor_day) VALUES($1,$2,$3,$4::date) ON CONFLICT DO NOTHING",
-    [visitorHash,path,referrerHost,visitorDay]
+    "INSERT INTO visitor_events(visitor_hash,path,referrer_host) VALUES($1,$2,$3) ON CONFLICT DO NOTHING",
+    [visitorHash,path,referrerHost]
   );
   return new Response(null,{status:204});
 }
