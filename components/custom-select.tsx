@@ -18,7 +18,7 @@ type CustomSelectProps={
 
 export function CustomSelect({options,value,defaultValue,onValueChange,name,id,disabled=false,ariaLabel}:CustomSelectProps) {
   const generatedId=useId();
-  const listId=id??generatedId;
+  const listId=(id??generatedId)+"-listbox";
   const rootRef=useRef<HTMLDivElement>(null);
   const optionRefs=useRef<Array<HTMLButtonElement|null>>([]);
   const [internalValue,setInternalValue]=useState(defaultValue??options[0]?.value??"");
