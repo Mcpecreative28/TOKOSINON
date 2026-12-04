@@ -140,6 +140,7 @@ CREATE TABLE IF NOT EXISTS orders (
   discount_id uuid REFERENCES discounts(id) ON DELETE SET NULL,
   status text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','confirmed','in_progress','completed','cancelled')),
   source text NOT NULL DEFAULT 'whatsapp',
+  request_hash text,
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now()
 );
@@ -213,3 +214,4 @@ WHERE NOT EXISTS (
 );
 
 CREATE UNIQUE INDEX IF NOT EXISTS visitor_events_daily_unique_idx ON visitor_events(visitor_hash,path,visitor_day) WHERE visitor_day IS NOT NULL;
+CREATE INDEX IF NOT EXISTS orders_request_hash_created_idx ON orders(request_hash,created_at DESC) WHERE request_hash IS NOT NULL;
