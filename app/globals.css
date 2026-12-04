@@ -49,19 +49,20 @@ button,select{font:inherit;color:inherit}
 .scene-hill{position:absolute;right:-8px;bottom:-14px;left:-8px;height:25px;border-radius:50% 50% 0 0;background:#102b3b;transition:background .65s ease}
 .scene-hill::after{position:absolute;right:25px;bottom:8px;width:46px;height:19px;border-radius:50% 50% 0 0;background:#1c4054;content:"";transform:rotate(-8deg)}
 .scene-sun,.scene-moon{position:absolute;z-index:2;width:22px;height:22px;transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .4s ease}
-.scene-sun{top:6px;left:10px;fill:#ffd36a;stroke:#ffd36a;stroke-width:1.5;stroke-linecap:round}
-.scene-moon{top:7px;right:10px;fill:#e5f0ff;stroke:#e5f0ff;stroke-width:1.1;transform:translateY(-36px) rotate(-35deg);opacity:0}
+.scene-sun{top:6px;left:10px;fill:#ffd36a;stroke:#ffd36a;stroke-width:1.5;stroke-linecap:round;transform:translateX(47px);opacity:0}
+.scene-moon{top:7px;right:10px;fill:#e5f0ff;stroke:#e5f0ff;stroke-width:1.1}
 .scene-star{position:absolute;z-index:2;width:3px;height:3px;border-radius:50%;background:#e5f0ff;opacity:0;transition:opacity .4s ease}
 .star-one{top:8px;left:17px}.star-two{top:17px;left:39px;width:2px;height:2px}.star-three{top:7px;left:55px;width:2px;height:2px}
 .theme-toggle.is-day{background:#80c9e7;border-color:#6eb7d4}
 .theme-toggle.is-day .scene-sky{background:linear-gradient(115deg,#9edcf0 0%,#d5eff3 100%)}
 .theme-toggle.is-day .scene-hill{background:#438c91}
 .theme-toggle.is-day .scene-hill::after{background:#66a5a0}
-.theme-toggle.is-day .scene-sun{transform:translateX(47px) rotate(35deg);opacity:0}
-.theme-toggle.is-day .scene-moon{transform:translateY(0) rotate(0);opacity:1}
-.theme-toggle.is-day .scene-star{opacity:1}
-.theme-toggle.is-night .scene-sun{transform:translateX(0) rotate(0);opacity:1}
-.theme-toggle.is-night .scene-moon{transform:translateY(-36px) rotate(-35deg);opacity:0}
+.theme-toggle.is-day .scene-sun{transform:translateX(0) rotate(0);opacity:1}
+.theme-toggle.is-day .scene-moon{transform:translateY(-36px) rotate(-35deg);opacity:0}
+.theme-toggle.is-day .scene-star{opacity:0}
+.theme-toggle.is-night .scene-sun{transform:translateX(47px) rotate(35deg);opacity:0}
+.theme-toggle.is-night .scene-moon{transform:translateY(0) rotate(0);opacity:1}
+.theme-toggle.is-night .scene-star{opacity:1}
 .icon-button{display:grid;width:42px;height:42px;place-items:center;border:1px solid var(--line);background:transparent;color:var(--paper);cursor:pointer}
 .mobile-menu{display:none}
 
