@@ -331,3 +331,8 @@ button,select{font:inherit;color:inherit}
 .admin-review-actions button{padding:10px 12px;border:1px solid var(--line-strong);background:transparent;color:var(--muted);font:8px var(--mono);cursor:pointer}
 .admin-review-actions form:first-child button{border-color:var(--acid);color:var(--acid)}
 .admin-review-actions button:hover{border-color:var(--red);color:var(--red)}
+
+.admin-settings-form{display:grid;max-width:760px;gap:18px;padding:25px;border:1px solid var(--line);background:var(--panel)}
+.admin-settings-form label{display:grid;gap:8px;color:var(--muted);font:9px var(--mono)}
+.admin-settings-form input{width:100%;min-width:0;padding:13px;border:1px solid var(--line-strong);border-radius:0;background:var(--select-bg);color:var(--paper);font:11px var(--mono)}
+.admin-settings-form button{margin-top:8px}
