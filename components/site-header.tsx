@@ -17,9 +17,12 @@ function BrandMark() {
 function ThemeSwitch({theme, onToggle}: {theme:"day"|"night"; onToggle:()=>void}) {
   return <button className={"theme-toggle " + (theme === "day" ? "is-day" : "is-night")} type="button" onClick={onToggle}
     aria-label={theme === "day" ? "Beralih ke tema malam" : "Beralih ke tema siang"} aria-pressed={theme === "day"}>
-    <span className="theme-orbit" aria-hidden="true">
-      <svg className="celestial sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1.8v2.1m0 16.2v2.1M1.8 12h2.1m16.2 0h2.1M4.8 4.8l1.5 1.5m11.4 11.4 1.5 1.5m0-14.4-1.5 1.5M6.3 17.7l-1.5 1.5"/></svg>
-      <svg className="celestial moon" viewBox="0 0 24 24"><path d="M19.7 15.1A8.4 8.4 0 0 1 8.9 4.3 8.5 8.5 0 1 0 19.7 15.1Z"/><path d="m17.5 4 .5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5-1.5-.5 1.5-.5z"/></svg>
+    <span className="theme-scene" aria-hidden="true">
+      <span className="scene-sky"/>
+      <svg className="scene-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2M20.3 12h2.2M4.6 4.6l1.6 1.6m11.6 11.6 1.6 1.6m0-14.8-1.6 1.6M6.2 17.8l-1.6 1.6"/></svg>
+      <svg className="scene-moon" viewBox="0 0 24 24"><path d="M19.4 15.1A8.4 8.4 0 0 1 8.9 4.6 8.5 8.5 0 1 0 19.4 15.1Z"/></svg>
+      <span className="scene-star star-one"/><span className="scene-star star-two"/><span className="scene-star star-three"/>
+      <span className="scene-hill"/>
     </span>
   </button>;
 }
