@@ -1,3 +1,4 @@
+import "server-only";
 import { Pool } from "pg";
 
 const globalPool = globalThis as typeof globalThis & { tokosinonPool?: Pool };
