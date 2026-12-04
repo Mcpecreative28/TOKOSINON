@@ -18,9 +18,9 @@ export default async function Contact(){
     <div className="subpage-ambient" aria-hidden="true"><span/><span/><i/></div>
     <div className="subpage-head contact-hero">
       <p className="eyebrow"><i/> PUSAT BANTUAN / TOKOSINON</p>
-      <h1>ADA YANG<br/><em>MAU DITANYAKAN?</em></h1>
-      <p>Butuh info sebelum pesan atau ingin memastikan detail pesanan? Hubungi kami lewat kanal yang paling nyaman.</p>
-      <div className="contact-hero-orbit" aria-hidden="true"><span>HELLO</span><i/></div>
+      <h1>ADA YANG MAU<br/><em>DITANYAKAN?</em></h1>
+      <p>Tanya soal layanan, harga, atau pesanan yang sedang berjalan. Kami siap membantu.</p>
+      <div className="contact-hero-orbit" aria-hidden="true"><span>ONLINE</span><i/></div>
     </div>
     <section className="contact-section">
       <div className="contact-section-heading"><span className="eyebrow">01 / PILIH KANAL</span><h2>KAMI ADA <em>DI SINI.</em></h2></div>
