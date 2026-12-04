@@ -15,5 +15,5 @@ export const metadata:Metadata={
 
 export default async function RootLayout({children}:{children:React.ReactNode}) {
   const settings=await getSiteSettings();
-  return <html lang="id"><body><SiteHeader whatsappNumber={settings.whatsappNumber}/><AnalyticsTracker/>{children}<SiteFooter/></body></html>;
+  return <html lang="id"><head><script dangerouslySetInnerHTML={{__html:"try{var t=localStorage.getItem(\\"tokosinon-theme\\");document.documentElement.dataset.theme=t===\\"day\\"||t===\\"light\\"?\\"day\\":t===\\"night\\"||t===\\"dark\\"?\\"night\\":\\"system\\"}catch(e){document.documentElement.dataset.theme=\\"system\\"}"}}/></head><body><SiteHeader whatsappNumber={settings.whatsappNumber}/><AnalyticsTracker/>{children}<SiteFooter/></body></html>;
 }
