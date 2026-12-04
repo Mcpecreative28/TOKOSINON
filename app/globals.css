@@ -243,3 +243,16 @@ button,select{font:inherit;color:inherit}
 .testimonial-rating span{color:var(--faint)}
 .testimonial-entry p{min-height:70px;color:var(--paper);font-size:13px;line-height:1.8}
 @media(max-width:760px){.testimonial-list{grid-template-columns:1fr}}
+
+.admin-login{max-width:1100px;margin:0 auto}
+.admin-google-button{min-width:260px;cursor:pointer}
+.admin-google-button:disabled{border-color:var(--line-strong);background:var(--panel);color:var(--muted);cursor:not-allowed}
+.admin-back-link{display:block;width:max-content;margin-top:28px;color:var(--muted);font:9px var(--mono);letter-spacing:.08em}
+.admin-back-link:hover{color:var(--red)}
+.admin-stat-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.admin-stat-grid>div{display:flex;min-height:130px;flex-direction:column;justify-content:space-between;padding:20px;border:1px solid var(--line);background:var(--panel)}
+.admin-stat-grid small{color:var(--muted);font:9px var(--mono)}
+.admin-stat-grid strong{color:var(--paper);font:800 44px/.9 var(--display)}
+.admin-signout{margin-top:35px;padding:13px 16px;border:1px solid var(--line-strong);background:transparent;color:var(--muted);font:9px var(--mono);cursor:pointer}
+.admin-signout:hover{border-color:var(--red);color:var(--red)}
+@media(max-width:760px){.admin-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-stat-grid>div:last-child{grid-column:1/-1}}
