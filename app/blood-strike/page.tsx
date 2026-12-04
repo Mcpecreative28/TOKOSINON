@@ -1,1 +1,12 @@
-import type {Metadata} from "next";import {OrderPanel} from "@/components/order-panel";import {catalog,rupiah} from "@/lib/catalog";export const metadata:Metadata={title:"Blood Strike — Kontrak"};export default function BloodStrike(){const items=catalog.filter(p=>p.game==="Blood Strike");return <main className="subpage"><div className="subpage-head"><p className="eyebrow">GAME DOSSIER / OP-01</p><h1>BLOOD<br/><em>STRIKE.</em></h1><p>Kontrak bantuan poin Battle Royale dan Star Squad Fight.</p></div><div className="subpage-layout"><div>{items.map((p,i)=><article className="service-entry" key={p.slug}><span>0{i+1} / {p.slug.toUpperCase()}</span><h2>{p.name}</h2><p>{p.description}</p>{p.tiers.map(t=><div className="tier-line" key={t.label}><span>{t.label}</span><b>{rupiah(t.price)}</b></div>)}</article>)}</div><OrderPanel game="Blood Strike"/></div></main>}
+import type {Metadata} from "next";
+import {OrderPanel} from "@/components/order-panel";
+import {getCatalog} from "@/lib/catalog-data";
+import {rupiah} from "@/lib/catalog";
+export const metadata:Metadata={title:"Blood Strike — Kontrak"};
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+export default async function BloodStrike() {
+  const catalog = await getCatalog();
+  const items = catalog.filter(p=>p.game==="Blood Strike");
+  return <main className="subpage"><div className="subpage-head"><p className="eyebrow">GAME DOSSIER / OP-01</p><h1>BLOOD<br/><em>STRIKE.</em></h1><p>Kontrak bantuan poin Battle Royale dan Star Squad Fight.</p></div><div className="subpage-layout"><div>{items.map((p,i)=><article className="service-entry" key={p.id??p.slug}><span>0{i+1} / {p.slug.toUpperCase()}</span><h2>{p.name}</h2><p>{p.description}</p>{p.tiers.map((t,j)=><div className="tier-line" key={t.id??t.label+"-"+j}><span>{[t.label,t.seasonPhase].filter(Boolean).join(" / ")}</span><b>{rupiah(t.finalPrice??t.price)}{t.discountAmount ? <del>{rupiah(t.price)}</del> : null}</b></div>)}</article>)}</div><OrderPanel game="Blood Strike" items={items}/></div></main>;
+}
