@@ -2,6 +2,7 @@
 import {useMemo,useState} from "react";
 import {MessageCircle,ArrowUpRight} from "lucide-react";
 import {rupiah,type CatalogProduct} from "@/lib/catalog";
+import {CustomSelect} from "@/components/custom-select";
 
 export function OrderPanel({game,items,whatsappNumber="6288291390369"}:{game?:"Blood Strike"|"Echocalypse";items:CatalogProduct[];whatsappNumber?:string}) {
   const available=useMemo(()=>items.filter(p=>!game||p.game===game),[items,game]);
@@ -69,8 +70,8 @@ export function OrderPanel({game,items,whatsappNumber="6288291390369"}:{game?:"B
 
   return <section className="order-panel">
     <div className="order-top"><span className="eyebrow">01 / FORM PEMESANAN</span><span className="live-dot">PESANAN DIBUKA</span></div>
-    <label>PILIH LAYANAN<select value={product.slug} onChange={e=>{setSlug(e.target.value);setTierIndex(0)}}>{available.map(p=><option key={p.id??p.slug} value={p.slug}>{p.name}</option>)}</select></label>
-    <label>PILIH PAKET<select value={tierIndex} onChange={e=>setTierIndex(Number(e.target.value))}>{product.tiers.map((t,i)=><option key={t.id??t.label+"-"+i} value={i}>{[t.label,t.seasonPhase].filter(Boolean).join(" / ")} — {rupiah(t.finalPrice??t.price)}</option>)}</select></label>
+    <label>PILIH LAYANAN<CustomSelect ariaLabel="Pilih layanan" value={product.slug} onValueChange={next=>{setSlug(next);setTierIndex(0)}} options={available.map(p=>({value:p.slug,label:p.name}))}/></label>
+    <label>PILIH PAKET<CustomSelect ariaLabel="Pilih paket" value={String(tierIndex)} onValueChange={next=>setTierIndex(Number(next))} options={product.tiers.map((t,i)=>({value:String(i),label:[t.label,t.seasonPhase].filter(Boolean).join(" / ")+" — "+rupiah(t.finalPrice??t.price)}))}/></label>
     <div className="price-total"><span>TOTAL HARGA</span><strong>{rupiah(finalPrice)}</strong></div>
     {selected.discountAmount?<p className="discount-line">{selected.discountBadge??selected.discountName??"DISKON AKTIF"} · Hemat {rupiah(selected.discountAmount)}</p>:null}
     {product.id&&selected.id
