@@ -5,6 +5,39 @@ import {Volume2,VolumeX} from "lucide-react";
 
 type AudioContextWindow=Window & {webkitAudioContext?:typeof AudioContext};
 
+function createLoFiLoop(context:AudioContext){
+  const duration=8;
+  const buffer=context.createBuffer(1,context.sampleRate*duration,context.sampleRate);
+  const samples=buffer.getChannelData(0);
+  const chords=[[130.81,164.81,196,246.94],[110,130.81,164.81,196],[87.31,130.81,174.61,220],[98,146.83,196,246.94]];
+  for(let i=0;i<samples.length;i++){
+    const time=i/context.sampleRate;
+    const chordIndex=Math.floor(time/2)%chords.length;
+    const nextChord=(chordIndex+1)%chords.length;
+    const position=(time%2)/2;
+    const blend=Math.max(0,(position-.82)/.18);
+    const envelope=Math.min(1,position/.08,(1-position)/.08);
+    let pad=0;
+    for(let note=0;note<4;note++){
+      const frequency=chords[chordIndex][note]*(1-blend)+chords[nextChord][note]*blend;
+      pad+=Math.sin(2*Math.PI*frequency*time)*(.012-note*.0015);
+    }
+    samples[i]=pad*Math.max(.25,envelope)+(Math.random()-.5)*.0025;
+  }
+  const addHit=(start:number,length:number,render:(time:number)=>number)=>{
+    const first=Math.floor(start*context.sampleRate);
+    const last=Math.min(samples.length,first+Math.floor(length*context.sampleRate));
+    for(let i=first;i<last;i++) samples[i]+=render((i-first)/context.sampleRate);
+  };
+  for(let beat=0;beat<16;beat++){
+    const start=beat*.5;
+    if(beat%2===0)addHit(start,.32,time=>Math.sin(2*Math.PI*(78-38*time/.32)*time)*Math.exp(-time*17)*.28);
+    if(beat%4===1||beat%4===3)addHit(start,.16,time=>(Math.random()*2-1)*Math.exp(-time*34)*.055);
+    addHit(start+.25,.045,time=>(Math.random()*2-1)*Math.exp(-time*95)*.022);
+  }
+  return buffer;
+}
+
 export function AudioToggle(){
   const contextRef=useRef<AudioContext|null>(null);
   const [playing,setPlaying]=useState(false);
@@ -18,44 +51,21 @@ export function AudioToggle(){
       return;
     }
     const AudioContextClass=window.AudioContext||(window as AudioContextWindow).webkitAudioContext;
-    if(!AudioContextClass) return;
+    if(!AudioContextClass)return;
     const context=new AudioContextClass();
     contextRef.current=context;
-    const master=context.createGain();
-    master.gain.value=.16;
-    master.connect(context.destination);
+    const source=context.createBufferSource();
     const filter=context.createBiquadFilter();
+    const volume=context.createGain();
+    source.buffer=createLoFiLoop(context);
+    source.loop=true;
     filter.type="lowpass";
-    filter.frequency.value=1100;
-    filter.connect(master);
-    const notes=[130.81,164.81,196,246.94];
-    const oscillators=notes.map((frequency,index)=>{
-      const oscillator=context.createOscillator();
-      const gain=context.createGain();
-      oscillator.type=index===0?"sine":"triangle";
-      oscillator.frequency.value=frequency;
-      oscillator.detune.value=index===3?4:-3;
-      gain.gain.value=index===0?.035:.012;
-      oscillator.connect(gain);
-      gain.connect(filter);
-      oscillator.start();
-      return oscillator;
-    });
-    const noiseBuffer=context.createBuffer(1,context.sampleRate*2,context.sampleRate);
-    const noiseData=noiseBuffer.getChannelData(0);
-    for(let i=0;i<noiseData.length;i++) noiseData[i]=(Math.random()*2-1)*.12;
-    const noise=context.createBufferSource();
-    const noiseFilter=context.createBiquadFilter();
-    const noiseGain=context.createGain();
-    noise.buffer=noiseBuffer;
-    noise.loop=true;
-    noiseFilter.type="lowpass";
-    noiseFilter.frequency.value=650;
-    noiseGain.gain.value=.045;
-    noise.connect(noiseFilter);
-    noiseFilter.connect(noiseGain);
-    noiseGain.connect(master);
-    noise.start();
+    filter.frequency.value=1250;
+    volume.gain.value=.42;
+    source.connect(filter);
+    filter.connect(volume);
+    volume.connect(context.destination);
+    source.start();
     await context.resume();
     setPlaying(true);
   }
