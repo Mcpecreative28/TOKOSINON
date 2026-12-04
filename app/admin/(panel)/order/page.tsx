@@ -23,7 +23,7 @@ async function updateOrderStatus(formData:FormData) {
   revalidatePath("/admin/order");
   revalidatePath("/admin");
 }
-const labels:Record<string,string>={pending:"MENUNGGU",confirmed:"DIKONFIRMASI",in_progress:"DIKERJAKAN",completed:"SELESAI",cancelled:"DIBATALKAN"};
+const labels:Record<string,string>={pending:"MENUNGGU",confirmed:"DIKONFIRMASI",in_progress:"SEDANG DIPROSES",completed:"SELESAI",cancelled:"DIBATALKAN"};
 export const dynamic="force-dynamic";
 export const runtime="nodejs";
 export default async function AdminOrders() {
@@ -44,14 +44,14 @@ export default async function AdminOrders() {
   `);
   const counts=await pool.query<{status:string;total:number}>("SELECT status,COUNT(*)::int AS total FROM orders GROUP BY status");
   const countMap=new Map(counts.rows.map(row=>[row.status,row.total]));
-  return <main className="subpage admin-dashboard"><div className="subpage-head"><p className="eyebrow">CONTROL ROOM / CONTRACT REGISTER</p><h1>ORDER<br/><em>LEDGER.</em></h1><p>Daftar kontrak yang dibuat melalui website. Perbarui status setelah konfirmasi melalui WhatsApp.</p></div>
+  return <main className="subpage admin-dashboard"><div className="subpage-head"><p className="eyebrow">PANEL ADMIN / PESANAN</p><h1>DAFTAR<br/><em>PESANAN.</em></h1><p>Pesanan yang masuk dari website. Perbarui status setelah admin mengonfirmasi melalui WhatsApp.</p></div>
     <div className="admin-order-summary">{["pending","confirmed","in_progress","completed","cancelled"].map(status=><div key={status}><small>{labels[status]}</small><b>{countMap.get(status)??0}</b></div>)}</div>
     <div className="admin-order-list">{result.rows.length?result.rows.map(order=><article className="admin-order-card" key={order.id}>
       <div className="admin-order-head"><b>{order.order_code}</b><span className={"review-status "+(order.status==="completed"?"approved":order.status==="cancelled"?"rejected":"pending")}>{labels[order.status]??order.status}</span></div>
       <div className="admin-order-details"><span>{order.game==="blood-strike"?"BLOOD STRIKE":order.game==="echocalypse"?"ECHOCALYPSE":"LAYANAN"}</span><strong>{order.product_name??"Produk tidak tersedia"}</strong><small>{order.tier_label??"Paket tidak tersedia"} · {new Intl.DateTimeFormat("id-ID",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Jakarta"}).format(order.created_at)} WIB</small></div>
-      <div className="admin-order-price"><span>Dasar <b>{rupiah(order.base_amount_idr)}</b></span>{order.discount_amount_idr>0?<span>Diskon <b>−{rupiah(order.discount_amount_idr)}</b></span>:null}<strong>{rupiah(order.final_amount_idr)}</strong></div>
-      {order.customer_name||order.customer_contact?<p className="admin-order-customer">{order.customer_name??"Pelanggan"} · {order.customer_contact??"Kontak belum diisi"}</p>:<p className="admin-order-customer">Detail pelanggan dilanjutkan melalui WhatsApp.</p>}
-      <form action={updateOrderStatus} className="admin-order-update"><input type="hidden" name="id" value={order.id}/><label htmlFor={"status-"+order.id}>STATUS</label><select id={"status-"+order.id} name="status" defaultValue={order.status}>{Object.entries(labels).map(([value,label])=><option value={value} key={value}>{label}</option>)}</select><button type="submit">UPDATE STATUS</button></form>
-    </article>):<div className="empty-record">BELUM ADA ORDER TERCATAT.<br/><small>Order baru akan muncul setelah pengunjung menekan tombol lanjut ke WhatsApp.</small></div>}</div>
+      <div className="admin-order-price"><span>Harga awal <b>{rupiah(order.base_amount_idr)}</b></span>{order.discount_amount_idr>0?<span>Diskon <b>−{rupiah(order.discount_amount_idr)}</b></span>:null}<strong>{rupiah(order.final_amount_idr)}</strong></div>
+      {order.customer_name||order.customer_contact?<p className="admin-order-customer">{order.customer_name??"Pelanggan"} · {order.customer_contact??"Kontak belum tersedia"}</p>:<p className="admin-order-customer">Detail pelanggan dikonfirmasi melalui WhatsApp.</p>}
+      <form action={updateOrderStatus} className="admin-order-update"><input type="hidden" name="id" value={order.id}/><label htmlFor={"status-"+order.id}>STATUS PESANAN</label><select id={"status-"+order.id} name="status" defaultValue={order.status}>{Object.entries(labels).map(([value,label])=><option value={value} key={value}>{label}</option>)}</select><button type="submit">SIMPAN STATUS PESANAN</button></form>
+    </article>):<div className="empty-record">BELUM ADA PESANAN.<br/><small>Pesanan akan muncul setelah pelanggan mengirim formulir pemesanan.</small></div>}</div>
   </main>;
 }
