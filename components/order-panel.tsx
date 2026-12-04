@@ -8,11 +8,11 @@ export function OrderPanel({game,items}:{game?:"Blood Strike"|"Echocalypse";item
   const [slug,setSlug] = useState(available[0]?.slug ?? "");
   const [tierIndex,setTierIndex] = useState(0);
   const product = available.find(p=>p.slug===slug) ?? available[0];
+  const [orderCode] = useState(()=>"TS-" + crypto.randomUUID().slice(0,6).toUpperCase());
   if (!product || product.tiers.length===0) return <section className="order-panel"><p className="eyebrow">KONTRAK BELUM TERSEDIA</p></section>;
   const selected = product.tiers[Math.min(tierIndex,product.tiers.length-1)];
   const finalPrice = selected.finalPrice ?? selected.price;
   const tierLabel = [selected.label,selected.seasonPhase].filter(Boolean).join(" / ");
-  const orderCode = "TS-" + (typeof crypto!=="undefined" && "randomUUID" in crypto ? crypto.randomUUID().slice(0,6).toUpperCase() : Date.now().toString(36).slice(-6).toUpperCase());
   const message = encodeURIComponent([
     "Halo TOKOSINON, saya ingin membuat kontrak order.",
     "Kode: "+orderCode,
