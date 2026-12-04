@@ -61,16 +61,16 @@ export const dynamic="force-dynamic";
 export const runtime="nodejs";
 export default async function AdminSettings({searchParams}:{searchParams:Promise<{error?:string;saved?:string}>}) {
   const [settings,params]=await Promise.all([getSiteSettings(),searchParams]);
-  return <main className="subpage admin-dashboard"><div className="subpage-head"><p className="eyebrow">CONTROL ROOM / PUBLIC CONFIGURATION</p><h1>SITE<br/><em>SETTINGS.</em></h1><p>Perubahan kontak langsung diterapkan pada header, formulir order, dan halaman kontak.</p></div>
+  return <main className="subpage admin-dashboard"><div className="subpage-head"><p className="eyebrow">PANEL ADMIN / PENGATURAN</p><h1>PENGATURAN<br/><em>WEBSITE.</em></h1><p>Perbarui nomor WhatsApp, email, dan akun media sosial TOKOSINON.</p></div>
     {params.error?<p className="admin-form-error">Format pengaturan tidak valid.</p>:null}
     {params.saved?<p className="admin-form-success">PENGATURAN TERSIMPAN.</p>:null}
     <form action={saveSettings} className="admin-settings-form">
       <label>WHATSAPP NUMBER<input name="whatsapp" defaultValue={settings.whatsappNumber} required/></label>
-      <label>SUPPORT EMAIL<input name="email" type="email" defaultValue={settings.contactEmail} required/></label>
+      <label>EMAIL KONTAK<input name="email" type="email" defaultValue={settings.contactEmail} required/></label>
       <label>INSTAGRAM URL<input name="instagram" type="url" defaultValue={settings.instagramUrl} required/></label>
       <label>TIKTOK URL<input name="tiktok" type="url" defaultValue={settings.tiktokUrl} required/></label>
       <label>YOUTUBE URL<input name="youtube" type="url" defaultValue={settings.youtubeUrl} required/></label>
-      <button className="primary-button" type="submit">SIMPAN PENGATURAN ↗</button>
+      <button className="primary-button" type="submit">SIMPAN PERUBAHAN ↗</button>
     </form>
   </main>;
 }
