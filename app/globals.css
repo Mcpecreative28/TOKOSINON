@@ -225,3 +225,4 @@ button,select{font:inherit;color:inherit}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+.footer-symbol{display:block;width:48px;height:48px;color:var(--paper)}
