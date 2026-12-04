@@ -1,4 +1,4 @@
-import { Pool } from "pg";
+import { getDbPool } from "@/lib/db";
 import { catalog, type CatalogProduct, type CatalogTier } from "@/lib/catalog";
 
 type ProductRow = {
@@ -12,19 +12,6 @@ type DiscountRow = {
   product_ids:string[]; category_ids:string[]; badge:string|null;
 };
 
-const globalPool = globalThis as typeof globalThis & { tokosinonPool?: Pool };
-function getPool() {
-  if (!process.env.DATABASE_URL) return null;
-  globalPool.tokosinonPool ??= new Pool({
-    connectionString: process.env.DATABASE_URL,
-    max: 5,
-    idleTimeoutMillis: 10000,
-    connectionTimeoutMillis: 5000,
-    ssl: process.env.DATABASE_URL.includes("neon.tech") ? { rejectUnauthorized: false } : undefined
-  });
-  return globalPool.tokosinonPool;
-}
-
 function formatPhase(phase:string|null) {
   if (phase === "early") return "Early";
   if (phase === "mid") return "Mid";
@@ -33,7 +20,7 @@ function formatPhase(phase:string|null) {
 }
 
 export async function getCatalog(): Promise<CatalogProduct[]> {
-  const pool = getPool();
+  const pool = getDbPool();
   if (!pool) return catalog;
   const [products, discounts] = await Promise.all([
     pool.query<ProductRow>(`
