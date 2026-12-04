@@ -1062,3 +1062,6 @@ dialog::backdrop{background:#070b10a8;backdrop-filter:blur(7px)}
 @supports not (backdrop-filter:blur(1px)){
   .header-order,.primary-button,.audio-toggle,.contact-card,.testimonial-entry,.testimonial-summary,.testimonial-form-section,.testimonial-empty{background:var(--panel)}
 }
+
+.testimonial-hero-mark>span{position:relative;top:auto;right:auto;color:color-mix(in oklch,var(--paper) 30%,transparent)}
+@media(max-width:760px){.testimonial-hero-mark>span{font-size:46px}}
