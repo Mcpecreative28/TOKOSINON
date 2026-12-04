@@ -19,7 +19,7 @@ export default async function Home() {
         <h1>LAYANAN GAME<br/>DENGAN HARGA <em>JELAS.</em></h1>
         <p className="hero-lede">Pilih game dan paket yang kamu inginkan. Cek harganya, lalu lanjutkan pemesanan lewat WhatsApp.</p>
         <div className="hero-ctas">
-          <a className="primary-button" href=" #layanan">LIHAT LAYANAN <ArrowDownRight size={18}/></a>
+          <a className="primary-button" href="#layanan">LIHAT LAYANAN <ArrowDownRight size={18}/></a>
           <Link className="text-link" href="/faq">CARA PESAN <ArrowUpRight size={16}/></Link>
         </div>
         <div className="hero-proof"><span><b>02</b> GAME</span><span><b>CHAT</b> ADMIN</span><span><b>HARGA</b> TERBUKA</span></div>
@@ -44,7 +44,7 @@ export default async function Home() {
       <div className="hero-bottom"><span>PILIH LAYANAN</span><span>DAFTAR LAYANAN / TS-01</span><span>01 — 06</span></div>
     </section>
     <section className="trust-strip"><div><ShieldCheck/><span><b>TRANSPARAN</b><small>Harga ditampilkan di awal</small></span></div><div><Crosshair/><span><b>TERARAH</b><small>Paket sesuai kebutuhan</small></span></div><div><Clock3/><span><b>KOMUNIKASI LANGSUNG</b><small>Konfirmasi via WhatsApp</small></span></div></section>
-    <section className="section" id="contracts"><div className="section-heading"><div><p className="eyebrow">01 / PILIH GAME</p><h2>LAYANAN <em>GAME.</em></h2></div><p className="section-note">Pilih game untuk melihat layanan dan paket yang tersedia.</p></div>
+    <section className="section" id="layanan"><div className="section-heading"><div><p className="eyebrow">01 / PILIH GAME</p><h2>LAYANAN <em>GAME.</em></h2></div><p className="section-note">Pilih game untuk melihat layanan dan paket yang tersedia.</p></div>
       <div className="game-panels">
         <Link href="/blood-strike" className="game-panel blood">
           <span className="panel-index">01 / FPS</span><span className="panel-code">01</span>
