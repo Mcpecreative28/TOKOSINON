@@ -609,3 +609,6 @@ select option{background:var(--panel);color:var(--paper)}
  .faq-list details p{margin:0 28px 20px 37px;font-size:12px}
  .faq-contact{align-items:flex-start;flex-direction:column}
 }
+
+.admin-oauth-note{max-width:520px;margin:18px 0;padding:15px 17px;border-left:2px solid var(--red);background:var(--panel);color:var(--muted);font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+.admin-oauth-note code{display:block;margin-top:7px;color:var(--paper);font:10px var(--mono)}
