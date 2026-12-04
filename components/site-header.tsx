@@ -31,6 +31,7 @@ export function SiteHeader({whatsappNumber="6288291390369"}:{whatsappNumber?:str
   const [theme,setTheme] = useState<ThemeChoice>("system");
   const [themeMenuOpen,setThemeMenuOpen] = useState(false);
   const themePickerRef = useRef<HTMLDivElement>(null);
+  const themeTriggerRef = useRef<HTMLButtonElement>(null);
   const [clock,setClock] = useState("--:--");
 
   useEffect(() => {
@@ -50,7 +51,7 @@ export function SiteHeader({whatsappNumber="6288291390369"}:{whatsappNumber?:str
   useEffect(() => {
     if (!themeMenuOpen) return;
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setThemeMenuOpen(false);
+      if (event.key === "Escape") { setThemeMenuOpen(false); themeTriggerRef.current?.focus(); }
     };
     window.addEventListener("keydown",closeOnEscape);
     return () => window.removeEventListener("keydown",closeOnEscape);
@@ -83,11 +84,11 @@ export function SiteHeader({whatsappNumber="6288291390369"}:{whatsappNumber?:str
     </nav>
     <div className="header-actions">
       <div className="theme-picker" ref={themePickerRef}>
-        <button className="theme-trigger" type="button" onClick={()=>setThemeMenuOpen(value=>!value)} aria-label={"Tema: "+currentTheme.label} aria-haspopup="menu" aria-expanded={themeMenuOpen}>
+        <button className="theme-trigger" type="button" onClick={()=>setThemeMenuOpen(value=>!value)} aria-label={"Tema: "+currentTheme.label} aria-haspopup="true" aria-expanded={themeMenuOpen} ref={themeTriggerRef}>
           <ThemeIcon size={17}/><span>{currentTheme.label}</span><ChevronDown size={13}/>
         </button>
-        {themeMenuOpen?<div className="theme-menu" role="menu" aria-label="Pilih tema">
-          {themeOptions.map(option=>{const Icon=option.icon;return <button key={option.value} type="button" role="menuitemradio" aria-checked={theme===option.value} className={theme===option.value?"theme-option is-selected":"theme-option"} onClick={()=>chooseTheme(option.value)}><Icon size={16}/><span>{option.label}</span>{theme===option.value?<span className="theme-check" aria-hidden="true">✓</span>:null}</button>;})}
+        {themeMenuOpen?<div className="theme-menu" role="group" aria-label="Pilih tema">
+          {themeOptions.map(option=>{const Icon=option.icon;return <button key={option.value} type="button" aria-pressed={theme===option.value} className={theme===option.value?"theme-option is-selected":"theme-option"} onClick={()=>chooseTheme(option.value)}><Icon size={16}/><span>{option.label}</span>{theme===option.value?<span className="theme-check" aria-hidden="true">✓</span>:null}</button>;})}
         </div>:null}
       </div>
       <a className="header-order" href={"https://wa.me/"+whatsappNumber.replace(/\D/g,"")}><span>PESAN SEKARANG</span><b>↗</b></a>
