@@ -2,13 +2,14 @@ import Link from "next/link";
 import {ArrowDownRight,ArrowUpRight,ShieldCheck,Crosshair,Clock3} from "lucide-react";
 import {rupiah} from "@/lib/catalog";
 import {getCatalog} from "@/lib/catalog-data";
+import {getSiteSettings} from "@/lib/settings-data";
 import {OrderPanel} from "@/components/order-panel";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 export default async function Home() {
-  const catalog = await getCatalog();
+  const [catalog,settings] = await Promise.all([getCatalog(),getSiteSettings()]);
   return <main>
     <section className="hero"><div className="hero-grid"/><div className="hero-stamp">FIELD RECORD<br/>NO. 001 / ID</div>
       <div className="hero-copy"><p className="eyebrow"><i/> PRIVATE MERCENARY SERVICE / EST. INDONESIA</p><h1>SETIAP MISI<br/>PUNYA <em>HARGA.</em></h1><p className="hero-lede">Pilih kontrak. Kami jalankan operasinya. Layanan bantuan game dengan detail yang jelas, komunikasi langsung, dan progres yang bisa kamu pantau.</p><div className="hero-ctas"><a className="primary-button" href="#contracts">LIHAT KONTRAK <ArrowDownRight size={18}/></a><Link className="text-link" href="/faq">BACA PROSEDUR <ArrowUpRight size={16}/></Link></div></div>
@@ -22,7 +23,7 @@ export default async function Home() {
       <div className="rate-list">{catalog.map((p,i)=><div className="rate-row" key={p.id??p.slug}><span className="rate-no">0{i+1}</span><div className="rate-name"><b>{p.name}</b><small>{p.game}{p.region?" / "+p.region:""}</small></div><div className="rate-prices">{p.tiers.map((t,j)=><span key={t.id??t.label+"-"+j}>{[t.label,t.seasonPhase].filter(Boolean).join(" / ")} <b>{rupiah(t.finalPrice??t.price)}</b>{t.discountAmount ? <del>{rupiah(t.price)}</del> : null}</span>)}</div></div>)}</div>
       <p className="rate-footnote">Harga dan diskon mengikuti data layanan yang aktif.</p>
     </section>
-    <section className="section order-section"><div className="order-intro"><p className="eyebrow">04 / INITIATE REQUEST</p><h2>SIAPKAN<br/><em>OPERASI.</em></h2><p>Pilih game dan layanan. Rincian kontrak disiapkan otomatis untuk percakapan WhatsApp.</p><div className="order-note">NO AUTO PAYMENT<br/>NO HIDDEN FEE<br/>HUMAN CONFIRMATION</div></div><OrderPanel items={catalog}/></section>
+    <section className="section order-section"><div className="order-intro"><p className="eyebrow">04 / INITIATE REQUEST</p><h2>SIAPKAN<br/><em>OPERASI.</em></h2><p>Pilih game dan layanan. Rincian kontrak disiapkan otomatis untuk percakapan WhatsApp.</p><div className="order-note">NO AUTO PAYMENT<br/>NO HIDDEN FEE<br/>HUMAN CONFIRMATION</div></div><OrderPanel items={catalog} whatsappNumber={settings.whatsappNumber}/></section>
     <section className="manifesto"><span>FIELD NOTE / 05</span><p>“Kepercayaan dimulai dari hal sederhana: <em>jelas apa yang dikerjakan, jelas berapa biayanya.</em>”</p><small>TOKOSINON OPERATIONS DESK</small></section>
     <section className="section sponsors"><div><p className="eyebrow">06 / NETWORK ALLIES</p><h2>SUPPORTED <em>BY.</em></h2></div><div className="sponsor-names"><span>NIMESTAR FAMILY CREATOR</span><span>TWO FOREVER CIRCLE</span></div></section>
   </main>;
