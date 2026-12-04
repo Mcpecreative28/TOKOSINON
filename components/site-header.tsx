@@ -53,7 +53,7 @@ export function SiteHeader({whatsappNumber="6288291390369"}:{whatsappNumber?:str
     </nav>
     <div className="header-actions">
       <ThemeSwitch theme={theme} onToggle={toggleTheme}/>
-      <a className="header-order" href={"https://wa.me/"+whatsappNumber.replace(/\\D/g,"")}><span>BUAT KONTRAK</span><b>↗</b></a>
+      <a className="header-order" href={"https://wa.me/"+whatsappNumber.replace(/\D/g,"")}><span>BUAT KONTRAK</span><b>↗</b></a>
       <button className="icon-button mobile-menu" type="button" onClick={()=>setOpen(!open)} aria-label={open?"Tutup menu":"Buka menu"} aria-expanded={open}>{open?<X size={19}/>:<Menu size={19}/>}</button>
     </div>
   </header>;
