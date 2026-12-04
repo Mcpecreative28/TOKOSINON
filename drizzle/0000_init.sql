@@ -107,7 +107,7 @@ CREATE TABLE IF NOT EXISTS visitor_events (
   path text NOT NULL,
   referrer_host text,
   occurred_at timestamptz NOT NULL DEFAULT now(),
-  visitor_day date
+  visitor_day date GENERATED ALWAYS AS ((occurred_at AT TIME ZONE 'Asia/Jakarta')::date) STORED
 );
 CREATE TABLE IF NOT EXISTS audit_logs (
   id bigserial PRIMARY KEY,
