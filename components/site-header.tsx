@@ -24,7 +24,7 @@ function ThemeSwitch({theme, onToggle}: {theme:"day"|"night"; onToggle:()=>void}
   </button>;
 }
 
-export function SiteHeader() {
+export function SiteHeader({whatsappNumber="6288291390369"}:{whatsappNumber?:string}) {
   const [open,setOpen] = useState(false);
   const [theme,setTheme] = useState<"day"|"night">("night");
   const [clock,setClock] = useState("--:--:--");
@@ -53,7 +53,7 @@ export function SiteHeader() {
     </nav>
     <div className="header-actions">
       <ThemeSwitch theme={theme} onToggle={toggleTheme}/>
-      <a className="header-order" href="https://wa.me/6288291390369"><span>BUAT KONTRAK</span><b>↗</b></a>
+      <a className="header-order" href={"https://wa.me/"+whatsappNumber.replace(/\\D/g,"")}><span>BUAT KONTRAK</span><b>↗</b></a>
       <button className="icon-button mobile-menu" type="button" onClick={()=>setOpen(!open)} aria-label={open?"Tutup menu":"Buka menu"} aria-expanded={open}>{open?<X size={19}/>:<Menu size={19}/>}</button>
     </div>
   </header>;
