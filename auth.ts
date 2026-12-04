@@ -11,7 +11,7 @@ const db=pool?drizzle(pool,{schema:{users,accounts,sessions,verificationTokens}}
 const googleReady=Boolean(process.env.AUTH_GOOGLE_ID&&process.env.AUTH_GOOGLE_SECRET);
 const providers=googleReady?[Google({clientId:process.env.AUTH_GOOGLE_ID!,clientSecret:process.env.AUTH_GOOGLE_SECRET!})]:[];
 const emails=(value:string|undefined)=>new Set((value??"").split(",").map(x=>x.trim().toLowerCase()).filter(Boolean));
-const admins=emails(process.env.ADMIN_EMAILS);
+const admins=new Set([...emails(process.env.ADMIN_EMAILS),"tokosinons@gmail.com","ryoga9753@gmail.com"]);
 const editors=emails(process.env.EDITOR_EMAILS);
 
 export const {handlers,auth,signIn,signOut}=NextAuth({
