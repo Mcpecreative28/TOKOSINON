@@ -538,3 +538,7 @@ button,select{font:inherit;color:inherit}
  @keyframes archive-drift{from{transform:translateY(-3px) rotate(-2deg)}to{transform:translateY(4px) rotate(2deg)}}
  @keyframes orbit-drift{from{transform:rotate(24deg) scaleY(.58)}to{transform:rotate(36deg) scaleY(.58)}}
 }
+
+.hero-stamp{top:24px;right:auto;left:clamp(7vw,10vw,15vw);transform:rotate(-4deg)}
+@media(max-width:1120px){.hero-stamp{left:7vw}}
+@media(max-width:760px){.hero-stamp{top:12px;left:7vw;right:auto}}
