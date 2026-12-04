@@ -3,6 +3,7 @@ import {getDbPool} from "@/lib/db";
 import {revalidatePath} from "next/cache";
 import {redirect} from "next/navigation";
 import {z} from "zod";
+import {CustomSelect} from "@/components/custom-select";
 
 const discountSchema=z.object({
   name:z.string().trim().min(2).max(120),
@@ -98,12 +99,12 @@ export default async function AdminDiscounts({searchParams}:{searchParams:Promis
     {params.created?<p className="admin-form-success">DISKON BERHASIL DIBUAT.</p>:null}
     <form action={createDiscount} className="admin-discount-form">
       <label>NAMA DISKON<input name="name" required minLength={2} maxLength={120}/></label>
-      <div className="admin-form-grid"><label>JENIS<select name="type" defaultValue="percent"><option value="percent">Persentase (%)</option><option value="fixed">Potongan tetap (Rp)</option></select></label><label>NILAI<input name="value" type="number" min="1" max="100000000" required/></label><label>MULAI / WIB<input name="startsAt" type="datetime-local" required/></label><label>BERAKHIR / WIB<input name="endsAt" type="datetime-local" required/></label></div>
+      <div className="admin-form-grid"><label>JENIS<CustomSelect name="type" defaultValue="percent" ariaLabel="Jenis diskon" options={[{value:"percent",label:"Persentase (%)"},{value:"fixed",label:"Potongan tetap (Rp)"}]}/></label><label>NILAI<input name="value" type="number" min="1" max="100000000" required/></label><label>MULAI / WIB<input name="startsAt" type="datetime-local" required/></label><label>BERAKHIR / WIB<input name="endsAt" type="datetime-local" required/></label></div>
       <label>LABEL / BADGE<input name="badge" maxLength={40} placeholder="Contoh: SEASON SALE"/></label>
       <div className="admin-target-grid"><fieldset><legend>PRODUK TARGET</legend>{products.rows.map(p=><label key={p.id}><input type="checkbox" name="productIds" value={p.id}/>{p.name}</label>)}</fieldset><fieldset><legend>KATEGORI TARGET</legend>{categories.rows.map(c=><label key={c.id}><input type="checkbox" name="categoryIds" value={c.id}/>{c.name}</label>)}</fieldset></div>
       <p className="admin-form-hint">Tanpa target produk atau kategori berarti berlaku untuk seluruh katalog.</p>
       <button className="primary-button" type="submit">BUAT DISKON ↗</button>
     </form>
-    <section className="admin-discount-list"><h2>DISCOUNT REGISTER</h2>{discounts.rows.map(d=><article className="admin-discount-row" key={d.id}><div><b>{d.name}</b><small>{d.discount_type==="percent"?d.value+"%":"Rp "+d.value.toLocaleString("id-ID")} · {new Intl.DateTimeFormat("id-ID",{dateStyle:"medium",timeZone:"Asia/Jakarta"}).format(d.starts_at)} — {new Intl.DateTimeFormat("id-ID",{dateStyle:"medium",timeZone:"Asia/Jakarta"}).format(d.ends_at)}</small></div><span className={d.is_active?"active":"inactive"}>{d.is_active?"ACTIVE":"PAUSED"}</span><form action={toggleDiscount}><input type="hidden" name="id" value={d.id}/><input type="hidden" name="active" value={String(!d.is_active)}/><button type="submit">{d.is_active?"PAUSE":"ACTIVATE"}</button></form></article>)}</section>
+    <section className="admin-discount-list"><h2>DAFTAR DISKON</h2>{discounts.rows.map(d=><article className="admin-discount-row" key={d.id}><div><b>{d.name}</b><small>{d.discount_type==="percent"?d.value+"%":"Rp "+d.value.toLocaleString("id-ID")} · {new Intl.DateTimeFormat("id-ID",{dateStyle:"medium",timeZone:"Asia/Jakarta"}).format(d.starts_at)} — {new Intl.DateTimeFormat("id-ID",{dateStyle:"medium",timeZone:"Asia/Jakarta"}).format(d.ends_at)}</small></div><span className={d.is_active?"active":"inactive"}>{d.is_active?"AKTIF":"NONAKTIF"}</span><form action={toggleDiscount}><input type="hidden" name="id" value={d.id}/><input type="hidden" name="active" value={String(!d.is_active)}/><button type="submit">{d.is_active?"NONAKTIFKAN":"AKTIFKAN"}</button></form></article>)}</section>
   </main>;
 }
