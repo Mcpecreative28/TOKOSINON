@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound(){return <main className="subpage"><div className="subpage-head"><p className="eyebrow">ARCHIVE ERROR / 404</p><h1>FILE<br/><em>NOT FOUND.</em></h1><p>Dokumen yang kamu cari tidak tersedia atau sudah dipindahkan dari arsip.</p></div><Link href="/" className="primary-button">KEMBALI KE BERANDA ↗</Link></main>}
