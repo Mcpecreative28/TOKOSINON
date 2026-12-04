@@ -1,5 +1,6 @@
 "use client";
-import Script from "next/script";\nimport Link from "next/link";
+import Script from "next/script";
+import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
 import {CustomSelect} from "@/components/custom-select";
 type TurnstileOptions={sitekey:string;theme:"auto";callback:(token:string)=>void;"expired-callback":()=>void;"error-callback":()=>void};
