@@ -226,3 +226,5 @@ button,select{font:inherit;color:inherit}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 .footer-symbol{display:block;width:48px;height:48px;color:var(--paper)}
+
+.rate-prices del,.tier-line del{display:block;margin-top:4px;color:var(--muted);font-size:9px;text-decoration:line-through}.discount-line{margin:-12px 0 20px;color:var(--acid);font:10px var(--mono)}
