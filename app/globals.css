@@ -970,3 +970,46 @@ body{transition:background-color .25s ease,color .25s ease}
   .header-actions{gap:6px}
 }
 @media(prefers-reduced-motion:reduce){.theme-menu{animation:none}}
+
+/* Contact and testimonial finishing styles */
+.testimonial-hero-link,.testimonial-empty>a{display:inline-flex;width:max-content;max-width:100%;align-items:center;gap:10px;margin-top:20px;padding:12px 15px;border:1px solid var(--line-strong);border-radius:7px;background:var(--panel);color:var(--paper);font:9px var(--mono);letter-spacing:.04em;transition:border-color .2s ease,background .2s ease}
+.testimonial-hero-link:hover,.testimonial-empty>a:hover{border-color:var(--red);background:var(--panel-raised)}
+.testimonial-empty{align-items:flex-start;justify-content:center;min-height:245px;padding:clamp(22px,4vw,42px);border-radius:12px;background:var(--panel);text-align:left}
+.testimonial-empty-index{color:var(--red);font:9px var(--mono);letter-spacing:.12em}
+.testimonial-empty h3{margin:3px 0;color:var(--paper);font:800 clamp(38px,5vw,58px)/.95 var(--display);letter-spacing:-.035em}
+.testimonial-empty h3 em{color:var(--red);font-family:var(--body);font-style:normal}
+.testimonial-empty p{max-width:470px;margin:0;color:var(--muted);font:12px/1.8 var(--body)}
+.testimonial-empty>a{margin-top:8px}
+.testimonial-hero-mark{animation:none;opacity:.2}
+.testimonial-hero-mark::before,.testimonial-hero-mark::after{animation:none}
+.contact-hero{min-height:clamp(320px,40vw,470px)}
+.contact-hero h1{max-width:100%;font-size:clamp(58px,8.8vw,118px);line-height:.88;letter-spacing:-.055em;overflow-wrap:normal}
+.contact-hero h1 em{font-style:normal;color:var(--red)}
+.contact-hero-orbit{position:absolute;top:50%;right:6%;display:grid;width:clamp(100px,15vw,190px);aspect-ratio:1;place-items:center;border:1px solid var(--line-strong);border-radius:50%;color:var(--muted);font:9px var(--mono);letter-spacing:.14em;transform:translateY(-50%);pointer-events:none}
+.contact-hero-orbit::before,.contact-hero-orbit::after{position:absolute;inset:12%;border:1px solid var(--line);border-radius:50%;content:""}
+.contact-hero-orbit::after{inset:28%;border-color:color-mix(in srgb,var(--red) 35%,var(--line));}
+.contact-hero-orbit i{width:7px;height:7px;border-radius:50%;background:var(--red)}
+.contact-section{max-width:1100px;margin-inline:auto}
+.contact-section-heading h2{font-size:clamp(38px,5vw,64px)}
+.contact-card{border-radius:12px;background:var(--panel);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.contact-card-primary{background:linear-gradient(145deg,color-mix(in srgb,var(--red-deep) 18%,var(--panel)),var(--panel))}
+.contact-card-title{font-size:clamp(30px,3.2vw,42px)}
+.testimonial-form-section{margin-top:70px}
+.testimonial-form-note{border-radius:10px}
+.testimonial-form-message[role="status"]{border-radius:8px;background:var(--panel)}
+@media(max-width:760px){
+  .contact-hero{min-height:0;padding-block:32px 42px}
+  .contact-hero h1{font-size:clamp(42px,11vw,76px);line-height:.92;letter-spacing:-.045em}
+  .contact-hero-orbit{top:8%;right:-35px;width:120px;transform:none;opacity:.12}
+  .testimonial-hero{min-height:0;padding-block:32px 42px}
+  .testimonial-hero h1{font-size:clamp(52px,13vw,82px);line-height:.9}
+  .testimonial-hero-mark{top:16%;right:-12%;width:140px;opacity:.1}
+  .testimonial-summary{gap:12px;padding:17px}
+  .testimonial-summary>strong{font-size:48px}
+  .testimonial-summary-side{font-size:7px}
+  .testimonial-form-section{margin-top:45px}
+}
+@media(max-width:360px){
+  .contact-hero h1{font-size:40px}
+  .testimonial-hero h1{font-size:48px}
+}
