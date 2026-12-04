@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, Monitor, Moon, Sun, X } from "lucide-react";
 
 const links = [["Blood Strike", "/blood-strike"], ["Echocalypse", "/echocalypse"], ["Testimoni", "/testimoni"], ["FAQ", "/faq"], ["Kontak", "/kontak"]] as const;
@@ -30,6 +30,7 @@ export function SiteHeader({whatsappNumber="6288291390369"}:{whatsappNumber?:str
   const [open,setOpen] = useState(false);
   const [theme,setTheme] = useState<ThemeChoice>("system");
   const [themeMenuOpen,setThemeMenuOpen] = useState(false);
+  const themePickerRef = useRef<HTMLDivElement>(null);
   const [clock,setClock] = useState("--:--");
 
   useEffect(() => {
@@ -55,6 +56,15 @@ export function SiteHeader({whatsappNumber="6288291390369"}:{whatsappNumber?:str
     return () => window.removeEventListener("keydown",closeOnEscape);
   },[themeMenuOpen]);
 
+  useEffect(() => {
+    if (!themeMenuOpen) return;
+    const closeOnOutside = (event: PointerEvent) => {
+      if (themePickerRef.current && !themePickerRef.current.contains(event.target as Node)) setThemeMenuOpen(false);
+    };
+    document.addEventListener("pointerdown",closeOnOutside);
+    return () => document.removeEventListener("pointerdown",closeOnOutside);
+  },[themeMenuOpen]);
+
   function chooseTheme(next: ThemeChoice) {
     setTheme(next);
     applyTheme(next);
@@ -72,7 +82,7 @@ export function SiteHeader({whatsappNumber="6288291390369"}:{whatsappNumber?:str
       {links.map(([label,url],index)=><Link key={url} href={url} onClick={()=>setOpen(false)}><span className="nav-index">0{index+1}</span>{label}</Link>)}
     </nav>
     <div className="header-actions">
-      <div className="theme-picker">
+      <div className="theme-picker" ref={themePickerRef}>
         <button className="theme-trigger" type="button" onClick={()=>setThemeMenuOpen(value=>!value)} aria-label={"Tema: "+currentTheme.label} aria-haspopup="menu" aria-expanded={themeMenuOpen}>
           <ThemeIcon size={17}/><span>{currentTheme.label}</span><ChevronDown size={13}/>
         </button>
