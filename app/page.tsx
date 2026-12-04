@@ -43,7 +43,7 @@ export default async function Home() {
       </div>
       <div className="hero-bottom"><span>PILIH LAYANAN</span><span>DAFTAR LAYANAN / TS-01</span><span>01 — 06</span></div>
     </section>
-    <section className="trust-strip"><div><ShieldCheck/><span><b>TRANSPARAN</b><small>Harga ditampilkan di awal</small></span></div><div><Crosshair/><span><b>TERARAH</b><small>Paket sesuai kebutuhan</small></span></div><div><Clock3/><span><b>KOMUNIKASI LANGSUNG</b><small>Konfirmasi via WhatsApp</small></span></div></section>
+    <section className="trust-strip"><div><ShieldCheck/><span><b>HARGA JELAS</b><small>Lihat biaya sebelum memesan</small></span></div><div><Crosshair/><span><b>PILIH PAKET</b><small>Beberapa pilihan untuk tiap layanan</small></span></div><div><Clock3/><span><b>CHAT ADMIN</b><small>Konfirmasi pesanan lewat WhatsApp</small></span></div></section>
     <section className="section" id="layanan"><div className="section-heading"><div><p className="eyebrow">01 / PILIH GAME</p><h2>LAYANAN <em>GAME.</em></h2></div><p className="section-note">Pilih game untuk melihat layanan dan paket yang tersedia.</p></div>
       <div className="game-panels">
         <Link href="/blood-strike" className="game-panel blood">
@@ -63,7 +63,7 @@ export default async function Home() {
       <p className="rate-footnote">Harga dan diskon mengikuti data layanan yang aktif.</p>
     </section>
     <section className="section order-section"><div className="order-intro"><p className="eyebrow">03 / PEMESANAN</p><h2>MAU<br/><em>PESAN?</em></h2><p>Pilih game dan paket. Rincian pesanan akan dikirim ke WhatsApp.</p><div className="order-note">TANPA PEMBAYARAN OTOMATIS<br/>HARGA DITAMPILKAN<br/>KONFIRMASI OLEH ADMIN</div></div><OrderPanel items={catalog} whatsappNumber={settings.whatsappNumber}/></section>
-    <section className="manifesto"><span>CATATAN / 04</span><p>“Kepercayaan dimulai dari hal sederhana: <em>jelas apa yang dikerjakan, jelas berapa biayanya.</em>”</p><small>TIM TOKOSINON</small></section>
+    <section className="manifesto"><span>CATATAN / 04</span><p>“Lihat layanan dan harganya dulu. <em>Kalau masih ada yang ingin ditanyakan, chat admin sebelum memesan.</em>”</p><small>TIM TOKOSINON</small></section>
     <section className="section sponsors"><div><p className="eyebrow">05 / PARTNER</p><h2>SUPPORTED <em>BY.</em></h2></div><div className="sponsor-names"><span>NIMESTAR FAMILY CREATOR</span><span>TWO FOREVER CIRCLE</span></div></section>
   </main>;
 }
