@@ -1,10 +1,11 @@
 "use client";
+
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
-import {AudioToggle} from "@/components/audio-toggle";
+import { ChevronDown, Menu, Monitor, Moon, Sun, X } from "lucide-react";
 
 const links = [["Blood Strike", "/blood-strike"], ["Echocalypse", "/echocalypse"], ["Testimoni", "/testimoni"], ["FAQ", "/faq"], ["Kontak", "/kontak"]] as const;
+type ThemeChoice = "light" | "dark" | "system";
 
 function BrandMark() {
   return <svg className="brand-symbol" viewBox="0 0 48 48" role="img" aria-label="TOKOSINON">
@@ -15,40 +16,55 @@ function BrandMark() {
   </svg>;
 }
 
-function ThemeSwitch({theme, onToggle}: {theme:"day"|"night"; onToggle:()=>void}) {
-  return <button className={"theme-toggle " + (theme === "day" ? "is-day" : "is-night")} type="button" onClick={onToggle}
-    aria-label={theme === "day" ? "Beralih ke tema malam" : "Beralih ke tema siang"} aria-pressed={theme === "day"}>
-    <span className="theme-scene" aria-hidden="true">
-      <span className="scene-sky"/>
-      <svg className="scene-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2M20.3 12h2.2M4.6 4.6l1.6 1.6m11.6 11.6 1.6 1.6m0-14.8-1.6 1.6M6.2 17.8l-1.6 1.6"/></svg>
-      <svg className="scene-moon" viewBox="0 0 24 24"><path d="M19.4 15.1A8.4 8.4 0 0 1 8.9 4.6 8.5 8.5 0 1 0 19.4 15.1Z"/></svg>
-      <span className="scene-star star-one"/><span className="scene-star star-two"/><span className="scene-star star-three"/>
-      <span className="scene-hill"/>
-    </span>
-  </button>;
+const themeOptions: { value: ThemeChoice; label: string; icon: typeof Sun }[] = [
+  { value: "light", label: "Terang", icon: Sun },
+  { value: "dark", label: "Gelap", icon: Moon },
+  { value: "system", label: "Sistem", icon: Monitor },
+];
+
+function applyTheme(theme: ThemeChoice) {
+  document.documentElement.dataset.theme = theme === "light" ? "day" : theme === "dark" ? "night" : "system";
 }
 
 export function SiteHeader({whatsappNumber="6288291390369"}:{whatsappNumber?:string}) {
   const [open,setOpen] = useState(false);
-  const [theme,setTheme] = useState<"day"|"night">("night");
-  const [clock,setClock] = useState("--:--:--");
+  const [theme,setTheme] = useState<ThemeChoice>("system");
+  const [themeMenuOpen,setThemeMenuOpen] = useState(false);
+  const [clock,setClock] = useState("--:--");
+
   useEffect(() => {
-    const initial = window.localStorage.getItem("tokosinon-theme") === "day" ? "day" : "night";
+    const saved = window.localStorage.getItem("tokosinon-theme");
+    const initial: ThemeChoice = saved === "day" || saved === "light" ? "light" : saved === "night" || saved === "dark" ? "dark" : "system";
     setTheme(initial);
-    document.documentElement.dataset.theme = initial;
+    applyTheme(initial);
   }, []);
+
   useEffect(() => {
-    const tick = () => setClock(new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date()));
+    const tick = () => setClock(new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date()));
     tick();
-    const timer = window.setInterval(tick,1000);
+    const timer = window.setInterval(tick,30000);
     return () => window.clearInterval(timer);
   }, []);
-  function toggleTheme() {
-    const next = theme === "night" ? "day" : "night";
+
+  useEffect(() => {
+    if (!themeMenuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setThemeMenuOpen(false);
+    };
+    window.addEventListener("keydown",closeOnEscape);
+    return () => window.removeEventListener("keydown",closeOnEscape);
+  },[themeMenuOpen]);
+
+  function chooseTheme(next: ThemeChoice) {
     setTheme(next);
-    document.documentElement.dataset.theme = next;
+    applyTheme(next);
     window.localStorage.setItem("tokosinon-theme",next);
+    setThemeMenuOpen(false);
   }
+
+  const currentTheme = themeOptions.find(option => option.value === theme) ?? themeOptions[2];
+  const ThemeIcon = currentTheme.icon;
+
   return <header className="site-header">
     <Link href="/" className="brand" aria-label="TOKOSINON — Beranda"><BrandMark/><span className="brand-wordmark">TOKOSINON<small>JASA GAME <i/> INDONESIA</small></span></Link>
     <div className="clock"><i/> WIB <time>{clock}</time></div>
@@ -56,8 +72,14 @@ export function SiteHeader({whatsappNumber="6288291390369"}:{whatsappNumber?:str
       {links.map(([label,url],index)=><Link key={url} href={url} onClick={()=>setOpen(false)}><span className="nav-index">0{index+1}</span>{label}</Link>)}
     </nav>
     <div className="header-actions">
-      <ThemeSwitch theme={theme} onToggle={toggleTheme}/>
-      <AudioToggle/>
+      <div className="theme-picker">
+        <button className="theme-trigger" type="button" onClick={()=>setThemeMenuOpen(value=>!value)} aria-label={"Tema: "+currentTheme.label} aria-haspopup="menu" aria-expanded={themeMenuOpen}>
+          <ThemeIcon size={17}/><span>{currentTheme.label}</span><ChevronDown size={13}/>
+        </button>
+        {themeMenuOpen?<div className="theme-menu" role="menu" aria-label="Pilih tema">
+          {themeOptions.map(option=>{const Icon=option.icon;return <button key={option.value} type="button" role="menuitemradio" aria-checked={theme===option.value} className={theme===option.value?"theme-option is-selected":"theme-option"} onClick={()=>chooseTheme(option.value)}><Icon size={16}/><span>{option.label}</span>{theme===option.value?<span className="theme-check" aria-hidden="true">✓</span>:null}</button>;})}
+        </div>:null}
+      </div>
       <a className="header-order" href={"https://wa.me/"+whatsappNumber.replace(/\D/g,"")}><span>PESAN SEKARANG</span><b>↗</b></a>
       <button className="icon-button mobile-menu" type="button" onClick={()=>setOpen(!open)} aria-label={open?"Tutup menu":"Buka menu"} aria-expanded={open}>{open?<X size={19}/>:<Menu size={19}/>}</button>
     </div>
