@@ -3,12 +3,13 @@ import {useMemo,useState} from "react";
 import {MessageCircle,ArrowUpRight} from "lucide-react";
 import {rupiah,type CatalogProduct} from "@/lib/catalog";
 
-export function OrderPanel({game,items}:{game?:"Blood Strike"|"Echocalypse";items:CatalogProduct[]}) {
+export function OrderPanel({game,items,whatsappNumber="6288291390369"}:{game?:"Blood Strike"|"Echocalypse";items:CatalogProduct[];whatsappNumber?:string}) {
   const available=useMemo(()=>items.filter(p=>!game||p.game===game),[items,game]);
   const [slug,setSlug]=useState(available[0]?.slug??"");
   const [tierIndex,setTierIndex]=useState(0);
   const [pending,setPending]=useState(false);
   const [error,setError]=useState("");
+  const wa=whatsappNumber.replace(/\D/g,"");
   const [orderCode]=useState(()=>"TS-"+Date.now().toString(36).slice(-6).toUpperCase());
   const product=available.find(p=>p.slug===slug)??available[0];
   if(!product||product.tiers.length===0) return <section className="order-panel"><p className="eyebrow">KONTRAK BELUM TERSEDIA</p></section>;
@@ -29,7 +30,7 @@ export function OrderPanel({game,items}:{game?:"Blood Strike"|"Echocalypse";item
 
   async function createOrder() {
     if(!product.id||!selected.id) {
-      window.open("https://wa.me/6288291390369?text="+fallbackMessage,"_blank","noopener,noreferrer");
+      window.open("https://wa.me/"+wa+"?text="+fallbackMessage,"_blank","noopener,noreferrer");
       return;
     }
     const popup=window.open("about:blank","_blank");
@@ -55,7 +56,7 @@ export function OrderPanel({game,items}:{game?:"Blood Strike"|"Echocalypse";item
         "Estimasi harga final: "+rupiah(result.finalAmount),
         "Mohon info proses selanjutnya."
       ].join("\n"));
-      const url="https://wa.me/6288291390369?text="+message;
+      const url="https://wa.me/"+wa+"?text="+message;
       if(popup) popup.location.href=url;
       else window.location.assign(url);
     } catch(e) {
@@ -74,7 +75,7 @@ export function OrderPanel({game,items}:{game?:"Blood Strike"|"Echocalypse";item
     {selected.discountAmount?<p className="discount-line">{selected.discountBadge??selected.discountName??"DISKON AKTIF"} · Hemat {rupiah(selected.discountAmount)}</p>:null}
     {product.id&&selected.id
       ? <button className="primary-button order-submit" type="button" disabled={pending} onClick={createOrder}><MessageCircle size={18}/>{pending?"MENYIAPKAN ORDER...":"LANJUT KE WHATSAPP"}<ArrowUpRight size={17}/></button>
-      : <a className="primary-button order-submit" href={"https://wa.me/6288291390369?text="+fallbackMessage} target="_blank" rel="noreferrer"><MessageCircle size={18}/> LANJUT KE WHATSAPP <ArrowUpRight size={17}/></a>}
+      : <a className="primary-button order-submit" href={"https://wa.me/"+wa+"?text="+fallbackMessage} target="_blank" rel="noreferrer"><MessageCircle size={18}/> LANJUT KE WHATSAPP <ArrowUpRight size={17}/></a>}
     {error?<p className="order-error" role="alert">{error}</p>:null}
     <small>Harga final dan ketersediaan dikonfirmasi admin sebelum pengerjaan. Tidak ada pembayaran otomatis di website.</small>
   </section>;
