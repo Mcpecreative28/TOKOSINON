@@ -1,6 +1,7 @@
 "use client";
 import Script from "next/script";
 import {useEffect,useRef,useState} from "react";
+import {CustomSelect} from "@/components/custom-select";
 type TurnstileOptions={sitekey:string;theme:"auto";callback:(token:string)=>void;"expired-callback":()=>void;"error-callback":()=>void};
 declare global { interface Window { turnstile?:{render:(container:HTMLElement,options:TurnstileOptions)=>string;reset:(widgetId?:string)=>void} } }
 export function TestimonialForm({siteKey}:{siteKey:string}) {
@@ -41,9 +42,9 @@ export function TestimonialForm({siteKey}:{siteKey:string}) {
     <form className="testimonial-form" onSubmit={submit}>
       <div className="testimonial-form-grid">
         <label>NAMA / PANGGILAN<input required minLength={2} maxLength={40} value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></label>
-        <label>GAME<select value={form.game} onChange={e=>setForm({...form,game:e.target.value})}><option>Blood Strike</option><option>Echocalypse</option></select></label>
+        <label>GAME<CustomSelect ariaLabel="Pilih game" value={form.game} onValueChange={game=>setForm({...form,game})} options={[{value:"Blood Strike",label:"Blood Strike"},{value:"Echocalypse",label:"Echocalypse"}]}/></label>
         <label className="testimonial-form-wide">LAYANAN<input required minLength={2} maxLength={80} value={form.service} onChange={e=>setForm({...form,service:e.target.value})} placeholder="Contoh: Rank Battle Royale"/></label>
-        <label>RATING<select value={form.rating} onChange={e=>setForm({...form,rating:e.target.value})}><option value="5">5 / 5 — Sangat puas</option><option value="4">4 / 5 — Puas</option><option value="3">3 / 5 — Cukup</option><option value="2">2 / 5</option><option value="1">1 / 5</option></select></label>
+        <label>RATING<CustomSelect ariaLabel="Pilih rating" value={form.rating} onValueChange={rating=>setForm({...form,rating})} options={[{value:"5",label:"5 / 5 — Sangat puas"},{value:"4",label:"4 / 5 — Puas"},{value:"3",label:"3 / 5 — Cukup"},{value:"2",label:"2 / 5"},{value:"1",label:"1 / 5"}]}/></label>
         <label className="testimonial-form-wide">ULASAN<textarea required minLength={10} maxLength={1000} rows={5} value={form.content} onChange={e=>setForm({...form,content:e.target.value})} placeholder="Ceritakan pengalamanmu..."/></label>
       </div>
       <label className="testimonial-honeypot" aria-hidden="true">Website<input tabIndex={-1} autoComplete="off" value={form.website} onChange={e=>setForm({...form,website:e.target.value})}/></label>
