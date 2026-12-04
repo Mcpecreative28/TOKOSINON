@@ -5,7 +5,7 @@ type TurnstileOptions={sitekey:string;theme:"auto";callback:(token:string)=>void
 declare global { interface Window { turnstile?:{render:(container:HTMLElement,options:TurnstileOptions)=>string;reset:(widgetId?:string)=>void} } }
 export function TestimonialForm({siteKey}:{siteKey:string}) {
   const container=useRef<HTMLDivElement>(null);
-  const widgetId=useRef<string>();
+  const widgetId=useRef<string | undefined>(undefined);
   const [ready,setReady]=useState(false);
   const [token,setToken]=useState("");
   const [busy,setBusy]=useState(false);
