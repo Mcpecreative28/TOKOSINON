@@ -228,3 +228,18 @@ button,select{font:inherit;color:inherit}
 .footer-symbol{display:block;width:48px;height:48px;color:var(--paper)}
 
 .rate-prices del,.tier-line del{display:block;margin-top:4px;color:var(--muted);font-size:9px;text-decoration:line-through}.discount-line{margin:-12px 0 20px;color:var(--acid);font:10px var(--mono)}
+
+.testimonial-summary{display:flex;align-items:center;gap:20px;margin:0 0 30px;padding:25px;border-block:1px solid var(--line)}
+.testimonial-summary>strong{color:var(--red);font:900 62px/.9 var(--display)}
+.testimonial-summary b,.testimonial-summary small{display:block}
+.testimonial-summary b{color:var(--paper);font:10px var(--mono);letter-spacing:.08em}
+.testimonial-summary small{margin-top:7px;color:var(--muted);font-size:11px}
+.testimonial-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.testimonial-entry{padding:25px;border:1px solid var(--line);background:var(--panel)}
+.testimonial-meta{display:flex;flex-direction:column;gap:5px}
+.testimonial-meta b{color:var(--paper);font:700 21px var(--display)}
+.testimonial-meta span,.testimonial-entry>small{color:var(--muted);font:9px var(--mono)}
+.testimonial-rating{margin-top:20px;color:var(--red);letter-spacing:.12em}
+.testimonial-rating span{color:var(--faint)}
+.testimonial-entry p{min-height:70px;color:var(--paper);font-size:13px;line-height:1.8}
+@media(max-width:760px){.testimonial-list{grid-template-columns:1fr}}
