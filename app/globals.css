@@ -13,3 +13,26 @@
 @media(max-width:1050px){.site-header{gap:15px;padding-inline:4vw}.nav-links{gap:12px}.nav-links a{font-size:9px}.clock{display:none}.section,.subpage{padding-inline:6vw}.hero{padding-inline:9vw}}
 @media(max-width:760px){.site-header{height:66px;padding-inline:5vw}.brand{font-size:16px}.brand-mark{width:34px;height:34px}.header-order{display:none}.mobile-menu{display:grid}.nav-links{display:none;position:absolute;top:65px;left:0;right:0;background:#0b0b0c;padding:24px 6vw 30px;border-bottom:1px solid var(--line);flex-direction:column;gap:22px}.nav-links.is-open{display:flex}.nav-links a{font-size:12px}.hero{min-height:calc(88svh - 66px);padding:90px 7vw 110px}.hero h1{font-size:clamp(68px,18vw,110px)}.hero-stamp{right:7%;top:7%;font-size:8px}.hero-side{display:none}.hero-bottom{font-size:7px}.hero-bottom span:nth-child(2){display:none}.trust-strip{grid-template-columns:1fr;padding:24px 8vw;gap:18px}.section{padding:72px 7vw}.section-heading{display:block}.section-note{margin-top:20px}.game-panels{grid-template-columns:1fr}.game-panel{height:300px}.game-panel h3{font-size:65px}.rate-row{grid-template-columns:28px 1fr;gap:10px}.rate-prices{grid-column:2;justify-content:flex-start;gap:12px}.rate-prices span{font-size:8px}.order-section{grid-template-columns:1fr;gap:35px}.order-note{margin-top:25px}.order-panel{padding:22px}.manifesto{padding:70px 8vw}.sponsors{display:block}.sponsor-names{margin-top:25px;flex-direction:column;gap:15px}.site-footer{grid-template-columns:1fr;padding:35px 7vw}.footer-links{justify-content:flex-start}.site-footer>small{grid-column:auto}.subpage{padding:60px 7vw 85px}.subpage-head h1{font-size:clamp(68px,18vw,110px)}.subpage-layout{grid-template-columns:1fr}.subpage-layout .order-panel{position:static;grid-row:1}.contact-list a{display:block}.contact-list b{display:block;margin-top:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* Alternate field-manual theme */
+:root[data-theme="field"]{--ink:#f2ead8;--paper:#171613;--ash:#6e685e;--line:rgba(23,22,19,.2)}
+:root[data-theme="field"] body{background:#f2ead8;color:#171613}
+:root[data-theme="field"] .site-header{background:#f2ead8f2;border-color:#17161333}
+:root[data-theme="field"] .nav-links a,:root[data-theme="field"] .footer-links a{color:#4e493f}
+:root[data-theme="field"] .icon-button{color:#171613;border-color:#17161333}
+:root[data-theme="field"] .hero{background:radial-gradient(ellipse at 76% 55%,#d7b9a8 0,#e8d9c5 24%,transparent 53%),linear-gradient(115deg,#f2ead8 48%,#e6d9c6);color:#171613}
+:root[data-theme="field"] .hero-lede,:root[data-theme="field"] .section-note{color:#5e584e}
+:root[data-theme="field"] .hero-stamp{border-color:#d7263888}
+:root[data-theme="field"] .hero-grid{background-image:linear-gradient(#17161318 1px,transparent 1px),linear-gradient(90deg,#17161318 1px,transparent 1px)}
+:root[data-theme="field"] .hero-bottom,:root[data-theme="field"] .hero-side{color:#6e685e}
+:root[data-theme="field"] .trust-strip{border-color:#17161333}
+:root[data-theme="field"] .game-panel.blood{background:linear-gradient(130deg,#6d2530,#2d1719 70%)}
+:root[data-theme="field"] .game-panel.echo{background:linear-gradient(130deg,#445747,#18221b 75%)}
+:root[data-theme="field"] .rate-row,:root[data-theme="field"] .rate-list{border-color:#17161333}
+:root[data-theme="field"] .order-section{background:#e8deca;border-color:#17161333}
+:root[data-theme="field"] .order-panel{background:#f7f0e2;border-color:#17161355}
+:root[data-theme="field"] .order-panel select{background:#e9dfcc;color:#171613;border-color:#17161344}
+:root[data-theme="field"] .price-total{border-color:#17161333}
+:root[data-theme="field"] .tier-line{border-color:#17161322}
+:root[data-theme="field"] .empty-record{border-color:#17161355}
+:root[data-theme="field"] .faq-list details,:root[data-theme="field"] .contact-list a{border-color:#17161333}
+:root[data-theme="field"] .site-footer{border-color:#17161333}
