@@ -8,8 +8,8 @@ import {getSiteSettings} from "@/lib/settings-data";
 export const dynamic="force-dynamic";
 export const runtime="nodejs";
 export const metadata:Metadata={
-  title:{default:"TOKOSINON — Arsip Kontrak Operasi",template:"%s | TOKOSINON"},
-  description:"Layanan bantuan game Blood Strike dan Echocalypse. Kontrak jelas, harga transparan, komunikasi langsung.",
+  title:{default:"TOKOSINON — Jasa Game Online",template:"%s | TOKOSINON"},
+  description:"Jasa game Blood Strike dan Echocalypse. Pilih layanan, lihat harga, dan pesan langsung melalui WhatsApp.",
   robots:{index:true,follow:true}
 };
 
