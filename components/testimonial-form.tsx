@@ -1,5 +1,5 @@
 "use client";
-import Script from "next/script";
+import Script from "next/script";\nimport Link from "next/link";
 import {useEffect,useRef,useState} from "react";
 import {CustomSelect} from "@/components/custom-select";
 type TurnstileOptions={sitekey:string;theme:"auto";callback:(token:string)=>void;"expired-callback":()=>void;"error-callback":()=>void};
@@ -35,7 +35,7 @@ export function TestimonialForm({siteKey}:{siteKey:string}) {
       setBusy(false);
     }
   }
-  if(!siteKey) return <div className="testimonial-form-note">Formulir ulasan sedang disiapkan. Silakan hubungi admin melalui WhatsApp.</div>;
+  if(!siteKey) return <div className="testimonial-form-note">Formulir ulasan belum aktif. Untuk sementara, kirim pertanyaan atau pengalamanmu melalui <Link href="/kontak">halaman kontak TOKOSINON</Link>.</div>;
   return <section className="testimonial-form-section" aria-labelledby="testimonial-form-title">
     <div className="testimonial-form-heading"><p className="eyebrow">BAGIKAN PENGALAMANMU</p><h2 id="testimonial-form-title">CERITAKAN<br/><em>PENGALAMANMU.</em></h2><p>Ulasanmu akan diperiksa sebelum ditampilkan.</p></div>
     <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={()=>setReady(true)}/>
