@@ -213,3 +213,8 @@ WHERE NOT EXISTS (
 
 CREATE UNIQUE INDEX IF NOT EXISTS visitor_events_daily_unique_idx ON visitor_events(visitor_hash,path,visitor_day) WHERE visitor_day IS NOT NULL;
 CREATE INDEX IF NOT EXISTS orders_request_hash_created_idx ON orders(request_hash,created_at DESC) WHERE request_hash IS NOT NULL;
+
+ALTER TABLE testimonials ADD COLUMN IF NOT EXISTS request_hash text;
+CREATE INDEX IF NOT EXISTS testimonials_request_hash_created_idx
+  ON testimonials(request_hash,submitted_at DESC)
+  WHERE request_hash IS NOT NULL;
