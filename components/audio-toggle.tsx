@@ -7,10 +7,9 @@ type AudioContextWindow=Window & {webkitAudioContext?:typeof AudioContext};
 
 export function AudioToggle(){
   const contextRef=useRef<AudioContext|null>(null);
-  const intervalRef=useRef<number|undefined>(undefined);
   const [playing,setPlaying]=useState(false);
 
-  useEffect(()=>()=>{if(intervalRef.current) window.clearInterval(intervalRef.current);void contextRef.current?.close();},[]);
+  useEffect(()=>()=>{void contextRef.current?.close();},[]);
 
   async function toggle(){
     if(contextRef.current){
@@ -42,14 +41,6 @@ export function AudioToggle(){
       oscillator.start();
       return oscillator;
     });
-    const progression=[[130.81,164.81,196,246.94],[110,146.83,164.81,220],[87.31,130.81,174.61,207.65],[98,146.83,196,233.08]];
-    let chord=0;
-    intervalRef.current=window.setInterval(()=>{
-      chord=(chord+1)%progression.length;
-      progression[chord].forEach((frequency,index)=>{
-        oscillators[index].frequency.setTargetAtTime(frequency,context.currentTime,1.8);
-      });
-    },9000);
     const noiseBuffer=context.createBuffer(1,context.sampleRate*2,context.sampleRate);
     const noiseData=noiseBuffer.getChannelData(0);
     for(let i=0;i<noiseData.length;i++) noiseData[i]=(Math.random()*2-1)*.12;
