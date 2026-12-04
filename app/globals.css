@@ -386,3 +386,19 @@ button,select{font:inherit;color:inherit}
  .admin-order-update label{width:100%}
  .admin-order-update select{flex-basis:55%}
 }
+
+.testimonial-form-section{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,70px);margin-top:70px;padding:clamp(22px,4vw,42px);border:1px solid var(--line);background:var(--panel)}
+.testimonial-form-heading h2{margin:12px 0;color:var(--paper);font:800 clamp(38px,5vw,64px)/.9 var(--display);letter-spacing:-.04em}
+.testimonial-form-heading h2 em{color:var(--red);font-style:normal}
+.testimonial-form-heading>p:last-child{max-width:280px;color:var(--muted);font-size:12px;line-height:1.7}
+.testimonial-form{display:grid;gap:16px}
+.testimonial-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.testimonial-form-grid label{display:grid;gap:7px;color:var(--muted);font:9px var(--mono);letter-spacing:.06em}
+.testimonial-form-grid input,.testimonial-form-grid select,.testimonial-form-grid textarea{width:100%;min-width:0;padding:12px;border:1px solid var(--line-strong);border-radius:0;background:var(--select-bg);color:var(--paper);font:11px var(--mono)}
+.testimonial-form-grid textarea{resize:vertical;line-height:1.7}
+.testimonial-form-wide{grid-column:1/-1}
+.testimonial-captcha{min-height:66px}
+.testimonial-form button:disabled{opacity:.45;cursor:not-allowed}
+.testimonial-form-message,.testimonial-form-note{padding:13px;border:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.6}
+.testimonial-honeypot{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:760px){.testimonial-form-section{grid-template-columns:1fr;margin-top:45px}.testimonial-form-grid{grid-template-columns:1fr}.testimonial-form-wide{grid-column:auto}}
