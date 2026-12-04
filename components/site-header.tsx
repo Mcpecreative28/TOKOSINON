@@ -49,14 +49,14 @@ export function SiteHeader({whatsappNumber="6288291390369"}:{whatsappNumber?:str
     window.localStorage.setItem("tokosinon-theme",next);
   }
   return <header className="site-header">
-    <Link href="/" className="brand" aria-label="TOKOSINON — Beranda"><BrandMark/><span className="brand-wordmark">TOKOSINON<small>CONTRACT ARCHIVE <i/> ID-01</small></span></Link>
+    <Link href="/" className="brand" aria-label="TOKOSINON — Beranda"><BrandMark/><span className="brand-wordmark">TOKOSINON<small>JASA GAME <i/> INDONESIA</small></span></Link>
     <div className="clock"><i/> WIB <time>{clock}</time></div>
     <nav className={open ? "nav-links is-open" : "nav-links"} aria-label="Navigasi utama">
       {links.map(([label,url],index)=><Link key={url} href={url} onClick={()=>setOpen(false)}><span className="nav-index">0{index+1}</span>{label}</Link>)}
     </nav>
     <div className="header-actions">
       <ThemeSwitch theme={theme} onToggle={toggleTheme}/>
-      <a className="header-order" href={"https://wa.me/"+whatsappNumber.replace(/\D/g,"")}><span>BUAT KONTRAK</span><b>↗</b></a>
+      <a className="header-order" href={"https://wa.me/"+whatsappNumber.replace(/\D/g,"")}><span>PESAN SEKARANG</span><b>↗</b></a>
       <button className="icon-button mobile-menu" type="button" onClick={()=>setOpen(!open)} aria-label={open?"Tutup menu":"Buka menu"} aria-expanded={open}>{open?<X size={19}/>:<Menu size={19}/>}</button>
     </div>
   </header>;
