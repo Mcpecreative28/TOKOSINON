@@ -1,12 +1,13 @@
 import type {Metadata} from "next";
 import {OrderPanel} from "@/components/order-panel";
 import {getCatalog} from "@/lib/catalog-data";
+import {getSiteSettings} from "@/lib/settings-data";
 import {rupiah} from "@/lib/catalog";
 export const metadata:Metadata={title:"Echocalypse — Kontrak"};
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 export default async function Echocalypse() {
-  const catalog = await getCatalog();
+  const [catalog,settings] = await Promise.all([getCatalog(),getSiteSettings()]);
   const items = catalog.filter(p=>p.game==="Echocalypse");
-  return <main className="subpage"><div className="subpage-head"><p className="eyebrow">GAME DOSSIER / OP-02</p><h1>ECHO-<br/><em>CALYPSE.</em></h1><p>Pendampingan progres server Original dan SEA. Pilih region sebelum membuat kontrak.</p></div><div className="subpage-layout"><div>{items.map((p,i)=><article className="service-entry" key={p.id??p.slug}><span>0{i+1} / REGION {p.region?.toUpperCase()??"MONTHLY"}</span><h2>{p.name}</h2><p>{p.description}</p>{p.tiers.map((t,j)=><div className="tier-line" key={t.id??t.label+"-"+j}><span>{t.label}</span><b>{rupiah(t.finalPrice??t.price)}{t.discountAmount ? <del>{rupiah(t.price)}</del> : null}</b></div>)}</article>)}</div><OrderPanel game="Echocalypse" items={items}/></div></main>;
+  return <main className="subpage"><div className="subpage-head"><p className="eyebrow">GAME DOSSIER / OP-02</p><h1>ECHO-<br/><em>CALYPSE.</em></h1><p>Pendampingan progres server Original dan SEA. Pilih region sebelum membuat kontrak.</p></div><div className="subpage-layout"><div>{items.map((p,i)=><article className="service-entry" key={p.id??p.slug}><span>0{i+1} / REGION {p.region?.toUpperCase()??"MONTHLY"}</span><h2>{p.name}</h2><p>{p.description}</p>{p.tiers.map((t,j)=><div className="tier-line" key={t.id??t.label+"-"+j}><span>{t.label}</span><b>{rupiah(t.finalPrice??t.price)}{t.discountAmount ? <del>{rupiah(t.price)}</del> : null}</b></div>)}</article>)}</div><OrderPanel game="Echocalypse" items={items} whatsappNumber={settings.whatsappNumber}/></div></main>;
 }
