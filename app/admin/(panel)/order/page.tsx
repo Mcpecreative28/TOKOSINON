@@ -5,6 +5,7 @@ import {rupiah} from "@/lib/catalog";
 import {revalidatePath} from "next/cache";
 import {redirect} from "next/navigation";
 import {z} from "zod";
+import {CustomSelect} from "@/components/custom-select";
 
 const statusSchema=z.enum(["pending","confirmed","in_progress","completed","cancelled"]);
 async function updateOrderStatus(formData:FormData) {
@@ -51,7 +52,7 @@ export default async function AdminOrders() {
       <div className="admin-order-details"><span>{order.game==="blood-strike"?"BLOOD STRIKE":order.game==="echocalypse"?"ECHOCALYPSE":"LAYANAN"}</span><strong>{order.product_name??"Produk tidak tersedia"}</strong><small>{order.tier_label??"Paket tidak tersedia"} · {new Intl.DateTimeFormat("id-ID",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Jakarta"}).format(order.created_at)} WIB</small></div>
       <div className="admin-order-price"><span>Harga awal <b>{rupiah(order.base_amount_idr)}</b></span>{order.discount_amount_idr>0?<span>Diskon <b>−{rupiah(order.discount_amount_idr)}</b></span>:null}<strong>{rupiah(order.final_amount_idr)}</strong></div>
       {order.customer_name||order.customer_contact?<p className="admin-order-customer">{order.customer_name??"Pelanggan"} · {order.customer_contact??"Kontak belum tersedia"}</p>:<p className="admin-order-customer">Detail pelanggan dikonfirmasi melalui WhatsApp.</p>}
-      <form action={updateOrderStatus} className="admin-order-update"><input type="hidden" name="id" value={order.id}/><label htmlFor={"status-"+order.id}>STATUS PESANAN</label><select id={"status-"+order.id} name="status" defaultValue={order.status}>{Object.entries(labels).map(([value,label])=><option value={value} key={value}>{label}</option>)}</select><button type="submit">SIMPAN STATUS PESANAN</button></form>
+      <form action={updateOrderStatus} className="admin-order-update"><input type="hidden" name="id" value={order.id}/><label htmlFor={"status-"+order.id}>STATUS PESANAN</label><CustomSelect id={"status-"+order.id} name="status" defaultValue={order.status} ariaLabel="Status pesanan" options={Object.entries(labels).map(([value,label])=>({value,label}))}/><button type="submit">SIMPAN STATUS PESANAN</button></form>
     </article>):<div className="empty-record">BELUM ADA PESANAN.<br/><small>Pesanan akan muncul setelah pelanggan mengirim formulir pemesanan.</small></div>}</div>
   </main>;
 }
