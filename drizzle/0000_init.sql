@@ -205,4 +205,9 @@ FROM (VALUES
   ('monthly-worker','Per bulan',50000,NULL,1)
 ) AS v(product_slug,label,amount_idr,season_phase,sort_order)
 JOIN products p ON p.slug=v.product_slug
-ON CONFLICT(product_id,label,season_phase) DO NOTHING;
+WHERE NOT EXISTS (
+  SELECT 1 FROM price_tiers existing
+  WHERE existing.product_id=p.id
+    AND existing.label=v.label
+    AND existing.season_phase IS NOT DISTINCT FROM v.season_phase
+);
