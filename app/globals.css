@@ -1013,3 +1013,4 @@ body{transition:background-color .25s ease,color .25s ease}
   .contact-hero h1{font-size:40px}
   .testimonial-hero h1{font-size:48px}
 }
+.testimonial-form-note a{display:inline-block;margin-left:4px;color:var(--red);text-decoration:underline;text-underline-offset:3px}
