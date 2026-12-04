@@ -211,3 +211,5 @@ WHERE NOT EXISTS (
     AND existing.label=v.label
     AND existing.season_phase IS NOT DISTINCT FROM v.season_phase
 );
+
+CREATE UNIQUE INDEX IF NOT EXISTS visitor_events_daily_unique_idx ON visitor_events(visitor_hash,path,visitor_day) WHERE visitor_day IS NOT NULL;
