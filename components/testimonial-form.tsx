@@ -36,8 +36,8 @@ export function TestimonialForm({siteKey}:{siteKey:string}) {
     }
   }
   if(!siteKey) return <div className="testimonial-form-note">Formulir ulasan sedang disiapkan. Silakan hubungi admin melalui WhatsApp.</div>;
-  return <section className="testimonial-form-section">
-    <div className="testimonial-form-heading"><p className="eyebrow">CUSTOMER RECORD / SUBMIT</p><h2>TINGGALKAN<br/><em>CATATAN.</em></h2><p>Ulasan akan tampil setelah ditinjau admin.</p></div>
+  return <section className="testimonial-form-section" aria-labelledby="testimonial-form-title">
+    <div className="testimonial-form-heading"><p className="eyebrow">BAGIKAN PENGALAMANMU</p><h2 id="testimonial-form-title">CERITAKAN<br/><em>PENGALAMANMU.</em></h2><p>Ulasanmu akan diperiksa sebelum ditampilkan.</p></div>
     <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={()=>setReady(true)}/>
     <form className="testimonial-form" onSubmit={submit}>
       <div className="testimonial-form-grid">
