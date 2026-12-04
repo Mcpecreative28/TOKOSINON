@@ -93,7 +93,7 @@ export default async function AdminDiscounts({searchParams}:{searchParams:Promis
     searchParams
   ]);
   const errors:Record<string,string>={invalid:"Periksa kembali seluruh isian.",percent:"Diskon persentase maksimal 100%.",date:"Tanggal akhir harus setelah tanggal mulai.",collision:"Jadwal diskon bertabrakan dengan diskon aktif lain pada target yang sama."};
-  return <main className="subpage admin-dashboard"><div className="subpage-head"><p className="eyebrow">CONTROL ROOM / PROMOTION CONTROL</p><h1>DISCOUNT<br/><em>WINDOWS.</em></h1><p>Diskon aktif otomatis diterapkan ke harga publik. Semua waktu menggunakan WIB.</p></div>
+  return <main className="subpage admin-dashboard"><div className="subpage-head"><p className="eyebrow">PANEL ADMIN / DISKON</p><h1>DAFTAR<br/><em>DISKON.</em></h1><p>Diskon aktif akan otomatis mengurangi harga paket. Semua waktu menggunakan WIB.</p></div>
     {params.error?<p className="admin-form-error" role="alert">{errors[params.error]??"Permintaan tidak valid."}</p>:null}
     {params.created?<p className="admin-form-success">DISKON BERHASIL DIBUAT.</p>:null}
     <form action={createDiscount} className="admin-discount-form">
