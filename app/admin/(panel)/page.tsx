@@ -20,14 +20,14 @@ export default async function AdminDashboard() {
   `);
   const stats=result.rows[0];
   return <main className="subpage admin-dashboard">
-    <div className="subpage-head"><p className="eyebrow">RESTRICTED ACCESS / CONTROL ROOM</p><h1>ARSIP<br/><em>OPERASI.</em></h1><p>Masuk sebagai {session.user.name??session.user.email} · {session.user.role.toUpperCase()}</p></div>
+    <div className="subpage-head"><p className="eyebrow">PANEL ADMIN / TOKOSINON</p><h1>DASHBOARD<br/><em>ADMIN.</em></h1><p>Masuk sebagai {session.user.name??session.user.email} · {session.user.role.toUpperCase()}</p></div>
     <div className="admin-stat-grid">
-      <div><small>VISITORS / TODAY</small><strong>{stats.visits_today}</strong></div>
-      <div><small>ORDERS / TOTAL</small><strong>{stats.orders_total}</strong></div>
-      <div><small>ORDERS / PENDING</small><strong>{stats.orders_pending}</strong></div>
-      <div><small>TESTIMONIALS / REVIEW</small><strong>{stats.testimonials_pending}</strong></div>
-      <div><small>ACTIVE DISCOUNTS</small><strong>{stats.discounts_active}</strong></div>
+      <div><small>PENGUNJUNG HARI INI</small><strong>{stats.visits_today}</strong></div>
+      <div><small>TOTAL PESANAN</small><strong>{stats.orders_total}</strong></div>
+      <div><small>MENUNGGU KONFIRMASI</small><strong>{stats.orders_pending}</strong></div>
+      <div><small>ULASAN MENUNGGU</small><strong>{stats.testimonials_pending}</strong></div>
+      <div><small>DISKON AKTIF</small><strong>{stats.discounts_active}</strong></div>
     </div>
-    <form action={async()=>{"use server";await signOut({redirectTo:"/admin/login"});}}><button className="admin-signout" type="submit">KELUAR DARI CONTROL ROOM ↗</button></form>
+    <form action={async()=>{"use server";await signOut({redirectTo:"/admin/login"});}}><button className="admin-signout" type="submit">KELUAR DARI ADMIN ↗</button></form>
   </main>;
 }
