@@ -27,7 +27,8 @@ export function TestimonialForm(){
     <label className="testimonial-form-wide">TAUTAN FOTO PROFIL<input type="url" maxLength={500} value={form.avatarUrl} disabled={anonymous} onChange={e=>setForm({...form,avatarUrl:e.target.value})} placeholder="https://... (opsional)"/></label>
     <label className="testimonial-form-wide">LAYANAN<input required minLength={2} maxLength={80} value={form.service} onChange={e=>setForm({...form,service:e.target.value})} placeholder="Contoh: Rank Battle Royale"/></label>
     <label>RATING<CustomSelect ariaLabel="Pilih rating" value={form.rating} onValueChange={rating=>setForm({...form,rating})} options={[{value:"5",label:"5 bintang — Sangat puas"},{value:"4",label:"4 bintang — Puas"},{value:"3",label:"3 bintang — Cukup"},{value:"2",label:"2 bintang"},{value:"1",label:"1 bintang"}]}/></label>
-    <label className="testimonial-form-wide">ULASAN<textarea required minLength={10} maxLength={1000} rows={5} value={form.content} onChange={e=>setForm({...form,content:e.target.value})} placeholder="Ceritakan pengalamanmu... Gunakan *teks tebal*, _miring_, atau > kutipan."/></label>
+    <label className="testimonial-form-wide">ULASAN<textarea required minLength={10} maxLength={1000} rows={5} value={form.content} onChange={e=>setForm({...form,content:e.target.value})} placeholder="Ceritakan pengalamanmu..."/></label>
+    <p className="format-guide">Format: **tebal** · *tebal* · _miring_ · ~coret~ · `kode` · ||spoiler|| · &gt; kutipan · # judul · - daftar · 1. urutan</p>
    </div>
    <p className="format-guide">Format: **tebal** · *tebal* · _miring_ · ~coret~ · `kode` · ||spoiler|| · &gt; kutipan · # judul · - daftar · 1. urutan</p>
    <label className="testimonial-anonymous"><input type="checkbox" checked={anonymous} onChange={e=>setAnonymous(e.target.checked)}/> Kirim sebagai anonim</label>
