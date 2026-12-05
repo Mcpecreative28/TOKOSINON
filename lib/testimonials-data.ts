@@ -14,7 +14,7 @@ export type PublicTestimonial = {
 export async function getPublicTestimonials() {
   const pool=getDbPool();
   if (!pool) return {items:[] as PublicTestimonial[],average:0,count:0};
-  const [items,summary]=await Promise.all([
+  const [items,summary,ratings]=await Promise.all([
     pool.query<PublicTestimonial>(`
       SELECT id::text,customer_name,game,service,rating,content,verified,submitted_at
       FROM testimonials
@@ -25,11 +25,15 @@ export async function getPublicTestimonials() {
     pool.query<{average:string|null;count:string}>(`
       SELECT ROUND(AVG(rating)::numeric,1)::text AS average,COUNT(*)::text AS count
       FROM testimonials WHERE status='approved'
+    `),
+    pool.query<{rating:number;total:number}>(`
+      SELECT rating,COUNT(*)::int AS total FROM testimonials WHERE status='approved' GROUP BY rating
     `)
   ]);
   return {
     items:items.rows,
     average:Number(summary.rows[0]?.average??0),
-    count:Number(summary.rows[0]?.count??0)
+    count:Number(summary.rows[0]?.count??0),
+    ratingCounts:Object.fromEntries(ratings.rows.map(row=>[row.rating,row.total])) as Record<number,number>
   };
 }
