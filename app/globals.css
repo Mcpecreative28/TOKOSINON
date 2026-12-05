@@ -587,8 +587,8 @@ select option{background:var(--panel);color:var(--paper)}
 /* Custom select: shared by storefront, testimonials and admin forms */
 .custom-select{position:relative;width:100%;margin-top:10px;color:var(--paper);font:12px var(--body);z-index:5}
 .custom-select:focus-within{z-index:20}
-.custom-select-trigger{display:flex;width:100%;min-height:48px;align-items:center;justify-content:space-between;gap:14px;padding:0 15px;border:1px solid var(--line-strong);border-radius:4px;background:linear-gradient(135deg,var(--panel-raised),var(--select-bg));color:var(--paper);text-align:left;cursor:pointer;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
-.custom-select-trigger:hover,.custom-select-trigger[aria-expanded="true"]{border-color:var(--red);background:var(--panel-raised)}
+.custom-select-trigger{display:flex;width:100%;min-height:48px;align-items:center;justify-content:space-between;gap:14px;padding:0 15px;border:1px solid var(--line-strong);border-radius:7px;background:var(--select-bg);color:var(--paper);text-align:left;cursor:pointer;transition:border-color .18s ease,background-color .18s ease}
+ .custom-select-trigger:hover,.custom-select-trigger[aria-expanded="true"]{border-color:var(--red);background:var(--panel-raised);-webkit-backdrop-filter:none;backdrop-filter:none}
 .custom-select-trigger:focus-visible{outline:0;border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 20%,transparent)}
 .custom-select-trigger svg{flex:0 0 auto;color:var(--red);transition:transform .2s ease}
 .custom-select-trigger[aria-expanded="true"] svg{transform:rotate(180deg)}
@@ -1044,17 +1044,14 @@ body{transition:background-color .28s ease,color .28s ease}
   .home-review-empty{align-items:flex-start;flex-direction:column}
 }
 @media(max-width:380px){
-  .site-header{padding-inline:12px}
-  .brand{gap:7px}
-  .brand-symbol{width:34px;height:34px}
-  .brand-wordmark{font-size:15px}
-  .brand-wordmark small{font-size:6px;gap:5px}
-  .header-actions{gap:6px}
-  .header-actions .mailbox-trigger,.mobile-menu{width:38px;height:38px;flex-basis:38px}
-  .nav-panel-bottom{align-items:flex-start;flex-direction:column}
-  .nav-mobile-order{width:100%}
-  .hero h1{font-size:clamp(54px,14.8vw,70px)}
-  .hero-stamp{font-size:7px}
+  .site-header{padding-inline:9px}.brand{gap:5px}.brand-symbol{width:30px;height:30px}
+  .brand-wordmark{font-size:13px}.brand-wordmark small{font-size:5px;gap:4px}
+  .header-actions{gap:4px}.theme-switch{width:82px;height:34px;padding:2px}
+  .theme-switch::before{width:24px;height:28px}
+  .theme-switch[data-active="dark"]::before{transform:translateX(26px)}.theme-switch[data-active="system"]::before{transform:translateX(52px)}
+  .theme-choice{width:24px;height:28px;flex-basis:24px}
+  .header-actions .mailbox-trigger,.mobile-menu{width:34px;height:34px;flex-basis:34px}
+  .hero h1{font-size:clamp(54px,14.8vw,70px)}.hero-stamp{font-size:7px}
 }
 @keyframes menu-enter{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.theme-switch::before,.theme-choice,.nav-links.is-open{transition:none;animation:none}}
@@ -1349,16 +1346,14 @@ body{transition:background-color .28s ease,color .28s ease}
 
 /* Shared translucent controls and balanced public-page layouts */
 :root{--glass-surface:color-mix(in srgb,var(--panel-raised) 62%,transparent);--glass-border:color-mix(in srgb,var(--line-strong) 82%,transparent)}
-button,[role="button"],.header-order,.nav-links a,.footer-links a,.contact-list a,.custom-select-trigger{
+button:not(.custom-select-trigger):not(.custom-select-option),[role="button"],.header-order,.footer-links a,.contact-list a{
   border-color:var(--glass-border);
   background:var(--glass-surface);
   color:var(--paper);
-  -webkit-backdrop-filter:blur(14px) saturate(135%);
-  backdrop-filter:blur(14px) saturate(135%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.075);
   transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease;
 }
-button:hover:not(:disabled),[role="button"]:hover,.header-order:hover,.nav-links a:hover,.footer-links a:hover,.contact-list a:hover,.custom-select-trigger:hover{
+button:not(.custom-select-trigger):not(.custom-select-option):hover:not(:disabled),[role="button"]:hover,.header-order:hover,.footer-links a:hover,.contact-list a:hover{
   border-color:color-mix(in srgb,var(--red) 55%,var(--line-strong));
   background:color-mix(in srgb,var(--red) 16%,var(--glass-surface));
 }
@@ -1392,13 +1387,13 @@ button:disabled{cursor:not-allowed}
 .testimonial-form-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
 .testimonial-form-grid label{min-width:0;overflow-wrap:anywhere}
 .testimonial-form-grid input,.testimonial-form-grid textarea,.testimonial-form-grid .custom-select-trigger{
-  min-height:48px;width:100%;max-width:100%;min-width:0;border-radius:10px;
-  background:color-mix(in srgb,var(--page) 62%,transparent);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  min-height:48px;width:100%;max-width:100%;min-width:0;border-radius:8px;
+  background:var(--select-bg);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
 }
 .testimonial-form-grid textarea{min-height:140px}
 .testimonial-form-grid input:focus,.testimonial-form-grid textarea:focus{background:color-mix(in srgb,var(--panel-raised) 78%,transparent)}
-.testimonial-form-grid .custom-select-menu{background:color-mix(in srgb,var(--panel-raised) 90%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+ .testimonial-form-grid .custom-select-menu{background:var(--panel-raised);-webkit-backdrop-filter:none;backdrop-filter:none}
 .testimonial-form .primary-button{min-height:48px;justify-self:start;min-width:180px;border-radius:12px}
 .testimonial-form-close{width:40px;height:40px;flex:0 0 40px;border-radius:12px}
 .testimonial-image-picker{position:relative;display:block;margin-top:9px;min-width:0}
@@ -1411,24 +1406,30 @@ button:disabled{cursor:not-allowed}
 .testimonial-anonymous input{width:17px;height:17px;accent-color:var(--red)}
 .review-item{background:color-mix(in srgb,var(--panel) 76%,transparent);backdrop-filter:blur(8px)}
 @media(max-width:760px){
- .public-orders-hero{grid-template-columns:minmax(0,1fr);gap:18px;padding:18px 0 34px}
- .public-orders-hero h1{font-size:clamp(58px,17vw,88px);line-height:.88}
- .public-orders-hero>p:last-child{max-width:520px}
- .public-order-feed{margin-top:28px;padding:clamp(16px,4vw,22px)}
- .public-feed-top{align-items:center;margin-bottom:14px}
- .public-feed-top h2{font-size:25px}
- .public-order-item{grid-template-columns:25px minmax(0,1fr);gap:10px;padding:17px 0}
- .public-order-status{grid-column:2;justify-self:start;max-width:100%;text-align:left}
- .public-feed-foot{flex-wrap:wrap;font-size:8px}
- .testimonial-hero-redesign{align-items:flex-start;flex-direction:column;padding:18px 0 32px}
- .testimonial-hero-redesign h1{font-size:clamp(52px,14vw,78px);line-height:.94}
- .testimonial-open-button{min-height:46px;padding:0 16px}
- .testimonial-form-section{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:18px;padding:18px}
- .testimonial-form-heading{position:static}
- .testimonial-form-heading h2{font-size:clamp(32px,9vw,44px)}
- .testimonial-form-grid{grid-template-columns:minmax(0,1fr);gap:13px}
- .testimonial-form-wide{grid-column:auto}
- .testimonial-form .primary-button{width:100%;justify-self:stretch}
+  .site-header{height:68px;gap:7px;padding-inline:clamp(10px,3.4vw,18px);background:var(--page)}
+  .brand{gap:7px}.brand-symbol{width:34px;height:34px}.brand-wordmark{font-size:15px}.brand-wordmark small{font-size:6px;margin-top:6px}
+  .header-actions{margin-left:auto;gap:6px}.desktop-theme{display:block}
+  .theme-switch{width:88px;height:36px;padding:2px;gap:1px}
+  .theme-switch::before{top:2px;left:2px;width:26px;height:30px}
+  .theme-switch[data-active="dark"]::before{transform:translateX(28px)}.theme-switch[data-active="system"]::before{transform:translateX(56px)}
+  .theme-choice{width:26px;height:30px;flex-basis:26px}
+  .header-actions .mailbox-trigger{width:36px;height:36px;flex-basis:36px}
+  .mobile-menu{display:grid;width:36px;height:36px;flex:0 0 36px;margin-left:0}
+  .nav-scrim{position:fixed;inset:68px 0 0;z-index:49;display:block;width:100%;height:calc(100dvh - 68px);border:0;background:rgba(3,12,19,.52);opacity:0;pointer-events:none;transition:opacity .18s ease}
+  .nav-links{position:absolute;top:calc(100% + 8px);right:12px;left:auto;z-index:51;display:none;width:min(390px,calc(100vw - 24px));min-width:0;max-height:calc(100dvh - 92px);overflow-y:auto;padding:11px;border:1px solid var(--line-strong);background:var(--panel);box-shadow:var(--shadow)}
+  .nav-links.is-open{display:block;animation:menu-enter .16s ease-out both}.menu-open .nav-scrim{opacity:1;pointer-events:auto}
+  .nav-link-list{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .nav-link-list a{display:grid;min-height:55px;grid-template-columns:23px minmax(0,1fr) 15px;align-items:center;gap:7px;padding:0 8px;border:1px solid var(--line);background:var(--ink-soft);font:10px var(--body);letter-spacing:.01em}
+  .nav-link-list a::after{display:none}.nav-link-list a.is-active{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--ink-soft));color:var(--paper)}
+  .nav-index{font:9px var(--mono)}.nav-link-arrow{display:block;width:14px;color:var(--muted)}
+  .nav-mobile-order{display:flex;min-height:43px;align-items:center;justify-content:space-between;gap:9px;margin-top:9px;padding:0 10px;border-top:1px solid var(--line);color:var(--muted)!important;font:10px var(--body)!important}
+  .nav-mobile-order span{margin-left:auto;color:var(--red);font-weight:700}
+  .hero{min-height:0;grid-template-columns:1fr;align-content:start;gap:25px;padding:86px 7vw 82px}
+  .hero-copy{max-width:650px}.hero h1{margin:24px 0;font-size:clamp(58px,15vw,92px);line-height:.86}
+  .hero-lede{max-width:390px}.hero-art{width:100%;max-width:500px;min-height:265px;margin-inline:auto;padding:15px}
+  .hero-art-core{min-height:175px}.hero-art-core svg{width:145px}.hero-art-orbit{width:58%}
+  .hero-stamp{top:22px;right:7vw;left:auto}.hero-bottom{bottom:18px}
+  .home-review-grid{grid-template-columns:1fr}.home-review{min-height:180px}.home-review-empty{align-items:flex-start;flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){
  button,[role="button"],.header-order,.nav-links a,.footer-links a,.contact-list a,.custom-select-trigger{transition:none}
