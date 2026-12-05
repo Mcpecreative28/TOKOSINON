@@ -7,21 +7,21 @@ colors:
   primary-deep: "#145D80"
   accent: "#C6FF4A"
   dark:
-    page: "#101114"
-    surface: "#1B1E23"
-    surface-raised: "#22262C"
-    text: "#F3EEE4"
-    text-muted: "#A09B91"
-    text-faint: "#73716C"
-    border: "#34363A"
+    page: "#0D1922"
+    surface: "#172E3B"
+    surface-raised: "#1D3948"
+    text: "#EDF4F6"
+    text-muted: "#A4B7C0"
+    text-faint: "#738B96"
+    border: "#314653"
   light:
-    page: "#EEE8DA"
-    surface: "#F7F2E8"
-    surface-raised: "#FFFAF0"
-    text: "#20201D"
-    text-muted: "#625F57"
-    text-faint: "#827D72"
-    border: "#D0CABB"
+    page: "#EDF1ED"
+    surface: "#F8FAF8"
+    surface-raised: "#FFFFFF"
+    text: "#1B2B32"
+    text-muted: "#586C73"
+    text-faint: "#74858A"
+    border: "#D3DEDA"
 typography:
   display:
     fontFamily: "Barlow Condensed"
@@ -153,7 +153,7 @@ Nilai token di bagian YAML adalah acuan mesin. Aturan dan alasan pada bagian Mar
 - Select, input, dialog, dan menu memakai permukaan solid yang kontras; jangan meniru kontrol browser bawaan jika desain custom diperlukan.
 - Jangan membuat semua komponen menjadi kapsul. Bentuk mengikuti fungsi dan hierarki.
 
-## Components
+## Motion & Micro-interaction\n\nUse short transitions to communicate state changes. The theme selector uses a restrained sliding indicator; drawers and select menus use brief opacity and transform transitions. Disable non-essential motion when the user prefers reduced motion.\n\n## Voice & Content Strategy\n\nUse conversational Indonesian. Keep action labels short and specific: “Lihat layanan”, “Pilih paket”, “Lanjut ke WhatsApp”, “Cek pesanan”, and “Kirim ulasan”. Avoid exaggerated claims and internal product jargon.\n\n## Components
 
 - **Primary button:** aksi utama halaman, biru laut, teks kontras, tinggi minimum 44px.
 - **Secondary button:** aksi pendamping dengan permukaan netral dan border yang terlihat.
