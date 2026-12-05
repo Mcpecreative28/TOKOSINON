@@ -1298,3 +1298,91 @@ body{transition:background-color .28s ease,color .28s ease}
 .admin-order-card::-webkit-scrollbar,.admin-review-content::-webkit-scrollbar{width:6px}
 .admin-order-card::-webkit-scrollbar-thumb,.admin-review-content::-webkit-scrollbar-thumb{background:var(--red);border-radius:6px}
 @media(max-width:760px){.public-order-item{height:180px;min-height:180px}.public-order-main{max-height:150px}.admin-order-card{height:420px;min-height:420px}}
+
+
+/* Shared translucent controls and balanced public-page layouts */
+:root{--glass-surface:color-mix(in srgb,var(--panel-raised) 62%,transparent);--glass-border:color-mix(in srgb,var(--line-strong) 82%,transparent)}
+button,[role="button"],.header-order,.nav-links a,.footer-links a,.contact-list a,.custom-select-trigger{
+  border-color:var(--glass-border);
+  background:var(--glass-surface);
+  color:var(--paper);
+  -webkit-backdrop-filter:blur(14px) saturate(135%);
+  backdrop-filter:blur(14px) saturate(135%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.075);
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+button:hover:not(:disabled),[role="button"]:hover,.header-order:hover,.nav-links a:hover,.footer-links a:hover,.contact-list a:hover,.custom-select-trigger:hover{
+  border-color:color-mix(in srgb,var(--red) 55%,var(--line-strong));
+  background:color-mix(in srgb,var(--red) 16%,var(--glass-surface));
+}
+button:focus-visible,[role="button"]:focus-visible,.custom-select-trigger:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+button:disabled{cursor:not-allowed}
+.primary-button,.header-order{
+  border:1px solid color-mix(in srgb,var(--red) 72%,white 10%);
+  background:color-mix(in srgb,var(--red) 72%,transparent);
+  color:#fff;
+}
+.primary-button:hover:not(:disabled),.header-order:hover{background:color-mix(in srgb,var(--red-deep) 78%,transparent);color:#fff}
+.testimonial-open-button,.review-more,.testimonial-form-close,.public-feed-top button,.mailbox-popover>header button{
+  border:1px solid var(--glass-border);
+  background:var(--glass-surface);
+  -webkit-backdrop-filter:blur(14px) saturate(135%);
+  backdrop-filter:blur(14px) saturate(135%);
+}
+.public-orders-page,.testimonial-redesign{padding-bottom:clamp(55px,8vw,100px)}
+.public-orders-hero,.testimonial-hero-redesign{align-items:end}
+.public-orders-hero>div{min-width:0}
+.public-orders-hero>p:last-child{max-width:360px}
+.public-order-feed{border-color:var(--line-strong);background:color-mix(in srgb,var(--panel) 82%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.public-feed-top{align-items:center;gap:16px}
+.public-feed-top button{width:44px;height:44px;min-width:44px;flex:0 0 44px;border-radius:12px}
+.public-order-item{min-width:0}
+.public-order-main{min-width:0}
+.public-order-status{max-width:150px;overflow-wrap:anywhere;text-align:center}
+.testimonial-form-embedded{margin-top:28px}
+.testimonial-form-section{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);align-items:start;border-color:var(--line-strong);background:color-mix(in srgb,var(--panel) 84%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.testimonial-form-heading{position:sticky;top:110px}
+.testimonial-form-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.testimonial-form-grid label{min-width:0;overflow-wrap:anywhere}
+.testimonial-form-grid input,.testimonial-form-grid textarea,.testimonial-form-grid .custom-select-trigger{
+  min-height:48px;width:100%;max-width:100%;min-width:0;border-radius:10px;
+  background:color-mix(in srgb,var(--page) 62%,transparent);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+}
+.testimonial-form-grid textarea{min-height:140px}
+.testimonial-form-grid input:focus,.testimonial-form-grid textarea:focus{background:color-mix(in srgb,var(--panel-raised) 78%,transparent)}
+.testimonial-form-grid .custom-select-menu{background:color-mix(in srgb,var(--panel-raised) 90%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.testimonial-form .primary-button{min-height:48px;justify-self:start;min-width:180px;border-radius:12px}
+.testimonial-form-close{width:40px;height:40px;flex:0 0 40px;border-radius:12px}
+.testimonial-image-picker{position:relative;display:block;margin-top:9px;min-width:0}
+.testimonial-image-picker input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
+.testimonial-image-picker>span{display:flex;min-height:52px;align-items:center;gap:11px;padding:12px 14px;border:1px dashed var(--line-strong);border-radius:10px;background:var(--glass-surface);color:var(--paper);font:12px var(--body);letter-spacing:0;overflow-wrap:anywhere}
+.testimonial-image-preview{display:flex;align-items:center;gap:12px;margin-top:10px}
+.testimonial-image-preview img{width:58px;height:58px;border:1px solid var(--line);border-radius:12px;object-fit:cover}
+.testimonial-image-preview button{display:grid;width:36px;height:36px;place-items:center;border-radius:10px}
+.testimonial-anonymous{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}
+.testimonial-anonymous input{width:17px;height:17px;accent-color:var(--red)}
+.review-item{background:color-mix(in srgb,var(--panel) 76%,transparent);backdrop-filter:blur(8px)}
+@media(max-width:760px){
+ .public-orders-hero{grid-template-columns:minmax(0,1fr);gap:18px;padding:18px 0 34px}
+ .public-orders-hero h1{font-size:clamp(58px,17vw,88px);line-height:.88}
+ .public-orders-hero>p:last-child{max-width:520px}
+ .public-order-feed{margin-top:28px;padding:clamp(16px,4vw,22px)}
+ .public-feed-top{align-items:center;margin-bottom:14px}
+ .public-feed-top h2{font-size:25px}
+ .public-order-item{grid-template-columns:25px minmax(0,1fr);gap:10px;padding:17px 0}
+ .public-order-status{grid-column:2;justify-self:start;max-width:100%;text-align:left}
+ .public-feed-foot{flex-wrap:wrap;font-size:8px}
+ .testimonial-hero-redesign{align-items:flex-start;flex-direction:column;padding:18px 0 32px}
+ .testimonial-hero-redesign h1{font-size:clamp(52px,14vw,78px);line-height:.94}
+ .testimonial-open-button{min-height:46px;padding:0 16px}
+ .testimonial-form-section{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:18px;padding:18px}
+ .testimonial-form-heading{position:static}
+ .testimonial-form-heading h2{font-size:clamp(32px,9vw,44px)}
+ .testimonial-form-grid{grid-template-columns:minmax(0,1fr);gap:13px}
+ .testimonial-form-wide{grid-column:auto}
+ .testimonial-form .primary-button{width:100%;justify-self:stretch}
+}
+@media(prefers-reduced-motion:reduce){
+ button,[role="button"],.header-order,.nav-links a,.footer-links a,.contact-list a,.custom-select-trigger{transition:none}
+}
