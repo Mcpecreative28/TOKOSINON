@@ -13,7 +13,7 @@ export async function POST(request:Request){
  const image=form?.get("image");
  if(!(image instanceof File))return Response.json({error:"Pilih foto terlebih dahulu."},{status:400});
  if(!allowedTypes.has(image.type))return Response.json({error:"Gunakan foto JPG, PNG, WEBP, atau GIF."},{status:415});
- if(image.size===0||image.size>5*1024*1024)return Response.json({error:"Ukuran foto maksimal 5 MB."},{status:413});
+ if(image.size===0||image.size>4*1024*1024)return Response.json({error:"Ukuran foto maksimal 4 MB."},{status:413});
  try{
   const body=new FormData();
   body.set("image",image,image.name.slice(0,120)||"testimonial-image");
