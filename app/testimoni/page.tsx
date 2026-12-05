@@ -5,6 +5,6 @@ export const metadata:Metadata={title:"Testimoni"};
 export const dynamic="force-dynamic";
 export const runtime="nodejs";
 export default async function Testimonials(){
-  const {items,average,count,ratingCounts}=await getPublicTestimonials();
-  return <TestimonialBrowser items={items} average={average} count={count} ratingCounts={ratingCounts} siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY??""}/>;
+ const {items,average,count,ratingCounts}=await getPublicTestimonials();
+ return <TestimonialBrowser items={items} average={average} count={count} ratingCounts={ratingCounts}/>;
 }
