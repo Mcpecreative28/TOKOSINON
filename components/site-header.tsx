@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Menu, Monitor, Moon, Sun, X } from "lucide-react";
+import {MailboxControl} from "@/components/mailbox-control";
 
 const links = [["Blood Strike", "/blood-strike"], ["Echocalypse", "/echocalypse"], ["Testimoni", "/testimoni"], ["Pesanan", "/pesanan"], ["FAQ", "/faq"], ["Kontak", "/kontak"]] as const;
 type ThemeChoice = "light" | "dark" | "system";
