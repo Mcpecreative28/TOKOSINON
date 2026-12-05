@@ -19,6 +19,7 @@ export function PublicOrderFeed() {
   const [error,setError]=useState("");
   const [updatedAt,setUpdatedAt]=useState("");
   async function refresh() {
+    setRefreshing(true);
     try {
       const response=await fetch("/api/public-orders",{cache:"no-store"});
       const data=await response.json();
@@ -30,6 +31,7 @@ export function PublicOrderFeed() {
       setError(e instanceof Error?e.message:"Koneksi sedang bermasalah.");
     } finally {
       setLoading(false);
+      setRefreshing(false);
     }
   }
   useEffect(()=>{
