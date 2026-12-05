@@ -12,6 +12,7 @@ export default async function AdminLayout({children}:{children:React.ReactNode})
     <Link href="/admin/produk">LAYANAN & HARGA</Link>
     <Link href="/admin/diskon">DISKON</Link>
     <Link href="/admin/testimoni">ULASAN</Link>
+    {session.user.role==="admin"?<Link href="/admin/pengumuman">PENGUMUMAN</Link>:null}
     <Link href="/admin/analitik">STATISTIK</Link>
     <Link href="/admin/pengaturan">PENGATURAN</Link>
     <span>{session.user.role.toUpperCase()}</span>
