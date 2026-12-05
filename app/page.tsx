@@ -13,6 +13,8 @@ export default async function Home(){
  const [catalog,settings,testimonials]=await Promise.all([getCatalog(),getSiteSettings(),getPublicTestimonials()]);
  const bloodCount=catalog.filter(item=>item.game==="Blood Strike").length;
  const echoCount=catalog.filter(item=>item.game==="Echocalypse").length;
+ const bloodThumbnail=catalog.find(item=>item.game==="Blood Strike"&&item.imageUrl)?.imageUrl;
+ const echoThumbnail=catalog.find(item=>item.game==="Echocalypse"&&item.imageUrl)?.imageUrl;
  return <main className="home-redesign">
   <section className="hero hero-storefront">
    <div className="hero-copy">
@@ -45,8 +47,8 @@ export default async function Home(){
   <section className="section" id="pilih-game">
    <div className="section-heading"><div><p className="eyebrow">PILIH GAME</p><h2>Mulai dari<br/><em>game-mu.</em></h2></div><p className="section-note">Buka halaman game untuk melihat jenis layanan, pilihan paket, dan harga terbaru.</p></div>
    <div className="game-panels">
-    <Link href="/blood-strike" className="game-panel blood"><span className="panel-index">01 / FPS</span><span className="panel-code">BS</span><div className="panel-content"><small>NETEASE · BATTLE ROYALE</small><h3>Blood<br/>Strike</h3><span className="panel-cta">Lihat layanan <ArrowUpRight size={15}/></span></div><span className="game-panel-count">{bloodCount} layanan</span></Link>
-    <Link href="/echocalypse" className="game-panel echo"><span className="panel-index">02 / RPG</span><span className="panel-code">EC</span><div className="panel-content"><small>YOOZOO · STRATEGI RPG</small><h3>Echo-<br/>calypse</h3><span className="panel-cta">Lihat layanan <ArrowUpRight size={15}/></span></div><span className="game-panel-count">{echoCount} layanan</span></Link>
+    <Link href="/blood-strike" className="game-panel blood" style={bloodThumbnail?{backgroundImage:`linear-gradient(90deg,rgba(12,22,29,.92),rgba(12,22,29,.55)),url("${bloodThumbnail}")`}:undefined}><span className="panel-index">01 / FPS</span><span className="panel-code">BS</span><div className="panel-content"><small>NETEASE · BATTLE ROYALE</small><h3>Blood<br/>Strike</h3><span className="panel-cta">Lihat layanan <ArrowUpRight size={15}/></span></div><span className="game-panel-count">{bloodCount} layanan</span></Link>
+    <Link href="/echocalypse" className="game-panel echo" style={echoThumbnail?{backgroundImage:`linear-gradient(90deg,rgba(16,25,20,.92),rgba(16,25,20,.55)),url("${echoThumbnail}")`}:undefined}><span className="panel-index">02 / RPG</span><span className="panel-code">EC</span><div className="panel-content"><small>YOOZOO · STRATEGI RPG</small><h3>Echo-<br/>calypse</h3><span className="panel-cta">Lihat layanan <ArrowUpRight size={15}/></span></div><span className="game-panel-count">{echoCount} layanan</span></Link>
    </div>
   </section>
   <section className="section price-section">
