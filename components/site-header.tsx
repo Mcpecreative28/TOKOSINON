@@ -36,9 +36,11 @@ export function SiteHeader({whatsappNumber="6288291390369",userRole=null}:{whats
  return <header className={open?"site-header menu-open":"site-header"}>
   <Link href="/" className="brand" aria-label="TOKOSINON — Beranda"><BrandMark/><span className="brand-wordmark">TOKOSINON<small>JASA GAME <i/> INDONESIA</small></span></Link>
   <button className="nav-scrim" type="button" aria-label="Tutup menu" tabIndex={open?0:-1} onClick={()=>setOpen(false)}/>
-  <nav id="primary-navigation" className={open?"nav-links is-open":"nav-links"} aria-label="Navigasi utama">\n   <div className="nav-drawer-head"><span>MENU TOKOSINON</span><small>Pilih halaman</small></div>
+  <nav id="primary-navigation" className={open?"nav-links is-open":"nav-links"} aria-label="Navigasi utama">
+   <div className="nav-drawer-head"><span>MENU TOKOSINON</span><small>Pilih halaman</small></div>
    <div className="nav-link-list">{links.map(([label,url],index)=>{const active=pathname===url;return <Link key={url} href={url} aria-current={active?"page":undefined} className={active?"is-active":undefined}><span className="nav-index">{String(index+1).padStart(2,"0")}</span><span>{label}</span><ArrowUpRight className="nav-link-arrow" size={17}/></Link>;})}</div>
-   <a className="nav-mobile-order" href={wa} target="_blank" rel="noreferrer"><span>Butuh bantuan?</span><b>Chat admin</b><ArrowUpRight size={17}/></a>\n   <div className="nav-drawer-foot"><span>JASA GAME INDONESIA</span><b>TOKOSINON</b></div>
+   <a className="nav-mobile-order" href={wa} target="_blank" rel="noreferrer"><span>Butuh bantuan?</span><b>Chat admin</b><ArrowUpRight size={17}/></a>
+   <div className="nav-drawer-foot"><span>JASA GAME INDONESIA</span><b>TOKOSINON</b></div>
   </nav>
   <div className="header-actions">
    <div className="desktop-theme"><ThemeSwitch theme={theme} onChoose={chooseTheme}/></div>
