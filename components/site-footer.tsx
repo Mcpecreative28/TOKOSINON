@@ -11,13 +11,13 @@ function FooterMark() {
 
 export function SiteFooter() {
   return <footer className="site-footer">
-    <div><FooterMark/><p>JASA GAME ONLINE<br/>INDONESIA</p></div>
+    <div><FooterMark/><p>LAYANAN GAME<br/>INDONESIA</p></div>
     <div className="footer-links">
       <Link href="/pesanan">Pesanan</Link><Link href="/faq">FAQ</Link><Link href="/kontak">Kontak</Link>
       <a href="https://www.youtube.com/@tokosinon">YouTube</a>
       <a href="https://www.tiktok.com/@kaww_shino">TikTok</a>
       <a href="https://www.instagram.com/tokosinon.id">Instagram</a>
     </div>
-    <small>© TOKOSINON. LAYANAN TERGANTUNG KETERSEDIAAN.</small>
+    <small>© TOKOSINON</small>
   </footer>;
 }
