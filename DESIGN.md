@@ -12,7 +12,7 @@ colors:
     surface-raised: "#1D3948"
     text: "#EDF4F6"
     text-muted: "#A4B7C0"
-    text-faint: "#738B96"
+    text-faint: "#93A6AF"
     border: "#314653"
   light:
     page: "#EDF1ED"
@@ -20,7 +20,7 @@ colors:
     surface-raised: "#FFFFFF"
     text: "#1B2B32"
     text-muted: "#586C73"
-    text-faint: "#74858A"
+    text-faint: "#627278"
     border: "#D3DEDA"
 typography:
   display:
