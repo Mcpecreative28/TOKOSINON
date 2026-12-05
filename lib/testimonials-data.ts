@@ -13,7 +13,7 @@ export type PublicTestimonial = {
 
 export async function getPublicTestimonials() {
   const pool=getDbPool();
-  if (!pool) return {items:[] as PublicTestimonial[],average:0,count:0};
+  if (!pool) return {items:[] as PublicTestimonial[],average:0,count:0,ratingCounts:{} as Record<number,number>};
   const [items,summary,ratings]=await Promise.all([
     pool.query<PublicTestimonial>(`
       SELECT id::text,customer_name,game,service,rating,content,verified,submitted_at
