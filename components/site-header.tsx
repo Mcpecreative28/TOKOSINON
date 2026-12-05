@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Menu, Monitor, Moon, Sun, X } from "lucide-react";
 
-const links = [["Blood Strike", "/blood-strike"], ["Echocalypse", "/echocalypse"], ["Testimoni", "/testimoni"], ["FAQ", "/faq"], ["Kontak", "/kontak"]] as const;
+const links = [["Blood Strike", "/blood-strike"], ["Echocalypse", "/echocalypse"], ["Testimoni", "/testimoni"], ["Pesanan", "/pesanan"], ["FAQ", "/faq"], ["Kontak", "/kontak"]] as const;
 type ThemeChoice = "light" | "dark" | "system";
 const themeOptions = [
   { value: "light" as const, label: "Tema terang", icon: Sun },
