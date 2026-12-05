@@ -13,7 +13,7 @@ export function OrderPanel({game,items,whatsappNumber="6288291390369"}:{game?:"B
   const wa=whatsappNumber.replace(/\D/g,"");
   const [orderCode]=useState(()=>"TS-"+Date.now().toString(36).slice(-6).toUpperCase());
   const product=available.find(p=>p.slug===slug)??available[0];
-  if(!product||product.tiers.length===0) return <section className="order-panel"><p className="eyebrow">LAYANAN BELUM TERSEDIA</p></section>;
+  if(!product||product.tiers.length===0) return <section className="order-panel"><p className="eyebrow">Layanan belum tersedia</p></section>;
   const selected=product.tiers[Math.min(tierIndex,product.tiers.length-1)];
   const finalPrice=selected.finalPrice??selected.price;
   const tierLabel=[selected.label,selected.seasonPhase].filter(Boolean).join(" / ");
@@ -69,15 +69,15 @@ export function OrderPanel({game,items,whatsappNumber="6288291390369"}:{game?:"B
   }
 
   return <section className="order-panel">
-    <div className="order-top"><span className="eyebrow">01 / FORM PEMESANAN</span><span className="live-dot">PESANAN DIBUKA</span></div>
+    <div className="order-top"><span className="eyebrow">PILIH PAKET</span><span className="live-dot">SIAP DIPESAN</span></div>
     <label>PILIH LAYANAN<CustomSelect ariaLabel="Pilih layanan" value={product.slug} onValueChange={next=>{setSlug(next);setTierIndex(0)}} options={available.map(p=>({value:p.slug,label:p.name}))}/></label>
     <label>PILIH PAKET<CustomSelect ariaLabel="Pilih paket" value={String(tierIndex)} onValueChange={next=>setTierIndex(Number(next))} options={product.tiers.map((t,i)=>({value:String(i),label:[t.label,t.seasonPhase].filter(Boolean).join(" / ")+" — "+rupiah(t.finalPrice??t.price)}))}/></label>
-    <div className="price-total"><span>TOTAL HARGA</span><strong>{rupiah(finalPrice)}</strong></div>
+    <div className="price-total"><span>TOTAL SEMENTARA</span><strong>{rupiah(finalPrice)}</strong></div>
     {selected.discountAmount?<p className="discount-line">{selected.discountBadge??selected.discountName??"DISKON AKTIF"} · Hemat {rupiah(selected.discountAmount)}</p>:null}
     {product.id&&selected.id
-      ? <button className="primary-button order-submit" type="button" disabled={pending} onClick={createOrder}><MessageCircle size={18}/>{pending?"MENYIAPKAN PESANAN...":"PESAN VIA WHATSAPP"}<ArrowUpRight size={17}/></button>
-      : <a className="primary-button order-submit" href={"https://wa.me/"+wa+"?text="+fallbackMessage} target="_blank" rel="noreferrer"><MessageCircle size={18}/> PESAN VIA WHATSAPP <ArrowUpRight size={17}/></a>}
+      ? <button className="primary-button order-submit" type="button" disabled={pending} onClick={createOrder}><MessageCircle size={18}/>{pending?"Menyiapkan pesan...":"Lanjut ke WhatsApp"}<ArrowUpRight size={17}/></button>
+      : <a className="primary-button order-submit" href={"https://wa.me/"+wa+"?text="+fallbackMessage} target="_blank" rel="noreferrer"><MessageCircle size={18}/> Lanjut ke WhatsApp <ArrowUpRight size={17}/></a>}
     {error?<p className="order-error" role="alert">{error}</p>:null}
-    <small>Harga final dan ketersediaan dikonfirmasi admin sebelum pengerjaan. Tidak ada pembayaran otomatis di website.</small>
+    <small>Admin akan memastikan harga dan ketersediaan sebelum pesanan dikerjakan. Pembayaran dibicarakan langsung melalui WhatsApp.</small>
   </section>;
 }
