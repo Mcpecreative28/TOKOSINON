@@ -20,6 +20,7 @@ export function CustomSelect({options,value,defaultValue,onValueChange,name,id,d
   const generatedId=useId();
   const listId=(id??generatedId)+"-listbox";
   const rootRef=useRef<HTMLDivElement>(null);
+  const triggerRef=useRef<HTMLButtonElement>(null);
   const optionRefs=useRef<Array<HTMLButtonElement|null>>([]);
   const [internalValue,setInternalValue]=useState(defaultValue??options[0]?.value??"");
   const [open,setOpen]=useState(false);
@@ -43,9 +44,11 @@ export function CustomSelect({options,value,defaultValue,onValueChange,name,id,d
     if(value===undefined) setInternalValue(nextValue);
     onValueChange?.(nextValue);
     setOpen(false);
+    triggerRef.current?.focus();
   }
 
   function moveActive(direction:number) {
+    if(!options.length) return;
     setActiveIndex(current=>(current+direction+options.length)%options.length);
   }
 
@@ -75,12 +78,13 @@ export function CustomSelect({options,value,defaultValue,onValueChange,name,id,d
     } else if(event.key==="Escape") {
       event.preventDefault();
       setOpen(false);
+      triggerRef.current?.focus();
     }
   }
 
   return <div className="custom-select" ref={rootRef}>
     {name?<input type="hidden" name={name} value={selectedValue}/>:null}
-    <button id={id} className="custom-select-trigger" type="button" disabled={disabled}
+    <button ref={triggerRef} id={id} className="custom-select-trigger" type="button" disabled={disabled||options.length===0}
       aria-label={ariaLabel} aria-haspopup="listbox" aria-expanded={open} aria-controls={listId}
       onClick={()=>{setActiveIndex(Math.max(0,options.findIndex(option=>option.value===selectedValue)));setOpen(current=>!current);}}
       onKeyDown={handleTriggerKey}>
