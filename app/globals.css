@@ -1447,3 +1447,9 @@ body{transition:background-color .28s ease,color .28s ease}
 @media(prefers-reduced-motion:reduce){
  .home-redesign .hero-game-link,.admin-product-card{transition:none}
 }
+
+.service-game-thumbnail{position:relative;width:100%;max-width:100%;height:clamp(150px,28vw,280px);margin:18px 0 24px;overflow:hidden;border:1px solid var(--line-strong);border-radius:12px;background:var(--panel)}
+.service-game-thumbnail img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.game-panel[style*="background-image"]{background-position:center;background-size:cover}
+.game-panel[style*="background-image"]::before{position:absolute;inset:0;border:1px solid var(--line);content:"";pointer-events:none}
+.admin-catalog-create input:focus-visible,.admin-catalog-create select:focus-visible,.admin-catalog-create textarea:focus-visible,.admin-product-edit input:focus-visible,.admin-product-edit select:focus-visible,.admin-product-edit textarea:focus-visible,.admin-add-tier input:focus-visible,.admin-add-tier select:focus-visible{outline:2px solid var(--red);outline-offset:2px}
