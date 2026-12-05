@@ -14,10 +14,23 @@ async function updateTier(formData:FormData) {
   if(!parsed.success) return;
   const pool=getDbPool();
   if(!pool) throw new Error("Database connection is not configured.");
-  const before=await pool.query<{amount_idr:number;label:string}>("SELECT amount_idr,label FROM price_tiers WHERE id=$1",[parsed.data.tierId]);
-  if(!before.rowCount) return;
-  await pool.query("UPDATE price_tiers SET amount_idr=$1,updated_at=now() WHERE id=$2",[parsed.data.amount,parsed.data.tierId]);
-  await pool.query("INSERT INTO audit_logs(actor_id,action,entity_type,entity_id,changes) VALUES($1,'price.update','price_tier',$2,$3::jsonb)",[session.user.id,parsed.data.tierId,JSON.stringify({label:before.rows[0].label,before:before.rows[0].amount_idr,after:parsed.data.amount})]);
+  const client=await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const before=await client.query<{amount_idr:number;label:string}>("SELECT amount_idr,label FROM price_tiers WHERE id=$1 FOR UPDATE",[parsed.data.tierId]);
+    if(!before.rowCount) {
+      await client.query("ROLLBACK");
+      return;
+    }
+    await client.query("UPDATE price_tiers SET amount_idr=$1,updated_at=now() WHERE id=$2",[parsed.data.amount,parsed.data.tierId]);
+    await client.query("INSERT INTO audit_logs(actor_id,action,entity_type,entity_id,changes) VALUES($1,'price.update','price_tier',$2,$3::jsonb)",[session.user.id,parsed.data.tierId,JSON.stringify({label:before.rows[0].label,before:before.rows[0].amount_idr,after:parsed.data.amount})]);
+    await client.query("COMMIT");
+  } catch(error) {
+    await client.query("ROLLBACK").catch(()=>undefined);
+    throw error;
+  } finally {
+    client.release();
+  }
   revalidatePath("/");
   revalidatePath("/blood-strike");
   revalidatePath("/echocalypse");
