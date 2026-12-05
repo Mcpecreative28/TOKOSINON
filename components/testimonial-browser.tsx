@@ -5,7 +5,7 @@ import {Star,ChevronDown} from "lucide-react";
 import {TestimonialForm} from "@/components/testimonial-form";
 
 type Review={id:string;customer_name:string;game:string;service:string;rating:number;content:string;verified:boolean;submitted_at:Date|string};
-export function TestimonialBrowser({items,average,count,siteKey}:{items:Review[];average:number;count:number;ratingCounts:Record<number,number>;siteKey:string}) {
+export function TestimonialBrowser({items,average,count,ratingCounts,siteKey}:{items:Review[];average:number;count:number;ratingCounts:Record<number,number>;siteKey:string}) {
   const [filter,setFilter]=useState(0);
   const [visible,setVisible]=useState(8);
   const filtered=useMemo(()=>items.filter(item=>!filter||item.rating===filter),[items,filter]);
