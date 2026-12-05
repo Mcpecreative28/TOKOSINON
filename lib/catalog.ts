@@ -17,6 +17,7 @@ export type CatalogProduct = {
   name: string;
   game: "Blood Strike" | "Echocalypse";
   description: string;
+  imageUrl?: string | null;
   region?: string;
   tiers: CatalogTier[];
 };
