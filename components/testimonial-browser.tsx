@@ -2,6 +2,7 @@
 import {useMemo,useState} from "react";
 import {Star,ChevronDown,ShieldCheck} from "lucide-react";
 import {TestimonialForm} from "@/components/testimonial-form";
+import {CustomSelect} from "@/components/custom-select";
 import {RichText} from "@/lib/rich-text";
 type Review={id:string;customer_name:string;display_name:string|null;avatar_url:string|null;is_anonymous:boolean;game:string;service:string;rating:number;content:string;verified:boolean;submitted_at:Date|string;reply_content:string|null;reply_admin_name:string|null;reply_created_at:Date|string|null};
 export function TestimonialBrowser({items,average,count,ratingCounts}:{items:Review[];average:number;count:number;ratingCounts:Record<number,number>}){
@@ -19,6 +20,5 @@ export function TestimonialBrowser({items,average,count,ratingCounts}:{items:Rev
  </main>;
 }
 function CustomReviewFilter({value,onChange}:{value:number;onChange:(value:number)=>void}){
- const {CustomSelect}=require("@/components/custom-select") as typeof import("@/components/custom-select");
  return <CustomSelect ariaLabel="Filter rating ulasan" value={String(value)} onValueChange={v=>onChange(Number(v))} options={[{value:"0",label:"Semua rating"},...[5,4,3,2,1].map(v=>({value:String(v),label:v+" bintang"}))]}/>;
 }
