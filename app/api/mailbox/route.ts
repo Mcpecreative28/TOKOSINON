@@ -5,7 +5,6 @@ export async function GET(request:Request){
  const pool=getDbPool();if(!pool)return Response.json({error:"Kotak pesan belum tersedia."},{status:503});
  try{
   const identity=getVisitorIdentity(request);
-  await pool.query("DELETE FROM mailbox_messages WHERE created_at<now()-interval '30 days'");
   const [preference,messages]=await Promise.all([
    pool.query<{enabled:boolean}>("SELECT enabled FROM notification_preferences WHERE visitor_hash=$1",[identity.hash]),
    pool.query<{id:string;title:string;content:string;created_at:Date;read_at:Date|null}>("SELECT id::text,title,content,created_at,read_at FROM mailbox_messages WHERE visitor_hash=$1 AND created_at>=now()-interval '30 days' ORDER BY created_at DESC LIMIT 50",[identity.hash])
