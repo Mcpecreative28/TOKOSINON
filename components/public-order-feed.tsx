@@ -1,6 +1,6 @@
 "use client";
 
-import {useEffect,useState} from "react";
+import {useEffect,useRef,useState} from "react";
 import {Activity,Clock3,RefreshCw} from "lucide-react";
 
 type PublicOrder={code:string;game:string;service:string;tier:string;status:string;statusLabel:string;createdAt:string;updatedAt:string};
@@ -18,7 +18,10 @@ export function PublicOrderFeed() {
   const [refreshing,setRefreshing]=useState(false);
   const [error,setError]=useState("");
   const [updatedAt,setUpdatedAt]=useState("");
+  const requestInFlight=useRef(false);
   async function refresh() {
+    if(requestInFlight.current) return;
+    requestInFlight.current=true;
     setRefreshing(true);
     try {
       const response=await fetch("/api/public-orders",{cache:"no-store"});
@@ -32,6 +35,7 @@ export function PublicOrderFeed() {
     } finally {
       setLoading(false);
       setRefreshing(false);
+      requestInFlight.current=false;
     }
   }
   useEffect(()=>{
