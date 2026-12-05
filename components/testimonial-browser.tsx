@@ -5,11 +5,11 @@ import {Star,ChevronDown} from "lucide-react";
 import {TestimonialForm} from "@/components/testimonial-form";
 
 type Review={id:string;customer_name:string;game:string;service:string;rating:number;content:string;verified:boolean;submitted_at:Date|string};
-export function TestimonialBrowser({items,average,count,siteKey}:{items:Review[];average:number;count:number;siteKey:string}) {
+export function TestimonialBrowser({items,average,count,siteKey}:{items:Review[];average:number;count:number;ratingCounts:Record<number,number>;siteKey:string}) {
   const [filter,setFilter]=useState(0);
   const [visible,setVisible]=useState(8);
   const filtered=useMemo(()=>items.filter(item=>!filter||item.rating===filter),[items,filter]);
-  const distribution=[5,4,3,2,1].map(rating=>({rating,total:items.filter(item=>item.rating===rating).length}));
+  const distribution=[5,4,3,2,1].map(rating=>({rating,total:ratingCounts[rating]??0}));
   return <main className="subpage subpage-testimonials testimonial-redesign">
     <div className="testimonial-hero-redesign"><div><p className="eyebrow">ULASAN PELANGGAN / TOKOSINON</p><h1>Pengalaman<br/><em>yang dibagikan.</em></h1><p>Ulasan dari pelanggan yang sudah memesan layanan TOKOSINON.</p></div><a href="#bagikan-pengalaman">Tulis ulasan <span>↗</span></a></div>
     <section className="review-dashboard" aria-label="Ringkasan ulasan">
