@@ -15,10 +15,17 @@ function BrandMark(){return <svg className="brand-symbol" viewBox="0 0 48 48" ro
 function applyTheme(theme:ThemeChoice){document.documentElement.dataset.theme=theme==="light"?"day":theme==="dark"?"night":"system";}
 
 function ThemeSwitch({theme,onChoose}:{theme:ThemeChoice;onChoose:(theme:ThemeChoice)=>void}){
- return <div className="theme-switch" role="group" aria-label="Tema tampilan" data-active={theme}>{themeOptions.map(option=>{const Icon=option.icon;return <button key={option.value} type="button" className={theme===option.value?"theme-choice is-active":"theme-choice"} aria-label={option.label} title={option.label} aria-pressed={theme===option.value} onClick={()=>onChoose(option.value)}><Icon size={16} strokeWidth={1.8}/></button>;})}</div>;
+ const current=themeOptions.find(option=>option.value===theme)!;
+ return <div className="theme-control" aria-label={`Tema saat ini: ${current.label}`}>
+  <div className="theme-switch" role="group" aria-label="Pilih tema" data-active={theme}>
+   <span className="theme-switch-thumb" aria-hidden="true"/>
+   {themeOptions.map(option=>{const Icon=option.icon;return <button key={option.value} type="button" className="theme-choice" aria-label={option.label} title={option.label} aria-pressed={theme===option.value} onClick={()=>onChoose(option.value)}><Icon size={15} strokeWidth={2}/></button>;})}
+  </div>
+  <span className="theme-status">{current.label}</span>
+ </div>;
 }
 
-export function SiteHeader({whatsappNumber="6288291390369"}:{whatsappNumber?:string}){
+export function SiteHeader({whatsappNumber="6288291390369",userRole=null}:{whatsappNumber?:string;userRole?:"admin"|"editor"|null}){
  const [open,setOpen]=useState(false),[theme,setTheme]=useState<ThemeChoice>("system");
  const pathname=usePathname();
  useEffect(()=>{const saved=window.localStorage.getItem("tokosinon-theme");const initial:ThemeChoice=saved==="day"||saved==="light"?"light":saved==="night"||saved==="dark"?"dark":"system";setTheme(initial);applyTheme(initial);},[]);
@@ -35,6 +42,7 @@ export function SiteHeader({whatsappNumber="6288291390369"}:{whatsappNumber?:str
   </nav>
   <div className="header-actions">
    <div className="desktop-theme"><ThemeSwitch theme={theme} onChoose={chooseTheme}/></div>
+   {userRole?<Link className="admin-shortcut" href="/admin"><span>Panel admin</span><ArrowUpRight size={15}/></Link>:null}
    <MailboxControl/>
    <a className="header-order" href={wa} target="_blank" rel="noreferrer"><span>Chat admin</span><ArrowUpRight size={16}/></a>
    <button className="icon-button mobile-menu" type="button" onClick={()=>setOpen(v=>!v)} aria-label={open?"Tutup menu":"Buka menu"} aria-expanded={open} aria-controls="primary-navigation">{open?<X size={20}/>:<Menu size={20}/>}</button>
