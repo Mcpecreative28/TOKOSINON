@@ -21,7 +21,7 @@ export default async function Home() {
         <p className="hero-lede">Pilih game dan paket yang kamu inginkan. Cek harganya, lalu lanjutkan pemesanan lewat WhatsApp.</p>
         <div className="hero-ctas">
           <a className="primary-button" href="#layanan">LIHAT LAYANAN <ArrowDownRight size={18}/></a>
-          <Link className="text-link" href="/faq">CARA PESAN <ArrowUpRight size={16}/></Link>
+          <Link className="text-link" href="/pesanan">CEK PESANAN <ArrowUpRight size={16}/></Link>
         </div>
         <div className="hero-proof"><span><b>02</b> GAME</span><span><b>CHAT</b> ADMIN</span><span><b>HARGA</b> TERBUKA</span></div>
       </div>
