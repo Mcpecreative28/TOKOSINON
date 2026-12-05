@@ -44,6 +44,7 @@ export function CustomSelect({options,value,defaultValue,onValueChange,name,id,d
     if(value===undefined) setInternalValue(nextValue);
     onValueChange?.(nextValue);
     setOpen(false);
+    triggerRef.current?.focus();
   }
 
   function moveActive(direction:number) {
@@ -76,6 +77,7 @@ export function CustomSelect({options,value,defaultValue,onValueChange,name,id,d
     } else if(event.key==="Escape") {
       event.preventDefault();
       setOpen(false);
+      triggerRef.current?.focus();
     }
   }
 
