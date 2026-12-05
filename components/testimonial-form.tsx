@@ -29,6 +29,7 @@ export function TestimonialForm(){
     <label>RATING<CustomSelect ariaLabel="Pilih rating" value={form.rating} onValueChange={rating=>setForm({...form,rating})} options={[{value:"5",label:"5 bintang — Sangat puas"},{value:"4",label:"4 bintang — Puas"},{value:"3",label:"3 bintang — Cukup"},{value:"2",label:"2 bintang"},{value:"1",label:"1 bintang"}]}/></label>
     <label className="testimonial-form-wide">ULASAN<textarea required minLength={10} maxLength={1000} rows={5} value={form.content} onChange={e=>setForm({...form,content:e.target.value})} placeholder="Ceritakan pengalamanmu... Gunakan *teks tebal*, _miring_, atau > kutipan."/></label>
    </div>
+   <p className="format-guide">Format: **tebal** · *tebal* · _miring_ · ~coret~ · `kode` · ||spoiler|| · &gt; kutipan · # judul · - daftar · 1. urutan</p>
    <label className="testimonial-anonymous"><input type="checkbox" checked={anonymous} onChange={e=>setAnonymous(e.target.checked)}/> Kirim sebagai anonim</label>
    <label className="testimonial-honeypot" aria-hidden="true">Website<input tabIndex={-1} autoComplete="off" value={form.website} onChange={e=>setForm({...form,website:e.target.value})}/></label>
    <button className="primary-button" type="submit" disabled={busy}>{busy?"MENGIRIM...":"KIRIM ULASAN ↗"}</button>
