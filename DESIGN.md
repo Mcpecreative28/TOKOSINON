@@ -3,7 +3,7 @@ version: "alpha"
 name: TOKOSINON
 description: "Design system TOKOSINON untuk storefront layanan game Indonesia."
 colors:
-  primary: "#238DB8"
+  primary: "#146B8D"
   primary-deep: "#145D80"
   accent: "#C6FF4A"
   dark:
@@ -102,6 +102,47 @@ components:
     backgroundColor: "{colors.dark.page}"
     textColor: "{colors.dark.text}"
     rounded: "{rounded.md}"
+  button-primary-hover:
+    backgroundColor: "{colors.primary-deep}"
+    textColor: "#FFFFFF"
+    rounded: "{rounded.md}"
+  status-positive:
+    backgroundColor: "{colors.dark.surface}"
+    textColor: "{colors.accent}"
+    rounded: "{rounded.sm}"
+  dark-page:
+    backgroundColor: "{colors.dark.page}"
+    textColor: "{colors.dark.text}"
+  dark-raised:
+    backgroundColor: "{colors.dark.surface-raised}"
+    textColor: "{colors.dark.text}"
+  dark-muted:
+    backgroundColor: "{colors.dark.surface}"
+    textColor: "{colors.dark.text-muted}"
+  dark-faint:
+    backgroundColor: "{colors.dark.surface}"
+    textColor: "{colors.dark.text-faint}"
+  dark-border:
+    backgroundColor: "{colors.dark.border}"
+    textColor: "{colors.dark.text}"
+  light-page:
+    backgroundColor: "{colors.light.page}"
+    textColor: "{colors.light.text}"
+  light-surface:
+    backgroundColor: "{colors.light.surface}"
+    textColor: "{colors.light.text}"
+  light-raised:
+    backgroundColor: "{colors.light.surface-raised}"
+    textColor: "{colors.light.text}"
+  light-muted:
+    backgroundColor: "{colors.light.surface}"
+    textColor: "{colors.light.text-muted}"
+  light-faint:
+    backgroundColor: "{colors.light.surface}"
+    textColor: "{colors.light.text-faint}"
+  light-border:
+    backgroundColor: "{colors.light.border}"
+    textColor: "{colors.light.text}"
 ---
 ## Overview
 
@@ -153,7 +194,15 @@ Nilai token di bagian YAML adalah acuan mesin. Aturan dan alasan pada bagian Mar
 - Select, input, dialog, dan menu memakai permukaan solid yang kontras; jangan meniru kontrol browser bawaan jika desain custom diperlukan.
 - Jangan membuat semua komponen menjadi kapsul. Bentuk mengikuti fungsi dan hierarki.
 
-## Motion & Micro-interaction\n\nUse short transitions to communicate state changes. The theme selector uses a restrained sliding indicator; drawers and select menus use brief opacity and transform transitions. Disable non-essential motion when the user prefers reduced motion.\n\n## Voice & Content Strategy\n\nUse conversational Indonesian. Keep action labels short and specific: “Lihat layanan”, “Pilih paket”, “Lanjut ke WhatsApp”, “Cek pesanan”, and “Kirim ulasan”. Avoid exaggerated claims and internal product jargon.\n\n## Components
+## Motion & Micro-interaction
+
+Use short transitions to communicate state changes. The theme selector uses a restrained sliding indicator; drawers and select menus use brief opacity and transform transitions. Disable non-essential motion when the user prefers reduced motion.
+
+## Voice & Content Strategy
+
+Use conversational Indonesian. Keep action labels short and specific: “Lihat layanan”, “Pilih paket”, “Lanjut ke WhatsApp”, “Cek pesanan”, and “Kirim ulasan”. Avoid exaggerated claims and internal product jargon.
+
+## Components
 
 - **Primary button:** aksi utama halaman, biru laut, teks kontras, tinggi minimum 44px.
 - **Secondary button:** aksi pendamping dengan permukaan netral dan border yang terlihat.
