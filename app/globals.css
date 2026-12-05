@@ -1132,3 +1132,48 @@ body{transition:background-color .28s ease,color .28s ease}
 @media(max-width:760px){.public-orders-hero{grid-template-columns:1fr;gap:18px;padding-bottom:35px}.public-orders-hero h1{font-size:clamp(62px,17vw,94px)}.public-orders-hero>p:last-child{max-width:420px}.public-order-feed{margin-top:30px;padding:19px}.public-order-item{grid-template-columns:24px minmax(0,1fr);gap:10px}.public-order-status{grid-column:2;justify-self:start;margin-top:-2px}.public-order-meta{font-size:9px}.public-feed-foot{flex-direction:column}.testimonial-hero-redesign{align-items:flex-start;flex-direction:column;padding-bottom:35px}.testimonial-hero-redesign h1{font-size:clamp(52px,14vw,82px)}.review-dashboard{grid-template-columns:1fr 1.4fr;gap:20px;padding:20px}.review-disclaimer{grid-column:1/-1;padding-top:12px;border-top:1px solid var(--line)}.review-list{grid-template-columns:1fr}.review-browser-head{align-items:flex-start;flex-direction:column}.review-browser-head label{width:100%;justify-content:space-between}.review-browser-head select{flex:1}.review-author em{font-size:8px}}
 @media(max-width:420px){.review-dashboard{grid-template-columns:1fr}.review-disclaimer{grid-column:auto}.public-order-feed{padding:15px}.public-order-meta{flex-direction:column;gap:5px}}
 @media(prefers-reduced-motion:reduce){.public-order-feed *,.testimonial-redesign *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Shared storefront refresh */
+.home-redesign .hero{min-height:650px;padding-top:86px;padding-bottom:90px;background:radial-gradient(ellipse at 78% 42%,var(--hero-glow),transparent 43%),linear-gradient(125deg,var(--hero-sky),var(--hero-sky-mid))}
+.home-redesign .hero::before,.home-redesign .hero-grid{opacity:.08}
+.home-redesign .hero::after{border-color:var(--hero-cloud);opacity:.65}
+.home-redesign .hero h1{max-width:760px;font-size:clamp(66px,8.5vw,120px);line-height:.88;letter-spacing:-.035em}
+.home-redesign .hero h1 em{color:var(--red)}
+.home-redesign .hero-lede{max-width:400px;color:color-mix(in srgb,var(--paper) 76%,transparent)}
+.home-redesign .hero-stamp{top:auto;right:11%;bottom:19%;transform:rotate(0);border-color:var(--hero-cloud);color:var(--paper)}
+.home-redesign .hero-proof{display:flex;gap:22px;margin-top:38px;color:var(--muted);font:9px var(--mono)}
+.home-redesign .hero-proof b{color:var(--paper)}
+.home-redesign .trust-strip{padding-inline:10vw}
+.home-redesign .game-panel{min-height:370px}
+.home-redesign .home-testimonials{background:var(--ink-soft)}
+.service-page .subpage-head{max-width:920px;padding-bottom:42px}
+.service-page .subpage-head h1{font-size:clamp(72px,10vw,128px)}
+.service-page .subpage-layout{grid-template-columns:minmax(0,1fr) minmax(310px,.78fr);gap:5vw}
+.service-page .service-entry{padding:28px 0 32px}
+.service-page .service-entry h2{font:700 clamp(25px,3vw,36px)/1.05 var(--display);letter-spacing:-.01em}
+.service-page .tier-line{min-height:55px}
+.service-page .order-panel{position:sticky;top:105px}
+.faq-redesign .subpage-head{max-width:850px}
+.faq-redesign .faq-list{max-width:900px;margin-inline:auto}
+.faq-redesign .faq-list details{padding:5px 0}
+.faq-redesign .faq-list summary{min-height:66px}
+.faq-redesign .faq-list summary b{font-size:14px}
+.faq-redesign .faq-list details>p{max-width:690px;padding:0 45px 18px;color:var(--muted);font-size:13px;line-height:1.85}
+.faq-redesign .faq-contact{max-width:900px;margin:35px auto 0}
+.contact-redesign .contact-hero{max-width:940px}
+.contact-redesign .contact-section{max-width:1080px;margin-inline:auto}
+.contact-redesign .contact-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.contact-redesign .contact-card{min-height:185px;padding:23px}
+.contact-redesign .contact-card-primary{grid-column:1/-1;min-height:210px}
+@media(max-width:760px){
+ .home-redesign .hero{min-height:620px;grid-template-columns:1fr;padding:75px 7vw 90px}
+ .home-redesign .hero h1{font-size:clamp(60px,14vw,90px)}
+ .home-redesign .hero-stamp{display:none}
+ .home-redesign .hero-side{display:none}
+ .home-redesign .hero-art{opacity:.25;position:absolute;right:-25%;bottom:8%;width:70%;pointer-events:none}
+ .home-redesign .hero-proof{gap:14px;flex-wrap:wrap}
+ .service-page .subpage-layout{grid-template-columns:1fr}
+ .service-page .order-panel{position:static}
+ .contact-redesign .contact-grid{grid-template-columns:1fr}
+ .contact-redesign .contact-card-primary{grid-column:auto}
+}
