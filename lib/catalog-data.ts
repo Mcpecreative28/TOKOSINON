@@ -3,7 +3,7 @@ import { catalog, type CatalogProduct, type CatalogTier } from "@/lib/catalog";
 
 type ProductRow = {
   product_id:string; category_id:string; category_slug:string; product_slug:string;
-  name:string; description:string|null; game:string; game_variant:string|null;
+  name:string; description:string|null; image_url:string|null; game:string; game_variant:string|null;
   tier_id:string; label:string; amount_idr:number; season_phase:string|null;
   product_sort:number; tier_sort:number;
 };
@@ -26,7 +26,7 @@ export async function getCatalog(): Promise<CatalogProduct[]> {
     pool.query<ProductRow>(`
       SELECT p.id::text AS product_id, c.id::text AS category_id,
         c.slug AS category_slug, p.slug AS product_slug, p.name,
-        p.description, c.game, p.game_variant, t.id::text AS tier_id,
+        p.description, p.image_url, c.game, p.game_variant, t.id::text AS tier_id,
         t.label, t.amount_idr, t.season_phase, p.sort_order AS product_sort,
         t.sort_order AS tier_sort
       FROM products p
@@ -57,6 +57,7 @@ export async function getCatalog(): Promise<CatalogProduct[]> {
         name: row.name,
         game,
         description: row.description ?? "",
+        imageUrl: row.image_url,
         ...(row.game_variant ? { region: row.game_variant } : {}),
         tiers: []
       };
