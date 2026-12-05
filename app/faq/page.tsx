@@ -7,7 +7,7 @@ import type {Metadata} from "next";export const metadata:Metadata={title:"FAQ"};
  ["Berapa lama pesanan dikerjakan?","Waktunya bergantung pada jenis layanan dan antrean yang sedang berjalan. Admin akan memberi perkiraan setelah memeriksa permintaanmu."],
  ["Apakah saya bisa memilih server atau region?","Untuk layanan Echocalypse, pilih paket sesuai server atau region yang tercantum pada halaman layanan. Jika ragu, tanyakan dulu kepada admin."],
  ["Informasi apa yang perlu saya siapkan?","Siapkan nama game, layanan yang dipilih, serta informasi akun yang memang diperlukan untuk layanan tersebut. Jangan kirim kata sandi email atau data pembayaran pribadi."],
- ["Bagaimana cara mengecek status pesanan?","Simpan kode pesanan yang muncul pada pesan WhatsApp. Hubungi admin dengan kode tersebut untuk menanyakan perkembangan pesanan."],
+ ["Bagaimana cara mengecek status pesanan?","Simpan kode pesanan yang muncul pada pesan WhatsApp. Buka halaman Pesanan untuk melihat aktivitas terbaru; untuk detail pesananmu, hubungi admin dengan kode tersebut."],
  ["Bisakah pesanan dibatalkan?","Hubungi admin secepatnya. Pembatalan bergantung pada status pengerjaan dan apakah layanan sudah mulai dikerjakan."],
  ["Apakah layanan memiliki garansi?","Ketentuan garansi berbeda menurut jenis layanan. Minta penjelasan admin sebelum menyetujui pesanan."],
  ["Bagaimana jika saya salah memilih paket?","Jangan lanjutkan konfirmasi dulu. Kembali ke halaman layanan atau hubungi admin agar pilihan paket bisa diperiksa."],
