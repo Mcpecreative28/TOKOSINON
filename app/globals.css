@@ -1341,3 +1341,109 @@ body{transition:background-color .28s ease,color .28s ease}
   .page-transition .admin-stat-grid>div,
   .page-transition .order-panel{animation:none}
 }
+
+
+/* Mobile layout corrections */
+@media(max-width:760px){
+  .site-header{height:68px;min-width:0;gap:5px;padding-inline:12px}
+  .brand{min-width:0;gap:6px}
+  .brand-symbol{width:34px;height:34px}
+  .brand-wordmark{font-size:15px;letter-spacing:.045em;white-space:nowrap}
+  .brand-wordmark small{gap:4px;margin-top:5px;font-size:6px;letter-spacing:.055em}
+  .header-actions{min-width:0;gap:5px}
+  .theme-switch{width:88px;height:34px;flex:0 0 88px;padding:2px;gap:1px}
+  .theme-switch::before{top:2px;left:2px;width:26px;height:28px}
+  .theme-switch[data-active="dark"]::before{transform:translateX(28px)}
+  .theme-switch[data-active="system"]::before{transform:translateX(56px)}
+  .theme-choice{width:26px;height:28px;flex-basis:26px}
+  .mailbox-trigger,.mailbox-control>.icon-button{width:34px;height:34px;flex:0 0 34px}
+  .mobile-menu{width:34px;height:34px;flex:0 0 34px}
+  .nav-links{top:67px}
+  .home-redesign .hero{min-height:0;grid-template-columns:minmax(0,1fr);gap:28px;padding:64px 6vw 54px}
+  .home-redesign .hero-copy{min-width:0}
+  .home-redesign .hero h1{max-width:100%;font-size:clamp(52px,13.8vw,78px);line-height:.9;overflow-wrap:normal}
+  .home-redesign .hero-lede{font-size:13px;line-height:1.8}
+  .home-redesign .hero-ctas{flex-wrap:wrap;gap:16px}
+  .home-redesign .hero-game-picker{position:relative;z-index:2;width:100%;min-width:0;display:grid;gap:0;padding:17px;border:1px solid var(--line-strong);border-radius:14px;background:color-mix(in srgb,var(--panel) 88%,transparent)}
+  .home-redesign .hero-picker-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .home-redesign .hero-game-link{display:grid;grid-template-columns:42px minmax(0,1fr) 20px;align-items:center;gap:12px;min-width:0;padding:16px 0;border-bottom:1px solid var(--line)}
+  .home-redesign .hero-game-link>span:nth-child(2){display:grid;min-width:0;gap:4px}
+  .home-redesign .hero-game-link b{font-size:17px;overflow-wrap:anywhere}
+  .home-redesign .hero-game-link small,.home-redesign .hero-game-link em{font-size:9px}
+  .home-redesign .hero-picker-foot{display:flex;align-items:center;gap:9px;padding-top:13px;font-size:10px}
+  .home-redesign .hero-bottom{display:none}
+  .service-page .subpage-head{padding-bottom:28px}
+  .service-page .subpage-head h1{font-size:clamp(56px,14vw,82px);line-height:.88;overflow-wrap:anywhere}
+  .service-page .subpage-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+  .service-page .subpage-layout>div:first-child{min-width:0}
+  .service-page .service-entry{min-width:0;padding:22px 0}
+  .service-page .service-entry h2{font-size:clamp(24px,7vw,34px);overflow-wrap:anywhere}
+  .service-page .tier-line{align-items:flex-start;gap:12px;font-size:10px}
+  .service-page .tier-line>span{min-width:0;overflow-wrap:anywhere}
+  .service-page .tier-line>b{text-align:right;white-space:nowrap}
+  .service-page .order-panel{width:100%;min-width:0}
+  .testimonial-redesign,.public-orders-page,.admin-dashboard{width:100%;min-width:0}
+  .review-dashboard{grid-template-columns:minmax(0,1fr);gap:18px}
+  .review-disclaimer{grid-column:auto}
+  .testimonial-form-section,.testimonial-form-embedded,.testimonial-form-grid{min-width:0;width:100%}
+  .testimonial-form-grid input[type=file]{display:block;width:100%;max-width:100%;min-width:0;overflow:hidden;padding:9px;font:10px var(--body)}
+  .testimonial-form-grid input[type=file]::file-selector-button{max-width:45%;margin-right:8px;padding:8px 9px;border:1px solid var(--line-strong);border-radius:5px;background:var(--panel-raised);color:var(--paper);font:10px var(--body)}
+  .testimonial-form-grid input,.testimonial-form-grid textarea,.testimonial-form-grid select{min-width:0;max-width:100%}
+  .public-order-feed{width:100%;min-width:0;padding:17px}
+  .public-feed-top{gap:12px}
+  .public-feed-top h2{font-size:25px}
+  .public-order-meta{flex-direction:row;flex-wrap:wrap}
+  .admin-order-card,.admin-product-card{min-width:0;max-width:100%}
+}
+@media(max-width:380px){
+  .site-header{padding-inline:8px;gap:4px}
+  .brand-wordmark{font-size:14px}
+  .brand-symbol{width:31px;height:31px}
+  .theme-switch{width:82px;flex-basis:82px}
+  .theme-switch[data-active="dark"]::before{transform:translateX(26px)}
+  .theme-switch[data-active="system"]::before{transform:translateX(52px)}
+  .theme-choice{width:24px;flex-basis:24px}
+  .mailbox-trigger,.mailbox-control>.icon-button{width:32px;height:32px;flex-basis:32px}
+  .mobile-menu{width:32px;height:32px;flex-basis:32px}
+}
+.admin-catalog-create{width:min(100%,1050px);margin:0 auto 22px;padding:22px;border:1px solid var(--line);background:var(--panel)}
+.admin-catalog-create h2{margin:6px 0 0;color:var(--paper);font:700 25px var(--display)}
+.admin-catalog-create form,.admin-product-edit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:18px}
+.admin-catalog-create label,.admin-product-edit label,.admin-add-tier label{display:grid;min-width:0;gap:7px;color:var(--muted);font:10px var(--mono)}
+.admin-catalog-create input,.admin-catalog-create select,.admin-catalog-create textarea,.admin-product-edit input,.admin-product-edit select,.admin-product-edit textarea,.admin-add-tier input,.admin-add-tier select{width:100%;min-width:0;padding:11px;border:1px solid var(--line-strong);border-radius:6px;background:var(--select-bg);color:var(--paper);font:12px var(--body)}
+.admin-catalog-create input[type=file],.admin-product-edit input[type=file]{padding:8px;font-size:10px}
+.admin-catalog-wide{grid-column:1/-1}
+.admin-catalog-create button,.admin-product-edit button,.admin-tier-row button,.admin-add-tier button,.admin-product-visibility button{min-height:40px;padding:9px 13px;border:1px solid var(--red);border-radius:5px;background:var(--red);color:#fff;font:10px var(--mono);cursor:pointer}
+.admin-product-list{display:grid;gap:18px;width:min(100%,1050px);margin-inline:auto}
+.admin-product-card{min-width:0;padding:22px;border:1px solid var(--line);background:var(--panel)}
+.admin-product-heading{display:grid;gap:5px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.admin-product-heading>span,.admin-product-heading>small{color:var(--muted);font:9px var(--mono)}
+.admin-product-heading h2{margin:0;color:var(--paper);font:700 27px var(--display)}
+.admin-product-edit{padding-bottom:18px;border-bottom:1px solid var(--line)}
+.admin-product-edit>a{align-self:center;color:var(--red);font-size:11px}
+.admin-tier-list{display:grid;gap:0}
+.admin-tier-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.admin-tier-row>form:first-child{display:grid;grid-template-columns:minmax(0,1fr) 115px auto;gap:9px;align-items:center;min-width:0}
+.admin-tier-row span{color:var(--paper);font-size:12px;overflow-wrap:anywhere}
+.admin-tier-row input{width:100%;min-width:0;padding:9px;border:1px solid var(--line-strong);background:var(--select-bg);color:var(--paper)}
+.admin-tier-row small{color:var(--muted);font:9px var(--mono)}
+.admin-tier-row button{min-height:34px;padding:7px 9px;font-size:9px}
+.admin-tier-row .admin-visibility-button,.admin-product-visibility button{border-color:var(--line-strong);background:transparent;color:var(--paper)}
+.admin-add-tier{display:grid;grid-template-columns:1.2fr 1fr .8fr auto;gap:10px;align-items:end;padding-top:18px}
+.admin-add-tier button{min-height:40px}
+.admin-product-visibility{display:flex;justify-content:flex-end;margin-top:13px}
+@media(max-width:760px){
+ .admin-catalog-create{padding:16px}
+ .admin-catalog-create form,.admin-product-edit{grid-template-columns:minmax(0,1fr)}
+ .admin-catalog-wide{grid-column:auto}
+ .admin-tier-row{grid-template-columns:minmax(0,1fr);gap:8px}
+ .admin-tier-row>form:first-child{grid-template-columns:minmax(0,1fr) 100px}
+ .admin-tier-row>form:first-child small{grid-column:1}
+ .admin-tier-row>form:first-child button{grid-column:2;grid-row:2}
+ .admin-tier-row>form:last-child{justify-self:start}
+ .admin-add-tier{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .admin-add-tier button{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){
+ .home-redesign .hero-game-link,.admin-product-card{transition:none}
+}
