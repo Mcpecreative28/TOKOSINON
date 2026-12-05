@@ -1298,3 +1298,46 @@ body{transition:background-color .28s ease,color .28s ease}
 .admin-order-card::-webkit-scrollbar,.admin-review-content::-webkit-scrollbar{width:6px}
 .admin-order-card::-webkit-scrollbar-thumb,.admin-review-content::-webkit-scrollbar-thumb{background:var(--red);border-radius:6px}
 @media(max-width:760px){.public-order-item{height:auto;min-height:0}.public-order-main{max-height:none}.admin-order-card{height:auto;min-height:0}}
+
+
+/* Purposeful page-entry motion */
+.page-transition .subpage-head,
+.page-transition .hero-copy,
+.page-transition .hero-game-picker,
+.page-transition .section-heading,
+.page-transition .game-panel,
+.page-transition .service-entry,
+.page-transition .faq-list details,
+.page-transition .contact-card,
+.page-transition .review-item,
+.page-transition .admin-stat-grid>div,
+.page-transition .order-panel{
+  animation:content-enter .42s cubic-bezier(.22,1,.36,1) both;
+}
+.page-transition .hero-game-picker,
+.page-transition .game-panel:nth-child(2),
+.page-transition .faq-list details:nth-child(2n),
+.page-transition .contact-card:nth-child(2n),
+.page-transition .review-item:nth-child(2n),
+.page-transition .admin-stat-grid>div:nth-child(2n){animation-delay:55ms}
+.page-transition .faq-list details:nth-child(3n),
+.page-transition .contact-card:nth-child(3n),
+.page-transition .review-item:nth-child(3n),
+.page-transition .admin-stat-grid>div:nth-child(3n){animation-delay:100ms}
+@keyframes content-enter{
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .page-transition .subpage-head,
+  .page-transition .hero-copy,
+  .page-transition .hero-game-picker,
+  .page-transition .section-heading,
+  .page-transition .game-panel,
+  .page-transition .service-entry,
+  .page-transition .faq-list details,
+  .page-transition .contact-card,
+  .page-transition .review-item,
+  .page-transition .admin-stat-grid>div,
+  .page-transition .order-panel{animation:none}
+}
