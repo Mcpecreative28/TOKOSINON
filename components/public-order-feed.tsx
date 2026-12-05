@@ -14,7 +14,8 @@ function progress(status:string) {
 
 export function PublicOrderFeed() {
   const [orders,setOrders]=useState<PublicOrder[]>([]);
-  const [loading,setLoading]=useState(true);\n  const [refreshing,setRefreshing]=useState(false);
+  const [loading,setLoading]=useState(true);
+  const [refreshing,setRefreshing]=useState(false);
   const [error,setError]=useState("");
   const [updatedAt,setUpdatedAt]=useState("");
   async function refresh() {
