@@ -1,47 +1,174 @@
-# TOKOSINON — Design direction
+---
+version: "alpha"
+name: TOKOSINON
+description: "Design system TOKOSINON untuk storefront layanan game Indonesia."
+colors:
+  primary: "#238DB8"
+  primary-deep: "#145D80"
+  accent: "#C6FF4A"
+  dark:
+    page: "#101114"
+    surface: "#1B1E23"
+    surface-raised: "#22262C"
+    text: "#F3EEE4"
+    text-muted: "#A09B91"
+    text-faint: "#73716C"
+    border: "#34363A"
+  light:
+    page: "#EEE8DA"
+    surface: "#F7F2E8"
+    surface-raised: "#FFFAF0"
+    text: "#20201D"
+    text-muted: "#625F57"
+    text-faint: "#827D72"
+    border: "#D0CABB"
+typography:
+  display:
+    fontFamily: "Barlow Condensed"
+    fontSize: 3.5rem
+    fontWeight: 800
+    lineHeight: 0.9
+    letterSpacing: "-0.035em"
+  body:
+    fontFamily: "DM Sans"
+    fontSize: 1rem
+    fontWeight: 400
+    lineHeight: 1.7
+  utility:
+    fontFamily: "DM Mono"
+    fontSize: 0.75rem
+    fontWeight: 400
+    lineHeight: 1.5
+  editorial:
+    fontFamily: "Playfair Display"
+    fontSize: 2rem
+    fontWeight: 600
+    lineHeight: 1.15
+rounded:
+  none: 0px
+  sm: 6px
+  md: 12px
+  lg: 18px
+  xl: 24px
+spacing:
+  1: 4px
+  2: 8px
+  3: 12px
+  4: 16px
+  6: 24px
+  8: 32px
+  10: 40px
+  12: 48px
+  16: 64px
+motion:
+  quick:
+    duration: 160ms
+    timingFunction: ease-out
+  standard:
+    duration: 240ms
+    timingFunction: cubic-bezier(0.2, 0.8, 0.2, 1)
+  theme:
+    duration: 450ms
+    timingFunction: ease-in-out
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "#FFFFFF"
+    rounded: "{rounded.md}"
+    padding: 12px
+    height: 44px
+  button-secondary:
+    backgroundColor: "{colors.dark.surface}"
+    textColor: "{colors.dark.text}"
+    rounded: "{rounded.md}"
+    padding: 12px
+    height: 44px
+  input:
+    backgroundColor: "{colors.dark.surface}"
+    textColor: "{colors.dark.text}"
+    rounded: "{rounded.sm}"
+    padding: 12px
+  select:
+    backgroundColor: "{colors.dark.surface}"
+    textColor: "{colors.dark.text}"
+    rounded: "{rounded.sm}"
+    padding: 12px
+  card:
+    backgroundColor: "{colors.dark.surface}"
+    textColor: "{colors.dark.text}"
+    rounded: "{rounded.md}"
+    padding: 24px
+  navigation:
+    backgroundColor: "{colors.dark.page}"
+    textColor: "{colors.dark.text}"
+    rounded: "{rounded.md}"
+---
+## Overview
 
-This file is the product-specific visual direction. It takes precedence over generic style defaults. Read together with `.agents/skills/tokosinon-design/SKILL.md`.
+TOKOSINON adalah storefront layanan game untuk pelanggan Indonesia. Pengunjung perlu memahami layanan, membandingkan harga, membuat pesanan, membaca ulasan asli, dan menghubungi admin.
 
-## Product
+Karakter visualnya tenang, tegas, editorial, dan dekat dengan dunia game tanpa berubah menjadi dashboard esports generik. Identitas utama memakai warna biru laut, logo TOKOSINON yang sudah ada, dan tipografi dengan peran yang jelas.
 
-TOKOSINON is a storefront for game services, including Blood Strike and Echocalypse. The interface should help customers understand a service, compare options, place an order, read genuine customer experiences, and contact support.
+Nilai token di bagian YAML adalah acuan mesin. Aturan dan alasan pada bagian Markdown menjelaskan cara menerapkannya. Jika ada perbedaan, periksa implementasi aktif sebelum mengubah token; jangan mengarang nilai merek baru.
 
-## Brand character
+## Colors
 
-- Calm, confident, direct, dependable.
-- Game-aware without looking like a generic esports overlay or cyberpunk dashboard.
-- Editorial and tactile rather than glossy for its own sake.
-- Friendly Indonesian language, with clear information before decoration.
+- **Primary:** biru laut untuk aksi utama, tautan aktif, dan fokus.
+- **Primary deep:** variasi biru yang lebih gelap untuk keadaan hover atau penekanan.
+- **Accent:** hijau hanya untuk status atau informasi yang memang memerlukan penanda khusus; bukan warna dekorasi umum.
+- **Dark:** tema utama dengan latar gelap netral, permukaan bertingkat, teks hangat, dan batas yang tenang.
+- **Light:** tema terang memakai dasar krem, permukaan hangat, dan teks gelap.
+- Gunakan pasangan warna sesuai tema aktif. Jangan mencampur token permukaan dark dan light dalam satu komponen.
+- Border harus membantu membedakan permukaan, bukan membentuk kotak di setiap elemen.
 
-## Visual identity
+## Typography
 
-- Keep the existing TOKOSINON logo and ocean-blue brand direction.
-- Use the actual design tokens and assets in the repository as the source of truth; do not invent replacement brand colors.
-- Keep typography purposeful and restrained. Use the current display and body roles consistently; reserve mono styling for genuinely technical metadata.
-- Build hierarchy with scale, spacing, contrast, and composition rather than all-caps labels, gradient text, or glow.
-- Surfaces should feel grounded. Glass blur is an occasional accent, never a treatment applied to every card, navigation item, modal, and control.
-- Use varied but related compositions across routes. A contact page, order flow, FAQ, and testimonial page have different jobs and should not share a single template.
+- **Barlow Condensed:** judul display dan heading besar.
+- **DM Sans:** isi, label formulir, navigasi yang membutuhkan keterbacaan.
+- **DM Mono:** metadata teknis, indeks, kode, dan angka ringkas. Jangan gunakan untuk paragraf panjang.
+- **Playfair Display:** aksen editorial yang jarang; bukan font isi atau pengganti heading utama.
+- Jangan memaksa uppercase pada semua teks. Gunakan kapitalisasi normal untuk instruksi dan kalimat pelanggan.
+- Pastikan judul membungkus secara alami pada lebar 320px.
 
-## Experience principles
+## Layout
 
-- The order path is the most important customer journey. Keep service, price, required details, payment, and next steps understandable.
-- Contact information must be easy to find and readable on mobile.
-- Testimonials must be genuine, moderated, and clearly distinguished from empty states. Never fabricate reviews, ratings, or customer identities.
-- FAQ answers should be direct and practical.
-- Custom selects, dialogs, alerts, and notifications must remain accessible and behave predictably with keyboard and touch.
-- Motion is quiet and purposeful. Respect reduced-motion settings.
-- Sound is optional and user-controlled; never autoplay.
+- Gunakan ritme spacing dari token, dengan container dan tepi konten yang konsisten.
+- Mobile adalah layout utama yang dirancang, bukan desktop yang diperkecil.
+- Target pemeriksaan responsif: 320, 390, 768, 1024, dan 1440 CSS px.
+- Setiap halaman memiliki komposisi sesuai tugasnya. Halaman layanan, pesanan, testimoni, FAQ, kontak, dan admin tidak harus memakai pola section yang sama.
+- Prioritaskan informasi layanan, harga, detail pesanan, dan langkah berikutnya dibanding ornamen.
+- Hindari horizontal scrolling, heading terpotong, dan kontrol yang saling bertumpuk.
 
-## Avoid
+## Elevation & Depth
 
-- Generic AI marketing copy and unsupported claims.
-- Repeated eyebrow labels, random English terminology, and decorative microcopy.
-- Three identical icon cards as a default section pattern.
-- Excessive glassmorphism, blur, glow, gradients, pills, or soft shadows.
-- Floating orbs, grid overlays, and animation that exists only to make the page look busy.
-- Fake metrics, fake reviews, fake urgency, or invented guarantees.
-- Clipped headings, horizontal scrolling, browser-default controls where custom design is required, and inaccessible custom replacements.
+- Utamakan perbedaan warna permukaan, garis batas, dan jarak.
+- Shadow dipakai hanya untuk menunjukkan lapisan yang benar-benar mengambang.
+- Glass blur bukan gaya default. Pakai hanya pada elemen yang memang perlu memisahkan konten dari latar di belakangnya.
+- Hindari glow dan gradient dekoratif yang tidak membantu pemahaman.
 
-## Responsive targets
+## Shapes
 
-Review at 320, 390, 768, 1024, and 1440 CSS pixels. Mobile is a first-class layout, not a compressed desktop page. Headlines must wrap naturally and remain fully visible.
+- Gunakan radius kecil hingga sedang untuk kontrol dan kartu.
+- Tombol utama harus mudah dikenali dan memiliki ukuran sentuh yang memadai.
+- Select, input, dialog, dan menu memakai permukaan solid yang kontras; jangan meniru kontrol browser bawaan jika desain custom diperlukan.
+- Jangan membuat semua komponen menjadi kapsul. Bentuk mengikuti fungsi dan hierarki.
+
+## Components
+
+- **Primary button:** aksi utama halaman, biru laut, teks kontras, tinggi minimum 44px.
+- **Secondary button:** aksi pendamping dengan permukaan netral dan border yang terlihat.
+- **Select dan input:** latar solid, label jelas, fokus terlihat, pilihan terbaca, dan navigasi keyboard berfungsi.
+- **Navigation:** ringkas; tampilkan tautan yang relevan dengan konteks dan role pengguna.
+- **Cards:** gunakan hanya untuk mengelompokkan informasi yang memang satu kesatuan.
+- **Admin controls:** jangan tampilkan tautan atau data khusus admin kepada pengunjung biasa.
+- Semua komponen harus tetap terbaca pada tema gelap dan terang.
+
+## Do's and Don'ts
+
+- Pertahankan logo, identitas biru laut, aset yang sudah ada, dan fakta layanan.
+- Gunakan bahasa Indonesia yang wajar: layanan, harga, pesanan, pembayaran, bantuan, dan ulasan.
+- Jangan membuat klaim, harga, stok, statistik, rating, atau testimoni yang tidak bersumber dari data nyata.
+- Hindari pola AI generik, jargon yang tidak perlu, label dekoratif berulang, dan tiga kartu identik sebagai jawaban otomatis.
+- Hindari neon, blur berlebihan, glow, gradient teks, floating orb, dan animasi tanpa tujuan.
+- Hormati keyboard, touch, focus-visible, kontras WCAG AA, dan prefers-reduced-motion.
+- Jangan menghapus perilaku, route, validasi, atau izin yang sudah berjalan demi perubahan visual.
