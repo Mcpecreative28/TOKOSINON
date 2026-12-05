@@ -26,7 +26,7 @@ function applyTheme(theme: ThemeChoice) {
   document.documentElement.dataset.theme = theme === "light" ? "day" : theme === "dark" ? "night" : "system";
 }
 
-export function SiteHeader({whatsappNumber="6288291390369"}:{whatsappNumber?:string}) {
+export function SiteHeader({whatsappNumber="6288291390369",userRole=null}:{whatsappNumber?:string;userRole?:"admin"|"editor"|null}) {
   const [open,setOpen] = useState(false);
   const [theme,setTheme] = useState<ThemeChoice>("system");
   const [clock,setClock] = useState("--:--");
@@ -56,6 +56,7 @@ export function SiteHeader({whatsappNumber="6288291390369"}:{whatsappNumber?:str
     <div className="clock"><i/> WIB <time>{clock}</time></div>
     <nav id="primary-navigation" className={open ? "nav-links is-open" : "nav-links"} aria-label="Navigasi utama">
       {links.map(([label,url],index)=><Link key={url} href={url} onClick={()=>setOpen(false)}><span className="nav-index">0{index+1}</span>{label}</Link>)}
+      {userRole && <Link href="/admin" onClick={()=>setOpen(false)}><span className="nav-index">AD</span>Dashboard</Link>}
     </nav>
     <div className="header-actions">
       <div className="theme-switch" role="group" aria-label="Tema tampilan" data-active={theme}>
