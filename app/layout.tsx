@@ -10,7 +10,7 @@ export const dynamic="force-dynamic";
 export const runtime="nodejs";
 export const metadata:Metadata={
   title:{default:"TOKOSINON — Jasa Game Online",template:"%s | TOKOSINON"},
-  description:"Jasa game Blood Strike dan Echocalypse. Pilih layanan, lihat harga, dan pesan langsung melalui WhatsApp.",
+  description:"Lihat layanan Blood Strike dan Echocalypse, bandingkan harga paket, lalu pesan lewat WhatsApp.",
   robots:{index:true,follow:true}
 };
 
