@@ -14,7 +14,7 @@ function progress(status:string) {
 
 export function PublicOrderFeed() {
   const [orders,setOrders]=useState<PublicOrder[]>([]);
-  const [loading,setLoading]=useState(true);
+  const [loading,setLoading]=useState(true);\n  const [refreshing,setRefreshing]=useState(false);
   const [error,setError]=useState("");
   const [updatedAt,setUpdatedAt]=useState("");
   async function refresh() {
@@ -37,7 +37,7 @@ export function PublicOrderFeed() {
     return ()=>window.clearInterval(timer);
   },[]);
   return <section className="public-order-feed" aria-label="Aktivitas pesanan terbaru">
-    <div className="public-feed-top"><div><span className="feed-live"><i/> PEMBARUAN OTOMATIS</span><h2>Pesanan terbaru</h2><p>Aktivitas pesanan yang masuk dalam 30 hari terakhir.</p></div><button type="button" onClick={()=>void refresh()} aria-label="Perbarui daftar pesanan"><RefreshCw size={17}/></button></div>
+    <div className="public-feed-top"><div><span className="feed-live"><i/> PEMBARUAN OTOMATIS</span><h2>Pesanan terbaru</h2><p>Aktivitas pesanan yang masuk dalam 30 hari terakhir.</p></div><button className="public-feed-refresh" type="button" onClick={()=>void refresh()} disabled={refreshing} aria-label={refreshing?"Memperbarui pesanan":"Perbarui daftar pesanan"} title="Perbarui pesanan"><RefreshCw size={18} className={refreshing?"is-refreshing":""}/></button></div>
     {error?<p className="public-feed-error" role="status">{error}</p>:null}
     {loading?<div className="public-feed-empty">Memuat aktivitas pesanan…</div>:orders.length===0?<div className="public-feed-empty">Belum ada pesanan yang bisa ditampilkan.</div>:<div className="public-feed-list">{orders.map((order,index)=>{
       const stage=progress(order.status);
