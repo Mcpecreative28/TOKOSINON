@@ -60,16 +60,6 @@ spacing:
   10: 40px
   12: 48px
   16: 64px
-motion:
-  quick:
-    duration: 160ms
-    timingFunction: ease-out
-  standard:
-    duration: 240ms
-    timingFunction: cubic-bezier(0.2, 0.8, 0.2, 1)
-  theme:
-    duration: 450ms
-    timingFunction: ease-in-out
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
