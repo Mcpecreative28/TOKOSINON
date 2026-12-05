@@ -30,9 +30,8 @@ export function SiteHeader({whatsappNumber="6288291390369"}:{whatsappNumber?:str
   <Link href="/" className="brand" aria-label="TOKOSINON — Beranda"><BrandMark/><span className="brand-wordmark">TOKOSINON<small>JASA GAME <i/> INDONESIA</small></span></Link>
   <button className="nav-scrim" type="button" aria-label="Tutup menu" tabIndex={open?0:-1} onClick={()=>setOpen(false)}/>
   <nav id="primary-navigation" className={open?"nav-links is-open":"nav-links"} aria-label="Navigasi utama">
-   <div className="nav-panel-heading"><span>MENU</span><strong>Jelajahi TOKOSINON</strong></div>
    <div className="nav-link-list">{links.map(([label,url],index)=>{const active=pathname===url;return <Link key={url} href={url} aria-current={active?"page":undefined} className={active?"is-active":undefined}><span className="nav-index">{String(index+1).padStart(2,"0")}</span><span>{label}</span><ArrowUpRight className="nav-link-arrow" size={17}/></Link>;})}</div>
-   <div className="nav-panel-bottom"><div className="nav-theme-label">TAMPILAN</div><ThemeSwitch theme={theme} onChoose={chooseTheme}/><a className="nav-mobile-order" href={wa} target="_blank" rel="noreferrer">Chat admin <ArrowUpRight size={17}/></a></div>
+   <a className="nav-mobile-order" href={wa} target="_blank" rel="noreferrer">Butuh bantuan? <span>Chat admin</span><ArrowUpRight size={17}/></a>
   </nav>
   <div className="header-actions">
    <div className="desktop-theme"><ThemeSwitch theme={theme} onChoose={chooseTheme}/></div>
