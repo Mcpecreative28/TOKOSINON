@@ -14,7 +14,7 @@ export default async function Contact(){
     {name:"TikTok",detail:"Konten singkat seputar layanan",value:"Kunjungi TikTok",href:settings.tiktokUrl,icon:Music2},
     {name:"YouTube",detail:"Video dan informasi lainnya",value:"Kunjungi YouTube",href:settings.youtubeUrl,icon:Youtube}
   ].filter(item=>item.href);
-  return <main className="subpage subpage-contact">
+  return <main className="subpage subpage-contact contact-redesign">
     <div className="subpage-ambient" aria-hidden="true"><span/><span/><i/></div>
     <div className="subpage-head contact-hero">
       <p className="eyebrow"><i/> PUSAT BANTUAN / TOKOSINON</p>
