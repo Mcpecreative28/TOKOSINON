@@ -20,7 +20,7 @@ export const {handlers,auth,signIn,signOut}=NextAuth({
   secret:process.env.AUTH_SECRET,
   trustHost:true,
   session:{strategy:"database"},
-  pages:{signIn:"/admin/login"},
+  pages:{signIn:"/ruang-senja-7k4m/login"},
   callbacks:{
     async signIn({user}) {
       const email=user.email?.trim().toLowerCase();
