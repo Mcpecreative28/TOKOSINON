@@ -8,18 +8,18 @@ export const dynamic="force-dynamic";
 export default async function Contact(){
   const settings=await getSiteSettings();
   const contacts=[
-    {name:"WhatsApp",detail:"Untuk tanya layanan dan pesanan",value:"+"+settings.whatsappNumber,href:"https://wa.me/"+settings.whatsappNumber.replace(/\D/g,""),icon:MessageCircle,primary:true},
-    {name:"Email",detail:"Untuk pertanyaan yang lebih lengkap",value:settings.contactEmail,href:"mailto:"+settings.contactEmail,icon:Mail},
-    {name:"Instagram",detail:"Kabar dan aktivitas TOKOSINON",value:"Kunjungi Instagram",href:settings.instagramUrl,icon:Instagram},
-    {name:"TikTok",detail:"Konten singkat seputar layanan",value:"Kunjungi TikTok",href:settings.tiktokUrl,icon:Music2},
-    {name:"YouTube",detail:"Video dan informasi lainnya",value:"Kunjungi YouTube",href:settings.youtubeUrl,icon:Youtube}
+    {name:"WhatsApp",detail:"Pertanyaan dan pesanan",value:"+"+settings.whatsappNumber,href:"https://wa.me/"+settings.whatsappNumber.replace(/\D/g,""),icon:MessageCircle,primary:true},
+    {name:"Email",detail:"Pertanyaan melalui email",value:settings.contactEmail,href:"mailto:"+settings.contactEmail,icon:Mail},
+    {name:"Instagram",detail:"Info terbaru TOKOSINON",value:"Kunjungi Instagram",href:settings.instagramUrl,icon:Instagram},
+    {name:"TikTok",detail:"Video singkat TOKOSINON",value:"Kunjungi TikTok",href:settings.tiktokUrl,icon:Music2},
+    {name:"YouTube",detail:"Video dan kabar lainnya",value:"Kunjungi YouTube",href:settings.youtubeUrl,icon:Youtube}
   ].filter(item=>item.href);
   return <main className="subpage subpage-contact contact-redesign">
     <div className="subpage-ambient" aria-hidden="true"><span/><span/><i/></div>
     <div className="subpage-head contact-hero">
       <p className="eyebrow"><i/> PUSAT BANTUAN / TOKOSINON</p>
       <h1>ADA YANG MAU<br/><em>DITANYAKAN?</em></h1>
-      <p>Tanya soal layanan, harga, atau pesanan yang sedang berjalan. Kami siap membantu.</p>
+      <p>Ada pertanyaan tentang layanan atau pesanan? Hubungi admin lewat salah satu kontak berikut.</p>
       <div className="contact-hero-orbit" aria-hidden="true"><span>ONLINE</span><i/></div>
     </div>
     <section className="contact-section">
@@ -33,7 +33,7 @@ export default async function Contact(){
           <span className="contact-card-action">{item.value}<ArrowUpRight size={17}/></span>
         </a>;
       })}</div>
-      <p className="contact-footnote"><span/> Pesan yang masuk akan dibalas sesuai antrean admin.</p>
+      <p className="contact-footnote"><span/> Admin membalas pesan sesuai antrean.</p>
     </section>
   </main>;
 }
