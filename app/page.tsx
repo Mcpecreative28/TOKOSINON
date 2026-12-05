@@ -26,7 +26,7 @@ export default async function Home(){
     <div className="hero-assurance"><span><CheckCircle2 size={15}/> Harga ditampilkan di awal</span><span><MessageCircle size={15}/> Konfirmasi dengan admin</span></div>
    </div>
    <aside className="hero-game-picker" aria-label="Pilih game">
-    <div className="hero-picker-head"><span>PILIH GAME</span><small>02 LAYANAN</small></div>
+    <div className="hero-picker-head"><span>PILIH GAME</span><small>2 GAME</small></div>
     <Link href="/blood-strike" className="hero-game-link">
      <span className="hero-game-code">BS</span><span><small>FPS / BATTLE ROYALE</small><b>Blood Strike</b><em>{bloodCount} layanan tersedia</em></span><ArrowUpRight size={19}/>
     </Link>
