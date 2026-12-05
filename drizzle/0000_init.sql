@@ -218,3 +218,65 @@ ALTER TABLE testimonials ADD COLUMN IF NOT EXISTS request_hash text;
 CREATE INDEX IF NOT EXISTS testimonials_request_hash_created_idx
   ON testimonials(request_hash,submitted_at DESC)
   WHERE request_hash IS NOT NULL;
+
+ALTER TABLE testimonials
+  ADD COLUMN IF NOT EXISTS is_anonymous boolean NOT NULL DEFAULT false,
+  ADD COLUMN IF NOT EXISTS avatar_url text,
+  ADD COLUMN IF NOT EXISTS display_name text;
+
+CREATE TABLE IF NOT EXISTS testimonial_replies (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  testimonial_id uuid NOT NULL UNIQUE REFERENCES testimonials(id) ON DELETE RESTRICT,
+  admin_user_id text REFERENCES users(id) ON DELETE SET NULL,
+  admin_name text NOT NULL,
+  content text NOT NULL CHECK (char_length(content) BETWEEN 2 AND 1200),
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS testimonial_replies_created_idx ON testimonial_replies(created_at DESC);
+
+CREATE TABLE IF NOT EXISTS notification_preferences (
+  visitor_hash text PRIMARY KEY,
+  enabled boolean NOT NULL DEFAULT false,
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS mailbox_messages (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  visitor_hash text NOT NULL,
+  title text NOT NULL CHECK (char_length(title) BETWEEN 2 AND 100),
+  content text NOT NULL CHECK (char_length(content) BETWEEN 2 AND 2000),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  read_at timestamptz
+);
+CREATE INDEX IF NOT EXISTS mailbox_messages_visitor_created_idx ON mailbox_messages(visitor_hash,created_at DESC);
+CREATE INDEX IF NOT EXISTS mailbox_messages_expiry_idx ON mailbox_messages(created_at);
+CREATE TABLE IF NOT EXISTS broadcast_messages (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  admin_user_id text REFERENCES users(id) ON DELETE SET NULL,
+  title text NOT NULL CHECK (char_length(title) BETWEEN 2 AND 100),
+  content text NOT NULL CHECK (char_length(content) BETWEEN 2 AND 2000),
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE OR REPLACE FUNCTION protect_testimonial_history()
+RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  RAISE EXCEPTION 'Testimonial history is permanent';
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION protect_completed_order_history()
+RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF OLD.status='completed' THEN
+    RAISE EXCEPTION 'Completed order history is permanent';
+  END IF;
+  RETURN OLD;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS testimonials_no_delete ON testimonials;
+CREATE TRIGGER testimonials_no_delete
+  BEFORE DELETE ON testimonials FOR EACH ROW EXECUTE FUNCTION protect_testimonial_history();
+DROP TRIGGER IF EXISTS completed_orders_no_delete ON orders;
+CREATE TRIGGER completed_orders_no_delete
+  BEFORE DELETE ON orders FOR EACH ROW EXECUTE FUNCTION protect_completed_order_history();
