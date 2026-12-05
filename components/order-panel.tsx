@@ -25,8 +25,8 @@ export function OrderPanel({game,items,whatsappNumber="6288291390369"}:{game?:"B
     "Paket: "+tierLabel,
     "Harga dasar: "+rupiah(selected.price),
     ...(selected.discountAmount?["Diskon: -"+rupiah(selected.discountAmount)]:[]),
-    "Estimasi harga final: "+rupiah(finalPrice),
-    "Mohon info proses selanjutnya."
+    "Perkiraan total: "+rupiah(finalPrice),
+    "Boleh dibantu info langkah selanjutnya?"
   ].join("\n"));
 
   async function createOrder() {
@@ -54,7 +54,7 @@ export function OrderPanel({game,items,whatsappNumber="6288291390369"}:{game?:"B
         "Paket: "+result.tier,
         "Harga dasar: "+rupiah(result.baseAmount),
         ...(result.discountAmount?[result.discountLabel+": -"+rupiah(result.discountAmount)]:[]),
-        "Estimasi harga final: "+rupiah(result.finalAmount),
+        "Perkiraan total: "+rupiah(result.finalAmount),
         "Mohon info proses selanjutnya."
       ].join("\n"));
       const url="https://wa.me/"+wa+"?text="+message;
