@@ -1,3 +1,3 @@
 import type {MetadataRoute} from "next";
 const base=(process.env.NEXT_PUBLIC_SITE_URL||"https://tokosinon.vercel.app").replace(/\/$/,"");
-export default function robots():MetadataRoute.Robots{return{rules:[{userAgent:"*",allow:"/",disallow:["/admin/","/api/"]}],sitemap:base+"/sitemap.xml",host:base};}
+export default function robots():MetadataRoute.Robots{return{rules:[{userAgent:"*",allow:"/",disallow:["/admin/","/ruang-senja-7k4m/","/api/"]}],sitemap:base+"/sitemap.xml",host:base};}
