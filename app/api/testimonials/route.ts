@@ -3,7 +3,7 @@ import {z} from "zod";
 import {getDbPool} from "@/lib/db";
 import {findBlockedWord} from "@/lib/content-filter";
 export const runtime="nodejs";
-const schema=z.object({name:z.string().trim().max(40).optional().default(""),avatarUrl:z.union([z.literal(""),z.string().url().max(500).refine(value=>/^https?:\\/\\//i.test(value))]).optional().default(""),isAnonymous:z.boolean().optional().default(false),game:z.enum(["Blood Strike","Echocalypse"]),service:z.string().trim().min(2).max(80),rating:z.number().int().min(1).max(5),content:z.string().trim().min(10).max(1000),website:z.string().max(200).optional().default("")});
+const schema=z.object({name:z.string().trim().max(40).optional().default(""),avatarUrl:z.union([z.literal(""),z.string().url().max(500).refine(value=>value.startsWith("https://")||value.startsWith("http://"))]).optional().default(""),isAnonymous:z.boolean().optional().default(false),game:z.enum(["Blood Strike","Echocalypse"]),service:z.string().trim().min(2).max(80),rating:z.number().int().min(1).max(5),content:z.string().trim().min(10).max(1000),website:z.string().max(200).optional().default("")});
 export async function POST(request:Request){
  const host=request.headers.get("x-forwarded-host")??request.headers.get("host"),origin=request.headers.get("origin");
  if(!host||!origin)return Response.json({error:"Permintaan tidak valid."},{status:403});
