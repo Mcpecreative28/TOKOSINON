@@ -639,7 +639,7 @@ select option{background:var(--panel);color:var(--paper)}
  --panel-raised:#1d3948;
  --paper:#edf4f6;
  --muted:#a4b7c0;
- --faint:#738b96;
+ --faint:#93a6af;
  --line:rgba(218,235,242,.12);
  --line-strong:rgba(218,235,242,.22);
  --red:#146b8d;
@@ -658,7 +658,7 @@ select option{background:var(--panel);color:var(--paper)}
  --panel-raised:#ffffff;
  --paper:#1b2b32;
  --muted:#586c73;
- --faint:#74858a;
+ --faint:#627278;
  --line:rgba(27,43,50,.12);
  --line-strong:rgba(27,43,50,.22);
  --red:#146b8d;
