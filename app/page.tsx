@@ -11,14 +11,14 @@ export const runtime = "nodejs";
 
 export default async function Home() {
   const [catalog,settings,testimonials] = await Promise.all([getCatalog(),getSiteSettings(),getPublicTestimonials()]);
-  return <main>
+  return <main className="home-redesign">
     <section className="hero">
       <div className="hero-grid"/>
       <div className="hero-stamp">TOKOSINON<br/>JASA GAME / ID</div>
       <div className="hero-copy">
         <p className="eyebrow"><i/> JASA GAME ONLINE / INDONESIA</p>
-        <h1>LAYANAN GAME<br/>DENGAN HARGA <em>JELAS.</em></h1>
-        <p className="hero-lede">Pilih game dan paket yang kamu inginkan. Cek harganya, lalu lanjutkan pemesanan lewat WhatsApp.</p>
+        <h1>BANTUAN GAME<br/>HARGA <em>TERBUKA.</em></h1>
+        <p className="hero-lede">Temukan layanan yang kamu butuhkan, lihat rincian harganya, lalu lanjutkan pesanan lewat WhatsApp.</p>
         <div className="hero-ctas">
           <a className="primary-button" href="#layanan">LIHAT LAYANAN <ArrowDownRight size={18}/></a>
           <Link className="text-link" href="/pesanan">CEK PESANAN <ArrowUpRight size={16}/></Link>
