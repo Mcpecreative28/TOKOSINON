@@ -13,7 +13,7 @@ export async function POST(request:Request){
  if(!parsed.success)return Response.json({error:"Periksa kembali nama, layanan, rating, dan isi ulasan."},{status:400});
  if(parsed.data.website)return Response.json({success:true},{status:201});
  if(!parsed.data.isAnonymous&&!parsed.data.name.trim())return Response.json({error:"Isi nama atau pilih kirim sebagai anonim."},{status:400});
- if(!parsed.data.isAnonymous&&findBlockedWord(parsed.data.name+" "+parsed.data.content))return Response.json({error:"Ulasan mengandung kata yang tidak pantas. Ubah kata-katanya sebelum mengirim."},{status:400});
+ if(findBlockedWord(parsed.data.content)||(!parsed.data.isAnonymous&&findBlockedWord(parsed.data.name)) )return Response.json({error:"Ulasan mengandung kata yang tidak pantas. Ubah kata-katanya sebelum mengirim."},{status:400});
  if(findBlockedWord(parsed.data.service))return Response.json({error:"Nama layanan mengandung kata yang tidak pantas."},{status:400});
  const secret=process.env.ANALYTICS_HASH_SECRET,pool=getDbPool();
  if(!secret||!pool)return Response.json({error:"Formulir sedang tidak tersedia. Coba beberapa saat lagi."},{status:503});
