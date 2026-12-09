@@ -12,5 +12,9 @@ import type {Metadata} from "next";export const metadata:Metadata={title:"FAQ"};
  ["Apakah layanan memiliki garansi?","Ketentuan garansi berbeda menurut jenis layanan. Minta penjelasan admin sebelum menyetujui pesanan."],
  ["Bagaimana jika saya salah memilih paket?","Jangan lanjutkan konfirmasi dulu. Kembali ke halaman layanan atau hubungi admin agar pilihan paket bisa diperiksa."],
  ["Bagaimana cara mengirim ulasan?","Buka halaman Testimoni, isi ulasan, lalu kirim. Admin akan memeriksanya sebelum ditampilkan."],
+ ["Game apa saja yang dilayani?","Saat ini Blood Strike dan Echocalypse."],
+ ["Apa arti status pesanan?","Urutannya: menunggu konfirmasi, dikonfirmasi, dikerjakan, lalu selesai. Pesanan juga bisa berstatus dibatalkan."],
+ ["Apakah data saya tampil di halaman Pesanan?","Nama dan detail pribadi pelanggan tidak ditampilkan, dan kode pesanan disamarkan."],
+ ["Mengapa ulasan saya belum muncul?","Setiap ulasan diperiksa admin lebih dulu sebelum ditampilkan."],
  ["Bagaimana cara menghubungi TOKOSINON?","Kamu bisa menghubungi admin melalui WhatsApp atau email yang tercantum pada halaman Kontak."]
 ];export default function FAQ(){return <main className="subpage faq-redesign"><div className="subpage-head"><p className="eyebrow">BANTUAN / FAQ</p><h1>TANYA<br/><em>JAWAB.</em></h1><p>Jawaban singkat seputar pesanan, pembayaran, dan layanan TOKOSINON.</p></div><div className="faq-list">{faqs.map(([q,a],i)=><details key={q}><summary><span>{String(i+1).padStart(2,"0")}</span><b>{q}</b><i aria-hidden="true">+</i></summary><p>{a}</p></details>)}</div><div className="faq-contact"><span>MASIH ADA PERTANYAAN?</span><a href="/kontak">HUBUNGI ADMIN ↗</a></div></main>}

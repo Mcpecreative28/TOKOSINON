@@ -1,0 +1,43 @@
+/* Sistem kontrol: satu tinggi, satu radius */
+:root{--r:12px;--h:44px}
+.theme-switch,.mailbox-trigger,.mobile-menu,.header-order,.public-feed-refresh,.primary-button,.order-submit,.custom-select-trigger{border-radius:var(--r)!important;min-height:var(--h);box-shadow:none}
+.mailbox-trigger,.mobile-menu,.public-feed-refresh{display:grid!important;place-items:center;flex:0 0 var(--h)!important;width:var(--h)!important;height:var(--h)!important;padding:0!important;border:1px solid var(--line-strong);background:var(--panel);color:var(--paper)}
+@media(min-width:1121px){.mobile-menu{display:none!important}}
+.theme-switch{height:var(--h);padding:3px;overflow:hidden}
+.theme-switch::before{display:none}
+.theme-choice{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:9px!important;background:none}
+.theme-choice.is-active{background:var(--red);color:#fff}
+.public-feed-refresh svg{width:20px;height:20px;margin:0}
+.public-feed-refresh .is-refreshing{animation:spin .8s linear infinite}
+.testimonial-open-button,.faq-contact a{display:inline-flex!important;align-items:center;justify-content:center;gap:10px;min-height:var(--h);padding:0 20px;border:0;border-radius:var(--r)!important;background:var(--red);color:#fff;font:600 14px var(--body);letter-spacing:0}
+/* Rating */
+.review-dashboard,.public-order-feed,.faq-contact{border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:none}
+.review-score{text-align:center}
+.review-score .review-stars[aria-label^="0.0"]{color:var(--faint);opacity:.4}
+.review-bar-row{display:grid;grid-template-columns:36px 1fr 24px;gap:10px;align-items:center;min-height:28px}
+.review-bar-row>*:nth-child(2){height:8px;border-radius:8px;overflow:hidden}
+/* Pesanan */
+.public-order-item{animation:rise .4s ease both}
+.public-order-item:nth-child(2){animation-delay:.07s}.public-order-item:nth-child(3){animation-delay:.14s}.public-order-item:nth-child(n+4){animation-delay:.2s}
+.public-order-progress i{height:6px;border-radius:6px}
+.public-order-progress i.is-done:not(:has(+i.is-done)){animation:pulse 1.6s ease-in-out infinite}
+.public-order-status{border-radius:8px;color:var(--paper)}
+.feed-live i{animation:pulse 1.6s ease-in-out infinite}
+/* FAQ */
+.faq-list{display:grid;gap:10px;border:0}
+.faq-list details{border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+.faq-redesign .faq-list details{padding-inline:16px!important}
+.faq-list details[open]{border-color:var(--red)}
+.faq-list summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;padding:10px 0;list-style:none;cursor:pointer}
+.faq-list summary>span{display:none}
+.faq-list summary b{font-size:15px;line-height:1.45}
+.faq-list summary i{flex:0 0 auto;border:0;font-size:22px;font-style:normal;transition:transform .2s}
+.faq-list details[open] summary i{transform:rotate(45deg)}
+.faq-list details p{margin:0;padding:0 0 18px;line-height:1.7;animation:rise .25s ease}
+.faq-contact{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:20px}
+.site-header{background:var(--page);backdrop-filter:none}
+@media(max-width:380px){.theme-choice{width:30px}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.public-order-item,.public-order-progress i,.feed-live i,.faq-list p{animation:none!important}}
