@@ -1,5 +1,7 @@
 import type {Metadata} from "next";
 import {ArrowUpRight, Instagram, Mail, MessageCircle, Music2, Youtube} from "lucide-react";
+import "../home.css";
+import "../sx-pages.css";
 import {getSiteSettings} from "@/lib/settings-data";
 
 export const metadata:Metadata={title:"Kontak"};
@@ -14,26 +16,12 @@ export default async function Contact(){
     {name:"TikTok",detail:"Video singkat TOKOSINON",value:"Kunjungi TikTok",href:settings.tiktokUrl,icon:Music2},
     {name:"YouTube",detail:"Video dan kabar lainnya",value:"Kunjungi YouTube",href:settings.youtubeUrl,icon:Youtube}
   ].filter(item=>item.href);
-  return <main className="subpage subpage-contact contact-redesign">
-    <div className="subpage-ambient" aria-hidden="true"><span/><span/><i/></div>
-    <div className="subpage-head contact-hero">
-      <p className="eyebrow"><i/> PUSAT BANTUAN / TOKOSINON</p>
-      <h1>ADA YANG MAU<br/><em>DITANYAKAN?</em></h1>
-      <p>Ada pertanyaan tentang layanan atau pesanan? Hubungi admin lewat salah satu kontak berikut.</p>
-      <div className="contact-hero-orbit" aria-hidden="true"><span>ONLINE</span><i/></div>
-    </div>
-    <section className="contact-section">
-      <div className="contact-section-heading"><span className="eyebrow">01 / PILIH KANAL</span><h2>KAMI ADA <em>DI SINI.</em></h2></div>
-      <div className="contact-grid">{contacts.map((item,index)=>{
-        const Icon=item.icon;
-        return <a className={item.primary?"contact-card contact-card-primary":"contact-card"} href={item.href} key={item.name} target={item.href.startsWith("http")?"_blank":undefined} rel={item.href.startsWith("http")?"noreferrer":undefined}>
-          <span className="contact-card-top"><span>0{index+1} / {item.name.toUpperCase()}</span><Icon size={21} strokeWidth={1.6}/></span>
-          <span className="contact-card-title">{item.name}</span>
-          <span className="contact-card-detail">{item.detail}</span>
-          <span className="contact-card-action">{item.value}<ArrowUpRight size={17}/></span>
-        </a>;
-      })}</div>
-      <p className="contact-footnote"><span/> Admin membalas pesan sesuai antrean.</p>
+  const [main,...rest]=contacts;
+  return <div className="sx">
+    <section className="sx-pagehead"><p className="sx-label">Pusat bantuan / TOKOSINON</p><h1>Ada yang mau<br/><span>ditanyakan?</span></h1><p className="sx-lede">Ada pertanyaan tentang layanan atau pesanan? Hubungi admin lewat salah satu kontak berikut. Admin membalas sesuai antrean.</p></section>
+    <section className="sx-contact">
+      {main&&<a className="sx-contact-main" href={main.href} target={main.href.startsWith("http")?"_blank":undefined} rel={main.href.startsWith("http")?"noreferrer":undefined}><small>{main.detail}</small><b>{main.name}</b><span>{main.value}<ArrowUpRight size={18}/></span></a>}
+      <div className="sx-contact-list">{rest.map(item=>{const Icon=item.icon;return <a className="sx-contact-row" href={item.href} key={item.name} target={item.href.startsWith("http")?"_blank":undefined} rel={item.href.startsWith("http")?"noreferrer":undefined}><Icon size={22} strokeWidth={1.7}/><span><b>{item.name}</b><small>{item.detail}</small></span><ArrowUpRight size={18}/></a>})}</div>
     </section>
-  </main>;
+  </div>;
 }
