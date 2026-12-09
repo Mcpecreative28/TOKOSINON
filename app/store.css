@@ -1,35 +1,35 @@
-/* Gaya toko game: gelap, warna ramai, kartu besar */
-html:root,html:root[data-theme]{color-scheme:dark;--page:#090d1e;--ink:#090d1e;--ink-soft:#0e1430;--panel:#141b3a;--panel-raised:#1b2450;--paper:#f5f7ff;--muted:#a9b3d6;--faint:#7480ab;--line:rgba(160,175,255,.16);--line-strong:rgba(160,175,255,.3);--red:#ff7a1a;--red-deep:#d85d00;--acid:#b6ff3c;--header:rgba(9,13,30,.92);--select-bg:#141b3a;--display:'Barlow Condensed',Impact,sans-serif;--shadow:0 18px 50px rgba(0,0,0,.45)}
-body{background:radial-gradient(900px 500px at 85% -5%,rgba(124,92,255,.28),transparent 60%),radial-gradient(700px 420px at 0 30%,rgba(255,122,26,.12),transparent 60%),var(--page)}
+/* Tema biru laut: kaca, gelombang, sudut membulat */
+html:root,html:root[data-theme]{color-scheme:dark;--page:#031a2e;--ink:#031a2e;--ink-soft:#052a47;--panel:rgba(12,62,98,.55);--panel-raised:#0f4670;--paper:#eaf8ff;--muted:#9cc4d8;--faint:#6f9db5;--line:rgba(120,210,255,.2);--line-strong:rgba(120,210,255,.4);--red:#2ed3e6;--red-deep:#0e8fa5;--acid:#7df0d0;--header:rgba(3,26,46,.82);--select-bg:#08365a;--shadow:0 20px 50px rgba(0,12,30,.5)}
+body{background:radial-gradient(800px 480px at 80% -8%,rgba(46,211,230,.22),transparent 62%),radial-gradient(700px 500px at -10% 40%,rgba(21,101,192,.35),transparent 60%),linear-gradient(180deg,#031a2e,#02101f 70%);background-attachment:fixed}
 .theme-switch{display:none!important}
-.site-header{border-bottom:1px solid var(--line)}
-.eyebrow{display:inline-flex!important;align-items:center;padding:5px 12px;border-radius:99px;background:rgba(255,122,26,.14);color:var(--red);font:700 11px var(--body);letter-spacing:.12em;text-transform:uppercase}
-main h1,main h2{font-family:var(--display)!important;font-weight:800;text-transform:uppercase!important;letter-spacing:.01em;line-height:.95}
-main h2{font-size:clamp(34px,9.5vw,64px)}
+.site-header{background:var(--header);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-flex!important;padding:6px 14px;border-radius:99px;border:1px solid var(--line-strong);background:rgba(46,211,230,.1);color:var(--red);font:600 11px var(--body);letter-spacing:.1em;text-transform:uppercase}
+main h1,main h2,.subpage-head h1{font-family:var(--body)!important;font-weight:800;text-transform:none!important;letter-spacing:-.025em;line-height:1.02}
+main h2{font-size:clamp(30px,8.5vw,56px)}
+.subpage-head h1{font-size:clamp(36px,11vw,68px)}
 main h1 em,main h2 em{color:var(--red)!important}
-.primary-button,.testimonial-open-button,.faq-contact a,.order-submit,.header-order{background:linear-gradient(180deg,#ff9a3d,#ff7a1a)!important;color:#1b0d00!important;border-radius:12px!important;font-weight:800;box-shadow:0 8px 24px rgba(255,122,26,.35)!important;transition:transform .15s,box-shadow .15s}
-.primary-button:hover,.order-submit:hover,.header-order:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(255,122,26,.5)!important}
-.home-redesign .hero{background:linear-gradient(135deg,rgba(124,92,255,.22),rgba(20,27,58,.4) 60%,rgba(255,122,26,.1));border-bottom:1px solid var(--line)}
-.hero-game-picker,.review-dashboard,.public-order-feed,.faq-contact,.home-review,.order-panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
-.hero-game-link{border-radius:14px;transition:background .2s,transform .2s}
-.hero-game-link:hover{background:var(--panel-raised);transform:translateX(4px)}
-/* Kartu game bergambar */
-.game-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-.game-panel{position:relative;min-height:300px;border-radius:22px;overflow:hidden;border:1px solid var(--line-strong);background-size:cover;background-position:center;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
-.game-panel.blood{background-color:#4b1d8f;background-image:linear-gradient(160deg,#7c3bff,#2b1160 70%)}
-.game-panel.echo{background-color:#0c6b5a;background-image:linear-gradient(160deg,#16c79a,#073b4c 70%)}
-.game-panel:hover{transform:translateY(-6px);box-shadow:0 26px 60px rgba(124,92,255,.35)}
-.game-panel::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,13,30,.92),transparent 65%);pointer-events:none}
+.primary-button,.testimonial-open-button,.faq-contact a,.order-submit,.header-order{background:linear-gradient(135deg,#5ff0ff,#1aa6d6)!important;color:#02263a!important;border-radius:99px!important;font-weight:700;box-shadow:0 8px 26px rgba(46,211,230,.3)!important;transition:transform .2s,box-shadow .2s}
+.primary-button:hover,.order-submit:hover,.header-order:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(46,211,230,.5)!important}
+.home-redesign .hero{position:relative;padding-bottom:clamp(72px,10vw,120px);background:linear-gradient(180deg,rgba(21,101,192,.28),rgba(3,26,46,0) 90%);border:0}
+.home-redesign .hero::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:56px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 32Q150 4 300 32T600 32T900 32T1200 32V60H0Z' fill='%2346d3e6' fill-opacity='.18'/%3E%3Cpath d='M0 42Q150 18 300 42T600 42T900 42T1200 42V60H0Z' fill='%23031a2e'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.hero-game-picker,.review-dashboard,.public-order-feed,.faq-contact,.home-review,.order-panel{background:var(--panel);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow)}
+.hero-game-link{border-radius:18px;transition:background .2s}
+.hero-game-link:hover{background:rgba(46,211,230,.12)}
+.game-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.game-panel{position:relative;min-height:320px;border-radius:32px;overflow:hidden;border:1px solid var(--line-strong);background-size:cover;background-position:center;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s}
+.game-panel.blood{background-color:#0b4a8a;background-image:linear-gradient(160deg,#2a8cff,#06284d 75%)}
+.game-panel.echo{background-color:#0a6f78;background-image:linear-gradient(160deg,#2ee0c8,#053a4d 75%)}
+.game-panel:hover{transform:translateY(-6px);box-shadow:0 28px 60px rgba(46,211,230,.25)}
+.game-panel::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(2,16,31,.9),transparent 60%);pointer-events:none}
 .game-panel>*{position:relative;z-index:1}
-.panel-content{display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:24px}
+.panel-content{display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:28px}
 .panel-cta{color:var(--red)!important;font-weight:700}
-/* Kartu paket */
-.rate-list{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;border:0!important}
-.rate-row{display:flex!important;flex-direction:column;gap:14px;position:relative;padding:20px!important;border:1px solid var(--line)!important;border-radius:18px;background:var(--panel);overflow:hidden;transition:transform .2s,border-color .2s}
-.rate-row::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--red),#7c5cff)}
-.rate-row:hover{transform:translateY(-4px);border-color:var(--red)}
-.rate-name b{font:800 22px var(--display);text-transform:uppercase}
-.rate-prices>span{justify-content:space-between!important;padding:10px 12px;border-radius:10px;background:rgba(160,175,255,.08)}
-.rate-prices b{color:var(--acid)!important;font-size:17px}
-.section{border-color:var(--line)}
-.site-footer{background:var(--ink-soft)}
+.rate-list{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;border:0!important}
+.rate-row{display:flex!important;flex-direction:column;gap:14px;padding:22px!important;border:1px solid var(--line)!important;border-radius:26px;background:var(--panel);backdrop-filter:blur(10px);transition:transform .25s,border-color .25s,box-shadow .25s}
+.rate-row:hover{transform:translateY(-4px);border-color:var(--red)!important;box-shadow:0 18px 40px rgba(46,211,230,.18)}
+.rate-name b{font:800 20px var(--body);text-transform:none}
+.rate-prices>span{justify-content:space-between!important;padding:10px 14px;border-radius:99px;background:rgba(46,211,230,.1)}
+.rate-prices b{color:var(--acid)!important;font-size:16px}
+.faq-list details{background:var(--panel);border-radius:20px}
+.public-order-item,.faq-list details,.rate-row{border-color:var(--line)}
+.site-footer{background:var(--ink-soft);border-top:1px solid var(--line)}
