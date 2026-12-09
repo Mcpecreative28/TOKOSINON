@@ -1,0 +1,60 @@
+/* Penyegaran UI: hierarki lewat skala dan ruang, dekorasi dikurangi (lihat DESIGN.md) */
+.eyebrow,.nav-index,.clock,.panel-index,.panel-code,.hero-bottom,.rate-no{display:none}
+.home-redesign h1 em,.home-redesign h2 em{font:inherit;color:inherit}
+.home-redesign h1,.home-redesign h2{text-wrap:balance;letter-spacing:-.01em}
+
+.home-redesign .hero{min-height:0;padding-block:clamp(48px,8vw,104px)}
+.home-redesign .hero-lede{max-width:52ch;font-size:16px;line-height:1.7}
+.home-redesign .primary-button{min-height:48px;border-radius:8px}
+.hero-assurance{font-size:13px}
+.hero-game-picker{border:1px solid var(--line);border-radius:14px;box-shadow:none}
+.hero-game-link{min-height:84px}
+.hero-game-link small,.hero-game-link em{font-size:12px;font-style:normal;letter-spacing:0}
+.hero-game-link:hover b{color:var(--red)}
+.hero-game-code{border-radius:8px}
+
+.home-redesign .section{padding-block:clamp(48px,7vw,96px)}
+.section-note{max-width:46ch;font-size:15px;line-height:1.7}
+.game-panel{border-radius:14px}
+
+.rate-list{border-top:1px solid var(--line-strong)}
+.rate-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;align-items:start;padding:20px 0}
+.rate-name b{font-size:16px}
+.rate-name small{display:block;margin-top:4px;font-size:12px}
+.rate-prices{display:grid;gap:8px;min-width:0}
+.rate-prices>span{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;gap:10px;font-size:13px;color:var(--muted)}
+.rate-prices b{font-size:16px;color:var(--paper);font-variant-numeric:tabular-nums}
+.home-review{border-radius:12px}
+
+@media(max-width:760px){
+ .home-redesign .section{padding-inline:20px}
+ .home-redesign .hero{padding-inline:20px}
+ .rate-row{grid-template-columns:minmax(0,1fr);gap:12px}
+ .rate-prices>span{justify-content:space-between}
+}
+
+/* Perbaikan bug tampilan */
+.rate-row .rate-prices{grid-column:auto}
+@media(min-width:761px){.rate-row{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+@media(max-width:760px){.rate-row{grid-template-columns:minmax(0,1fr)}}
+.hero::after,.contact-hero-orbit{display:none}
+.text-link,.panel-cta{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-size:12px}
+.text-link svg,.panel-cta svg,.primary-button svg{flex:0 0 auto}
+.home-redesign .primary-button{background:var(--red);color:#fff;font-size:12px;white-space:nowrap}
+.mobile-menu,.mailbox-trigger{flex:0 0 40px;width:40px;height:40px;padding:0}
+.home-redesign .hero h1{line-height:1}
+/* transform pada wrapper halaman merusak elemen position:fixed */
+.page-transition{animation-name:route-fade}
+@keyframes route-fade{from{opacity:0}to{opacity:1}}
+
+/* Dasar yang sama untuk semua halaman */
+:root{--mono:var(--body)}
+main h1,main h2,main h3{text-transform:none;text-wrap:balance}
+main h1 em,main h2 em{font-family:inherit!important;font-style:normal!important;font-size:inherit!important;text-transform:none!important}
+.order-submit{background:var(--red);color:#fff;border-radius:8px}
+.order-panel,.contact-card,.public-order-feed{box-shadow:none;border-radius:14px}
+.contact-card::before,.contact-card::after{display:none}
+.site-footer{background:var(--panel)}
+main a:has(>svg:first-child){display:inline-flex;align-items:center;gap:8px}
+main a svg{display:inline-block;vertical-align:middle}
+.header-order{background:var(--red);color:#fff}
