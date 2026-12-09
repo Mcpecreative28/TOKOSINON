@@ -1,0 +1,35 @@
+/* Gaya toko game: gelap, warna ramai, kartu besar */
+html:root,html:root[data-theme]{color-scheme:dark;--page:#090d1e;--ink:#090d1e;--ink-soft:#0e1430;--panel:#141b3a;--panel-raised:#1b2450;--paper:#f5f7ff;--muted:#a9b3d6;--faint:#7480ab;--line:rgba(160,175,255,.16);--line-strong:rgba(160,175,255,.3);--red:#ff7a1a;--red-deep:#d85d00;--acid:#b6ff3c;--header:rgba(9,13,30,.92);--select-bg:#141b3a;--display:'Barlow Condensed',Impact,sans-serif;--shadow:0 18px 50px rgba(0,0,0,.45)}
+body{background:radial-gradient(900px 500px at 85% -5%,rgba(124,92,255,.28),transparent 60%),radial-gradient(700px 420px at 0 30%,rgba(255,122,26,.12),transparent 60%),var(--page)}
+.theme-switch{display:none!important}
+.site-header{border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-flex!important;align-items:center;padding:5px 12px;border-radius:99px;background:rgba(255,122,26,.14);color:var(--red);font:700 11px var(--body);letter-spacing:.12em;text-transform:uppercase}
+main h1,main h2{font-family:var(--display)!important;font-weight:800;text-transform:uppercase!important;letter-spacing:.01em;line-height:.95}
+main h2{font-size:clamp(34px,9.5vw,64px)}
+main h1 em,main h2 em{color:var(--red)!important}
+.primary-button,.testimonial-open-button,.faq-contact a,.order-submit,.header-order{background:linear-gradient(180deg,#ff9a3d,#ff7a1a)!important;color:#1b0d00!important;border-radius:12px!important;font-weight:800;box-shadow:0 8px 24px rgba(255,122,26,.35)!important;transition:transform .15s,box-shadow .15s}
+.primary-button:hover,.order-submit:hover,.header-order:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(255,122,26,.5)!important}
+.home-redesign .hero{background:linear-gradient(135deg,rgba(124,92,255,.22),rgba(20,27,58,.4) 60%,rgba(255,122,26,.1));border-bottom:1px solid var(--line)}
+.hero-game-picker,.review-dashboard,.public-order-feed,.faq-contact,.home-review,.order-panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.hero-game-link{border-radius:14px;transition:background .2s,transform .2s}
+.hero-game-link:hover{background:var(--panel-raised);transform:translateX(4px)}
+/* Kartu game bergambar */
+.game-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.game-panel{position:relative;min-height:300px;border-radius:22px;overflow:hidden;border:1px solid var(--line-strong);background-size:cover;background-position:center;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
+.game-panel.blood{background-color:#4b1d8f;background-image:linear-gradient(160deg,#7c3bff,#2b1160 70%)}
+.game-panel.echo{background-color:#0c6b5a;background-image:linear-gradient(160deg,#16c79a,#073b4c 70%)}
+.game-panel:hover{transform:translateY(-6px);box-shadow:0 26px 60px rgba(124,92,255,.35)}
+.game-panel::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,13,30,.92),transparent 65%);pointer-events:none}
+.game-panel>*{position:relative;z-index:1}
+.panel-content{display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:24px}
+.panel-cta{color:var(--red)!important;font-weight:700}
+/* Kartu paket */
+.rate-list{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;border:0!important}
+.rate-row{display:flex!important;flex-direction:column;gap:14px;position:relative;padding:20px!important;border:1px solid var(--line)!important;border-radius:18px;background:var(--panel);overflow:hidden;transition:transform .2s,border-color .2s}
+.rate-row::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--red),#7c5cff)}
+.rate-row:hover{transform:translateY(-4px);border-color:var(--red)}
+.rate-name b{font:800 22px var(--display);text-transform:uppercase}
+.rate-prices>span{justify-content:space-between!important;padding:10px 12px;border-radius:10px;background:rgba(160,175,255,.08)}
+.rate-prices b{color:var(--acid)!important;font-size:17px}
+.section{border-color:var(--line)}
+.site-footer{background:var(--ink-soft)}
