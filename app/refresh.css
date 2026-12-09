@@ -32,3 +32,17 @@
  .rate-row{grid-template-columns:minmax(0,1fr);gap:12px}
  .rate-prices>span{justify-content:space-between}
 }
+
+/* Perbaikan bug tampilan */
+.rate-row .rate-prices{grid-column:auto}
+@media(min-width:761px){.rate-row{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+@media(max-width:760px){.rate-row{grid-template-columns:minmax(0,1fr)}}
+.hero::after,.contact-hero-orbit{display:none}
+.text-link,.panel-cta{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-size:12px}
+.text-link svg,.panel-cta svg,.primary-button svg{flex:0 0 auto}
+.home-redesign .primary-button{background:var(--red);color:#fff;font-size:12px;white-space:nowrap}
+.mobile-menu,.mailbox-trigger{flex:0 0 40px;width:40px;height:40px;padding:0}
+.home-redesign .hero h1{line-height:1}
+/* transform pada wrapper halaman merusak elemen position:fixed */
+.page-transition{animation-name:route-fade}
+@keyframes route-fade{from{opacity:0}to{opacity:1}}
