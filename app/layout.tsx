@@ -4,6 +4,7 @@ import "./refresh.css";
 import "./ui.css";
 import "./store.css";
 import "./sx-shell.css";
+import "./sx-glass.css";
 import {SiteHeader} from "@/components/site-header";
 import {SiteFooter} from "@/components/site-footer";
 import {AnalyticsTracker} from "@/components/analytics-tracker";
